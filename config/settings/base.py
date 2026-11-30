@@ -142,6 +142,3 @@ LOGGING = {
     'handlers': {'console': {'class': 'logging.StreamHandler'}},
     'root': {'handlers': ['console'], 'level': 'INFO'},
 }
-
-# TODO: Add production security settings.
-# TODO: Finalize HTTPS, XSS, secure cookies, file upload limits.

@@ -14,14 +14,18 @@
    |---|---|
    | `DJANGO_SETTINGS_MODULE` | `config.settings.production` |
    | `SECRET_KEY` | A unique random value of at least 50 characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. |
-   | `ALLOWED_HOSTS` | Comma-separated production domain(s), e.g. `example.com,www.example.com`. Vercel's `VERCEL_URL` is added automatically when present. |
-   | `CSRF_TRUSTED_ORIGINS` | Comma-separated HTTPS origins for custom domains, e.g. `https://example.com,https://www.example.com`. The current `VERCEL_URL` origin is added automatically. |
+   | `VERCEL_PRIMARY_DOMAIN` | `law-nu-five.vercel.app` (this is the default if unset). |
+   | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `law-nu-five.vercel.app,example.com`. The production domain and the exact Vercel deployment host are also added automatically. |
+   | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://example.com`. The primary, configured, and exact Vercel deployment hosts are trusted automatically; custom origins must also appear in `ALLOWED_HOSTS`. |
    | `MONGODB_URI` | Add the private Atlas connection URI only when enabling workflows that actually use MongoDB. |
    | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
 
    Never commit deployment secrets or put them in a public Vercel variable.
    Django production settings keep `DEBUG=False`, enforce secure cookies and
-   HTTPS, and reject a missing/weak secret.
+   HTTPS, reject a missing/weak secret, and reject wildcard host entries.
+   Vercel's `VERCEL_URL` is accepted only as an exact
+   `law-nu-five-*.vercel.app` deployment hostname; it is not configured as a
+   broad wildcard.
 4. Deploy a Preview first. Verify the home page, article list/detail, static
    assets, and expected responsive layouts. Then configure the production
    domain and deploy Production.

@@ -12,12 +12,12 @@ def main():
         load_dotenv(project_root / '.env.local', override=False)
         load_dotenv(project_root / '.env', override=False)
 
-    default_settings = (
-        'config.settings.production'
-        if os.environ.get('VERCEL')
-        else 'config.settings.development'
-    )
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', default_settings)
+    if os.environ.get('VERCEL'):
+        os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings.production'
+    else:
+        os.environ.setdefault(
+            'DJANGO_SETTINGS_MODULE', 'config.settings.development'
+        )
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

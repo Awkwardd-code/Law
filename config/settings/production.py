@@ -1,7 +1,9 @@
 import os
+import re
 from urllib.parse import urlsplit
 
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.core.validators import validate_domain_name, validate_ipv46_address
 
 from .base import *
 
@@ -15,6 +17,25 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
+
+def _validated_host(value):
+    host = value.strip().rstrip('.').lower()
+    if not host or '*' in host or host.startswith('.'):
+        raise ImproperlyConfigured(
+            'Production ALLOWED_HOSTS entries must be exact hostnames or IP addresses.'
+        )
+    try:
+        validate_domain_name(host)
+    except ValidationError:
+        try:
+            validate_ipv46_address(host)
+        except ValidationError as exc:
+            raise ImproperlyConfigured(
+                'Production ALLOWED_HOSTS entries must be exact hostnames or IP addresses.'
+            ) from exc
+    return host
+
+
 if (
     len(SECRET_KEY) < 50
     or len(set(SECRET_KEY)) < 5
@@ -24,26 +45,70 @@ if (
         'Production requires a strong SECRET_KEY of at least 50 characters.'
     )
 
+primary_domain = (
+    os.environ.get('VERCEL_PRIMARY_DOMAIN', '').strip() or 'law-nu-five.vercel.app'
+)
+primary_host = _validated_host(primary_domain)
+configured_hosts = [
+    _validated_host(host)
+    for host in os.environ.get('ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
+
 vercel_url = os.environ.get('VERCEL_URL', '').strip()
 vercel_host = ''
 if vercel_url:
-    vercel_host = urlsplit(
-        vercel_url if '://' in vercel_url else f'https://{vercel_url}'
-    ).hostname or ''
+    parsed_vercel_url = urlsplit(f'//{vercel_url}')
+    if (
+        parsed_vercel_url.netloc != vercel_url
+        or parsed_vercel_url.path
+        or parsed_vercel_url.query
+        or parsed_vercel_url.fragment
+    ):
+        raise ImproperlyConfigured('VERCEL_URL must be a hostname, not a URL.')
+    vercel_host = _validated_host(vercel_url)
+    if not re.fullmatch(r'law-nu-five(?:-[a-z0-9-]+)?\.vercel\.app', vercel_host):
+        raise ImproperlyConfigured(
+            'VERCEL_URL must be a Vercel deployment hostname for the law project.'
+        )
 
-ALLOWED_HOSTS = list(dict.fromkeys(ALLOWED_HOSTS + ([vercel_host] if vercel_host else [])))
-if not ALLOWED_HOSTS:
-    raise ImproperlyConfigured(
-        'Production requires ALLOWED_HOSTS or the Vercel-provided VERCEL_URL.'
-    )
-
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip().rstrip('/')
-    for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',')
-    if origin.strip()
-]
-if vercel_host:
-    CSRF_TRUSTED_ORIGINS.append(f'https://{vercel_host}')
+ALLOWED_HOSTS = list(
+    dict.fromkeys([primary_host] + configured_hosts + ([vercel_host] if vercel_host else []))
+)
+CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
+for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(','):
+    origin = origin.strip().rstrip('/')
+    if not origin:
+        continue
+    parsed_origin = urlsplit(origin)
+    if (
+        parsed_origin.scheme != 'https'
+        or not parsed_origin.hostname
+        or parsed_origin.path
+        or parsed_origin.query
+        or parsed_origin.fragment
+        or parsed_origin.username
+        or parsed_origin.password
+    ):
+        raise ImproperlyConfigured(
+            'CSRF_TRUSTED_ORIGINS must contain HTTPS origins without paths or credentials.'
+        )
+    origin_host = _validated_host(parsed_origin.hostname)
+    if origin_host not in ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            'Each CSRF_TRUSTED_ORIGINS hostname must also be listed in ALLOWED_HOSTS.'
+        )
+    normalized_origin = f'https://{origin_host}'
+    try:
+        origin_port = parsed_origin.port
+    except ValueError as exc:
+        raise ImproperlyConfigured(
+            'CSRF_TRUSTED_ORIGINS contains an invalid port.'
+        ) from exc
+    if origin_port:
+        normalized_origin += f':{origin_port}'
+    if normalized_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(normalized_origin)
 
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 STORAGES = {
