@@ -70,7 +70,9 @@ class CommonTests(TestCase):
                 (
                     'import config.settings.production as settings; '
                     "assert 'localhost' in settings.ALLOWED_HOSTS; "
-                    "assert '127.0.0.1' in settings.ALLOWED_HOSTS"
+                    "assert '127.0.0.1' in settings.ALLOWED_HOSTS; "
+                    "assert settings.STORAGES['staticfiles']['BACKEND'] == "
+                    "'django.contrib.staticfiles.storage.StaticFilesStorage'"
                 ),
             ],
             cwd=project_root,

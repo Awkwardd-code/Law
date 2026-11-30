@@ -6,8 +6,10 @@
    CLI from the project root. Vercel detects `manage.py` and the Django
    application in `config/asgi.py`/`config/wsgi.py`.
 2. Keep the project root at the repository root. Vercel installs the runtime
-   packages from root `requirements.txt` and collects Django static files into
-   `STATIC_ROOT`, then serves them from its CDN.
+   packages from root `requirements.txt` and collects Django static files from
+   the static-file finders, then serves them from its CDN. Vercel uses Django's
+   standard non-manifest static storage to avoid requiring a runtime manifest;
+   local production mode retains WhiteNoise's compressed manifest storage.
 3. Configure these environment variables for Preview and Production:
 
    | Variable | Required value |
