@@ -1,0 +1,31 @@
+<a class="topic-card {{ visual_class|default:'' }}" href="/articles/?topic={{ slug }}" data-topic-card data-name="{{ name|lower }}">
+    <span class="topic-card__image">
+        {% if image_url %}<img src="{{ image_url }}" alt="" loading="lazy" decoding="async">
+        {% elif slug == "constitutional" %}<img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "criminal" %}<img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "civil" or slug == "corporate" %}<img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "administrative" %}<img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "human-rights" or slug == "family" %}<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "intellectual-property" %}<img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "international" %}<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "environmental" %}<img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "cyber" %}<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% elif slug == "technology" %}<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">
+        {% else %}<img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">{% endif %}
+        <span class="topic-card__icon">
+            {% if slug == "constitutional" or slug == "criminal" %}{% include "components/icons/ui_icon.html" with icon_name="scale" %}
+            {% elif slug == "international" %}{% include "components/icons/ui_icon.html" with icon_name="globe" %}
+            {% elif slug == "human-rights" %}{% include "components/icons/ui_icon.html" with icon_name="shield" %}
+            {% elif slug == "environmental" %}{% include "components/icons/ui_icon.html" with icon_name="leaf" %}
+            {% elif slug == "technology" or slug == "cyber" %}{% include "components/icons/ui_icon.html" with icon_name="cpu" %}
+            {% elif slug == "family" %}{% include "components/icons/ui_icon.html" with icon_name="users" %}
+            {% elif slug == "administrative" %}{% include "components/icons/ui_icon.html" with icon_name="landmark" %}
+            {% elif slug == "intellectual-property" %}{% include "components/icons/ui_icon.html" with icon_name="sparkle" %}
+            {% elif slug == "corporate" %}{% include "components/icons/ui_icon.html" with icon_name="briefcase" %}
+            {% else %}{% include "components/icons/ui_icon.html" with icon_name="book" %}{% endif %}
+        </span>
+    </span>
+    <span class="topic-card__name">{{ name }}</span>
+    <span class="topic-card__description">{{ description }}</span>
+    <span class="topic-card__count">{{ article_count|default:"120+" }} articles <span class="topic-card__arrow">{% include "components/icons/ui_icon.html" with icon_name="arrow" %}</span></span>
+</a>

@@ -1,0 +1,68 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <div class="brand brand--footer">
+                <img class="brand-mark" src="{% static 'images/anweshon-logo.svg' %}" alt="">
+                <span class="brand-name">Anweshon</span>
+            </div>
+            <p>A global publishing community for law, public ideas, independent writing, and informed dialogue.</p>
+            <div class="social-links" aria-label="Explore Anweshon">
+                <a href="/community/" aria-label="Community">{% include "components/icons/ui_icon.html" with icon_name="globe" %}</a>
+                <a href="/authors/" aria-label="Authors">{% include "components/icons/ui_icon.html" with icon_name="users" %}</a>
+                <a href="/articles/" aria-label="Articles">{% include "components/icons/ui_icon.html" with icon_name="book" %}</a>
+            </div>
+        </div>
+
+        <div>
+            <h4>Quick Links</h4>
+            <ul class="footer-list">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="/articles/">Articles</a></li>
+                <li><a href="/authors/">Authors</a></li>
+                <li><a href="/topics/">Topics</a></li>
+                <li><a href="/community/">Community</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Resources</h4>
+            <ul class="footer-list">
+                <li><a href="/about/">About</a></li>
+                <li><a href="/faq/">FAQ</a></li>
+                <li><a href="/privacy/">Privacy Policy</a></li>
+                <li><a href="/terms/">Terms &amp; Conditions</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Contact Us</h4>
+            <ul class="footer-list">
+                <li><a href="mailto:info@example.com">info@example.com</a></li>
+                <li>Email is a placeholder; replace it before launch.</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Newsletter</h4>
+            <form class="newsletter-form" aria-label="Newsletter signup" data-demo-form>
+                <input type="email" class="input" placeholder="Your email address" aria-label="Email address" required>
+                <button type="submit" class="btn btn-primary btn-sm btn-block">Join</button>
+                <p class="form-note">Frontend preview only; not stored.</p>
+                <p class="form-status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+    <div class="site-footer__bottom">
+        <div class="container site-footer__bottom-inner">
+            <span>© 2026 Anweshon. All rights reserved.</span>
+            <div>
+                <a href="/privacy/">Privacy Policy</a>
+                <span>•</span>
+                <a href="/terms/">Terms &amp; Conditions</a>
+                <span>•</span>
+                <a href="/contact/">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>

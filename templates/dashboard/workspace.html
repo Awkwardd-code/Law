@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}{{ dashboard_title }} | Anweshon Workspace{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-page" data-dashboard-root data-page="{{ dashboard_page }}" data-article-id="{{ article_id|default:'' }}" data-page-date="{{ dashboard_date|date:'F j, Y' }}">
+    <header class="dashboard-page-heading">
+        <div>
+            <p class="dashboard-eyebrow"><span></span>Member workspace</p>
+            <h1>{{ dashboard_title }}</h1>
+            <p>{{ dashboard_description }}</p>
+        </div>
+        <div class="dashboard-page-heading__actions" data-page-actions></div>
+    </header>
+    <div class="dashboard-app" data-dashboard-app aria-live="polite">
+        <div class="dashboard-loading" role="status"><span class="dashboard-loading__spinner"></span>Preparing your workspace…</div>
+    </div>
+</div>
+{% endblock %}

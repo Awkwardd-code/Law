@@ -1,0 +1,78 @@
+{% extends "base_auth.html" %}
+{% block title %}Join the Global Legal Community | Anweshon{% endblock %}
+{% block auth_page_class %}auth-page--register{% endblock %}
+{% block editorial_eyebrow %}Your perspective belongs here{% endblock %}
+{% block editorial_heading %}Join the conversation shaping law.{% endblock %}
+{% block editorial_description %}Connect with people who research, practice, teach, write about, and care about law around the world.{% endblock %}
+{% block content %}
+<section class="auth-card" aria-labelledby="auth-title">
+    <p class="auth-kicker">Create your profile</p>
+    <h1 id="auth-title">Join the Global Legal Community</h1>
+    <p class="auth-card__intro">Build your reading and writing community with a free Anweshon profile.</p>
+    <form data-auth-form="register" method="post" novalidate>
+        {% csrf_token %}
+        <div class="auth-form-grid">
+            <div class="auth-field">
+                <label class="auth-label" for="register-name">Full name</label>
+                <input class="input" id="register-name" type="text" name="full_name" autocomplete="name" data-auth-field required aria-describedby="register-name-error">
+                <p class="auth-error" id="register-name-error" data-auth-error-for="full_name" hidden></p>
+            </div>
+            <div class="auth-field">
+                <label class="auth-label" for="register-email">Email address</label>
+                <input class="input" id="register-email" type="email" name="email" autocomplete="email" data-auth-field required aria-describedby="register-email-error">
+                <p class="auth-error" id="register-email-error" data-auth-error-for="email" hidden></p>
+            </div>
+            <div class="auth-field">
+                <label class="auth-label" for="register-username">Username</label>
+                <input class="input" id="register-username" type="text" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" data-auth-field required aria-describedby="register-username-hint register-username-error">
+                <p class="auth-hint" id="register-username-hint">3–24 letters, numbers, or underscores.</p>
+                <p class="auth-error" id="register-username-error" data-auth-error-for="username" hidden></p>
+            </div>
+            <div class="auth-field">
+                <label class="auth-label" for="register-profile-type">I am a... <span>(optional)</span></label>
+                <select class="select" id="register-profile-type" name="profile_type">
+                    <option value="">Choose a profile type</option>
+                    <option>Law Student</option>
+                    <option>Legal Professional</option>
+                    <option>Academic / Researcher</option>
+                    <option>Legal Writer</option>
+                    <option>General Reader</option>
+                </select>
+            </div>
+            <div class="auth-field auth-field--full">
+                <label class="auth-label" for="register-password">Password</label>
+                <div class="auth-password-field">
+                    <input class="input" id="register-password" type="password" name="password" autocomplete="new-password" minlength="8" data-auth-field data-password-strength required aria-describedby="register-password-hint register-password-error register-password-strength">
+                    <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="register-password" aria-pressed="false">Show</button>
+                </div>
+                <p class="auth-hint" id="register-password-hint">Use at least 8 characters. A mix of letter cases, numbers, and symbols is stronger.</p>
+                <p class="auth-error" id="register-password-error" data-auth-error-for="password" hidden></p>
+                <div class="auth-strength">
+                    <div class="auth-strength__track" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Not entered" data-strength-track><span data-strength-meter></span></div>
+                    <p class="auth-strength__label" id="register-password-strength">Password strength: <output data-strength-label aria-live="polite">Not entered</output></p>
+                </div>
+            </div>
+            <div class="auth-field auth-field--full">
+                <label class="auth-label" for="register-confirm-password">Confirm password</label>
+                <div class="auth-password-field">
+                    <input class="input" id="register-confirm-password" type="password" name="confirm_password" autocomplete="new-password" data-auth-field required aria-describedby="register-confirm-password-error">
+                    <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="register-confirm-password" aria-pressed="false">Show</button>
+                </div>
+                <p class="auth-error" id="register-confirm-password-error" data-auth-error-for="confirm_password" hidden></p>
+            </div>
+            <div class="auth-field auth-field--full auth-terms">
+                <label class="auth-checkbox" for="register-terms">
+                    <input id="register-terms" type="checkbox" name="terms" data-auth-field required aria-describedby="register-terms-error">
+                    <span>I agree to the <a href="/terms/">Terms &amp; Conditions</a> and <a href="/privacy/">Privacy Policy</a>.</span>
+                </label>
+                <p class="auth-error" id="register-terms-error" data-auth-error-for="terms" hidden></p>
+            </div>
+        </div>
+        <button class="btn btn-primary btn-block auth-submit" type="submit" data-loading-label="Preparing your demo...">
+            <span data-submit-label>Create Account</span><span class="auth-button__spinner" aria-hidden="true"></span>
+        </button>
+        <p class="auth-status" data-auth-status role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'auth_login' %}">Sign In</a></p>
+</section>
+{% endblock %}

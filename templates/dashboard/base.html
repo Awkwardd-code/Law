@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b32">
+    <title>{% block title %}{{ dashboard_title }} | Anweshon Workspace{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/anweshon-logo.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-overlay" data-sidebar-overlay hidden></div>
+    <div class="dashboard-shell" data-dashboard-shell>
+        {% include "dashboard/components/sidebar.html" %}
+        <div class="dashboard-main">
+            {% include "dashboard/components/topbar.html" %}
+            <main class="dashboard-content" id="dashboard-main">
+                {% block dashboard_content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    <div class="dashboard-toast-region" data-dashboard-toasts aria-live="polite" aria-atomic="false"></div>
+    <script src="{% static 'js/components.js' %}"></script>
+    <script src="{% static 'js/dashboard-data.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<div class="form-field">
+    <label class="form-label" for="{{ id|default:'select' }}">{{ label|default:'Choose option' }}{% if required %}<span class="required">*</span>{% endif %}</label>
+    <select id="{{ id|default:'select' }}" class="select {% if error %}is-error{% endif %} {% if success %}is-success{% endif %}" name="{{ name|default:'choice' }}" {% if disabled %}disabled{% endif %}>
+        {% if placeholder %}<option value="">{{ placeholder }}</option>{% endif %}
+        {% for option in options %}
+            <option value="{{ option.value }}" {% if option.selected %}selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+    </select>
+    {% if help_text %}<small class="form-help">{{ help_text }}</small>{% endif %}
+    {% if error %}<small class="form-error">{{ error }}</small>{% endif %}
+</div>

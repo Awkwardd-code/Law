@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Something Went Wrong | Anweshon{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <div class="error-page__code" aria-hidden="true">500</div>
+        <p class="error-page__eyebrow">A temporary interruption</p>
+        <h1 id="error-title">We are putting things back in order.</h1>
+        <p class="error-page__message">Something went wrong on our side. Please try again in a moment, or return to the homepage while we restore the page.</p>
+        <div class="error-page__actions">
+            <a href="{% url 'home' %}" class="btn btn-primary">Return home</a>
+            <a href="/contact/" class="btn btn-outline">Contact Anweshon</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Anweshon{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <div class="error-page__code" aria-hidden="true">404</div>
+        <p class="error-page__eyebrow">Page not found</p>
+        <h1 id="error-title">The page has left the record.</h1>
+        <p class="error-page__message">The address may be incorrect, or the page may have moved. Let us help you find your way back.</p>
+        <div class="error-page__actions">
+            <a href="{% url 'home' %}" class="btn btn-primary">Return home</a>
+            <a href="/articles/" class="btn btn-outline">Browse articles</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

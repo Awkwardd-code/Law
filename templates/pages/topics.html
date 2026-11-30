@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Legal Topics | Anweshon{% endblock %}
+{% block content %}
+<div class="directory-page directory-page--topics">
+    <section class="directory-hero"><div class="container directory-hero__inner"><div><p class="home-section-kicker"><span></span>Follow the questions that matter</p><h1>Explore Legal Topics</h1><p>Browse legal fields and discover writing that connects doctrine, policy, and everyday life.</p></div><label class="editorial-search editorial-search--light"><span class="sr-only">Search topics</span><input type="search" placeholder="Search legal topics" data-topic-search></label></div></section>
+    <section class="directory-featured"><div class="container"><div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Start exploring</p><h2>Featured Topics</h2></div></div><div class="topic-grid" data-topic-grid>
+        {% include "components/cards/topic_card.html" with slug="constitutional" name="Constitutional Law" description="Rights, institutions, and constitutional change across different systems." article_count="86" image_url="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80" %}
+        {% include "components/cards/topic_card.html" with slug="human-rights" name="Human Rights" description="Dignity, equality, and fundamental freedoms in law and practice." article_count="58" image_url="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" %}
+        {% include "components/cards/topic_card.html" with slug="international" name="International Law" description="Treaties, institutions, and relationships that cross borders." article_count="63" image_url="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=80" %}
+    </div></div></section>
+    <section class="directory-articles"><div class="container"><div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Browse the landscape</p><h2>All Topics</h2></div></div><div class="topic-groups" data-topic-grid>
+        <div class="topic-group"><h3>Public &amp; criminal justice</h3><div class="topic-grid">
+            {% include "components/cards/topic_card.html" with slug="constitutional" name="Constitutional Law" description="Rights and public institutions." icon="§" article_count="86" %}
+            {% include "components/cards/topic_card.html" with slug="criminal" name="Criminal Law" description="Justice, procedure, and reform." icon="⚖" article_count="74" %}
+            {% include "components/cards/topic_card.html" with slug="civil" name="Civil Law" description="Private rights and dispute resolution." icon="¶" article_count="39" %}
+            {% include "components/cards/topic_card.html" with slug="administrative" name="Administrative Law" description="Public bodies and accountable government." icon="≡" article_count="27" %}
+        </div></div>
+        <div class="topic-group"><h3>People, commerce &amp; society</h3><div class="topic-grid">
+            {% include "components/cards/topic_card.html" with slug="corporate" name="Corporate & Commercial" description="Business, markets, and regulation." icon="◇" article_count="45" %}
+            {% include "components/cards/topic_card.html" with slug="human-rights" name="Human Rights" description="Equality, dignity, and freedom." icon="∞" article_count="58" %}
+            {% include "components/cards/topic_card.html" with slug="intellectual-property" name="Intellectual Property" description="Creative work, innovation, and ownership." icon="©" article_count="33" %}
+            {% include "components/cards/topic_card.html" with slug="family" name="Family Law" description="Relationships, care, and legal protection." icon="⌂" article_count="21" %}
+        </div></div>
+        <div class="topic-group"><h3>Global &amp; emerging fields</h3><div class="topic-grid">
+            {% include "components/cards/topic_card.html" with slug="international" name="International Law" description="Legal questions that cross borders." icon="◎" article_count="63" %}
+            {% include "components/cards/topic_card.html" with slug="environmental" name="Environmental Law" description="Climate, conservation, and public duties." icon="◌" article_count="30" %}
+            {% include "components/cards/topic_card.html" with slug="cyber" name="Cyber Law" description="Digital safety, privacy, and online rights." icon="⌘" article_count="42" %}
+            {% include "components/cards/topic_card.html" with slug="technology" name="Technology & AI Law" description="Governance and rights in a changing digital world." icon="✳" article_count="41" %}
+        </div></div>
+    </div></div></section>
+    <section class="directory-cta"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Knowledge connects us</p><h2>Find your next question—and the people exploring it.</h2><p>Read perspectives from across the legal community.</p></div><a href="/articles/" class="btn btn-accent">Discover Articles</a></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | Anweshon{% endblock %}
+{% block content %}
+<div class="contact-page">
+    <section class="contact-hero" id="page-top">
+        <div class="container contact-hero__grid">
+            <div class="contact-hero__copy">
+                <nav class="legal-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact Us</span></nav>
+                <p class="home-section-kicker"><span></span>We're listening</p>
+                <h1>Let's Start a Conversation</h1>
+                <p>Have a question, suggestion, collaboration idea, or need assistance? We'd love to hear from you.</p>
+                <a class="contact-hero__link" href="#contact-form">Write to our team <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="contact-hero__visual">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A diverse group gathered around a table to exchange ideas" fetchpriority="high" decoding="async">
+                <div class="contact-hero__image-wash" aria-hidden="true"></div>
+                <span class="contact-hero__badge" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="globe" %}<span>Ideas connect us</span></span>
+                <figcaption>One conversation. Many perspectives.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="contact-options" aria-labelledby="contact-options-heading">
+        <div class="container">
+            <div class="home-section-heading contact-section-heading">
+                <div><p class="home-section-kicker"><span></span>How can we help?</p><h2 id="contact-options-heading">Reach the right team</h2></div>
+                <p>These example email addresses are placeholders. Replace them with verified official contacts before launch.</p>
+            </div>
+            <div class="contact-card-grid">
+                <article class="contact-card">
+                    <span class="contact-card__icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="message" %}</span>
+                    <h3>General Inquiries</h3>
+                    <p>Questions about Anweshon, our community, or how the platform works.</p>
+                    <a href="mailto:info@example.com"><span class="contact-card__email-icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="mail" %}</span>info@example.com <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="contact-card">
+                    <span class="contact-card__icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="cpu" %}</span>
+                    <h3>Technical Support</h3>
+                    <p>Help with access, account settings, or a technical issue.</p>
+                    <a href="mailto:support@example.com"><span class="contact-card__email-icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="mail" %}</span>support@example.com <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="contact-card">
+                    <span class="contact-card__icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="book" %}</span>
+                    <h3>Editorial &amp; Publishing</h3>
+                    <p>Article submissions, editorial questions, and publishing opportunities.</p>
+                    <a href="mailto:editorial@example.com"><span class="contact-card__email-icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="mail" %}</span>editorial@example.com <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="contact-card">
+                    <span class="contact-card__icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="network" %}</span>
+                    <h3>Partnership &amp; Collaboration</h3>
+                    <p>Institutional partnerships, academic projects, and professional collaboration.</p>
+                    <a href="mailto:partnerships@example.com"><span class="contact-card__email-icon" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="mail" %}</span>partnerships@example.com <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form-section" id="contact-form" aria-labelledby="contact-form-heading">
+        <div class="container contact-form-layout">
+            <div class="contact-form-aside">
+                <p class="home-section-kicker"><span></span>Send a message</p>
+                <h2 id="contact-form-heading">Your perspective matters.</h2>
+                <p>Tell us a little about what you need. This demonstration form validates your message in the browser only; it does not send or store anything.</p>
+                <div class="contact-form-aside__note"><span aria-hidden="true">✦</span><p>For your privacy, avoid including sensitive personal, legal, or account information in this demo.</p></div>
+            </div>
+            <div class="contact-form-panel">
+                <form data-contact-form novalidate>
+                    <div class="contact-field-grid">
+                        <div class="contact-field">
+                            <label for="contact-name">Full name <span aria-hidden="true">*</span></label>
+                            <input class="input" id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="contact-name-error">
+                            <p class="contact-field__error" id="contact-name-error" data-contact-error-for="name" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                            <input class="input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-email-error">
+                            <p class="contact-field__error" id="contact-email-error" data-contact-error-for="email" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                            <input class="input" id="contact-subject" name="subject" type="text" maxlength="150" required aria-describedby="contact-subject-error">
+                            <p class="contact-field__error" id="contact-subject-error" data-contact-error-for="subject" hidden></p>
+                        </div>
+                        <div class="contact-field">
+                            <label for="contact-inquiry">Inquiry type <span aria-hidden="true">*</span></label>
+                            <select class="select" id="contact-inquiry" name="inquiry_type" required aria-describedby="contact-inquiry-error">
+                                <option value="">Choose a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="submission">Article Submission</option>
+                                <option value="editorial">Editorial Inquiry</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p class="contact-field__error" id="contact-inquiry-error" data-contact-error-for="inquiry_type" hidden></p>
+                        </div>
+                        <div class="contact-field contact-field--full">
+                            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                            <textarea class="textarea" id="contact-message" name="message" rows="6" maxlength="1200" required aria-describedby="contact-message-help contact-message-count contact-message-error"></textarea>
+                            <div class="contact-field__meta"><span id="contact-message-help">Please keep your message under 1,200 characters.</span><span id="contact-message-count" data-contact-character-count aria-live="polite">0 / 1,200</span></div>
+                            <p class="contact-field__error" id="contact-message-error" data-contact-error-for="message" hidden></p>
+                        </div>
+                    </div>
+                    <div class="contact-consent">
+                        <input id="contact-privacy" name="privacy" type="checkbox" required aria-describedby="contact-privacy-error">
+                        <label for="contact-privacy">I have read the <a href="/privacy/">Privacy Policy</a> and understand this form is a frontend demonstration. <span aria-hidden="true">*</span></label>
+                    </div>
+                    <p class="contact-field__error contact-consent__error" id="contact-privacy-error" data-contact-error-for="privacy" hidden></p>
+                    <button class="btn btn-primary contact-submit" type="submit"><span data-contact-submit-label>Prepare Message</span><span aria-hidden="true">→</span></button>
+                    <p class="contact-form__note">No message will be sent or saved. Backend delivery is not connected.</p>
+                    <p class="contact-form__status" data-contact-status role="status" aria-live="polite"></p>
+                </form>
+                <div class="contact-form-result contact-form-result--success" data-contact-success role="status" aria-live="polite" hidden>
+                    <span class="contact-form-result__mark" aria-hidden="true">✓</span>
+                    <p class="home-section-kicker"><span></span>Message prepared</p>
+                    <h3 tabindex="-1">Thank You for Reaching Out!</h3>
+                    <p>Your message has been prepared successfully in this demonstration interface. Actual message delivery will be available after backend integration.</p>
+                    <button type="button" class="contact-form__restart" data-contact-restart>Prepare another message</button>
+                </div>
+                <div class="contact-form-result contact-form-result--error" data-contact-error role="alert" hidden>
+                    <span class="contact-form-result__mark" aria-hidden="true">!</span>
+                    <h3>We couldn't prepare your message.</h3>
+                    <p data-contact-error-message>Please check your connection and try again. Nothing has been sent.</p>
+                    <button type="button" class="contact-form__restart" data-contact-retry>Return to the form</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-faq" aria-labelledby="contact-faq-heading">
+        <div class="container contact-faq__layout">
+            <div>
+                <p class="home-section-kicker"><span></span>Quick answers</p>
+                <h2 id="contact-faq-heading">Before you write</h2>
+                <p>Find a quick starting point, or send us a note if you still need help.</p>
+                <a class="home-text-link" href="/faq/">Visit all FAQs <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="contact-faq__list">
+                <details>
+                    <summary>How can I submit an article?<span aria-hidden="true">+</span></summary>
+                    <p>Explore the <a href="/accounts/register/">contributor registration</a> page and review the editorial guidance. Submission and review workflows may require further setup before launch.</p>
+                </details>
+                <details>
+                    <summary>How do I create an account?<span aria-hidden="true">+</span></summary>
+                    <p>Visit <a href="/register/">Create an account</a> to see the registration page. Account creation is currently a frontend demonstration.</p>
+                </details>
+                <details>
+                    <summary>Can I collaborate with the platform?<span aria-hidden="true">+</span></summary>
+                    <p>We welcome ideas for academic, institutional, and professional collaboration. Choose “Partnership” in the contact form to tell us more.</p>
+                </details>
+                <details>
+                    <summary>How can I report inappropriate content?<span aria-hidden="true">+</span></summary>
+                    <p>Use the contact form and select “Other” to describe the content and where it appears. Avoid sharing sensitive personal information.</p>
+                </details>
+                <details>
+                    <summary>How can I get technical support?<span aria-hidden="true">+</span></summary>
+                    <p>Choose “Technical Support” in the form or email the placeholder address <a href="mailto:support@example.com">support@example.com</a>. Replace it with an official address before launch.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-cta">
+        <div class="container contact-cta__inner">
+            <div><p class="home-section-kicker home-section-kicker--light"><span></span>A wider conversation</p><h2>Be Part of the Global Legal Conversation</h2><p>Discover new perspectives, explore legal ideas, and connect with a community curious about law.</p></div>
+            <div class="hero-actions"><a class="btn btn-accent" href="/articles/">Explore Articles</a><a class="text-link-light" href="/accounts/register/">Join the Community <span aria-hidden="true">→</span></a></div>
+        </div>
+    </section>
+</div>
+{% endblock %}

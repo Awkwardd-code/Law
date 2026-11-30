@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Legal Article | Anweshon{% endblock %}
+
+{% block content %}
+<article class="article-detail">
+    <header class="article-detail__hero">
+        <div class="container">
+            <a class="article-back-link" href="/articles/">← Back to Articles</a>
+            <p class="home-section-kicker"><span></span>Legal Perspective · Global</p>
+            <h1>The Living Constitution: Rights Beyond the Written Text</h1>
+            <p class="article-detail__dek">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
+            <div class="author-line"><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span><b>Maya Rahman</b><small>Legal Researcher · 28 Nov 2026 · 8 min read</small></span><button type="button" class="icon-action" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}</button></div>
+        </div>
+    </header>
+    <div class="container article-detail__layout">
+        <aside class="article-detail__aside"><p>IN THIS ARTICLE</p><a href="#interpretation">Constitutional interpretation</a><a href="#public-life">Rights in public life</a><a href="#dialogue">A continuing dialogue</a></aside>
+        <div class="article-detail__content">
+            <div class="article-detail__cover"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Historic legal library lined with books and classical busts" fetchpriority="high"><span>Constitutional Law</span><strong aria-hidden="true">§</strong></div>
+            <p class="article-detail__notice">Editorial demonstration content. This page is a frontend preview and is not legal advice.</p>
+            <p>Constitutions are often presented as stable texts: written at a particular moment, adopted through a particular process, and entrusted to institutions for interpretation. Yet constitutional life is rarely static. Its principles are tested and renewed as societies change and as people ask what rights and public responsibilities mean in practice.</p>
+            <h2 id="interpretation">Constitutional interpretation</h2>
+            <p>Courts, legislatures, public institutions, and communities all contribute to how constitutional principles are understood. The methods used to interpret a text can shape the balance between continuity and change. Comparative perspectives can help illuminate these debates, while local histories remain essential to understanding their context.</p>
+            <h2 id="public-life">Rights in public life</h2>
+            <p>Rights are not only legal guarantees on paper. Their practical meaning depends on access to institutions, public awareness, and the ability to seek remedies. Discussions about equality, privacy, expression, and participation show how constitutional commitments meet everyday experience.</p>
+            <h2 id="dialogue">A continuing dialogue</h2>
+            <p>A living constitutional culture depends on thoughtful disagreement and careful attention to who is included in the conversation. Sharing perspectives across jurisdictions can help readers see both common challenges and important differences without treating one legal system as a universal template.</p>
+            <div class="article-detail__footer"><span>Topics: <a href="/topics/">Constitutional Law</a></span><button type="button" class="btn btn-outline btn-sm" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span data-bookmark-label>Save article</span></button></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

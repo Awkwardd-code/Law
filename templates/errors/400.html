@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Bad Request | Anweshon{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <div class="error-page__code" aria-hidden="true">400</div>
+        <p class="error-page__eyebrow">Request could not be understood</p>
+        <h1 id="error-title">Something needs a second look.</h1>
+        <p class="error-page__message">The request was not valid. Please check the details and try again.</p>
+        <div class="error-page__actions">
+            <a href="{% url 'home' %}" class="btn btn-primary">Return home</a>
+            <a href="/contact/" class="btn btn-outline">Contact Anweshon</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<header class="admin-topbar">
+    <div class="admin-topbar__left">
+        <button class="admin-sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <nav class="breadcrumbs breadcrumbs--admin" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li><a href="#">Home</a></li>
+                <li><span>/</span></li>
+                <li><a href="#">Admin</a></li>
+                <li><span>/</span></li>
+                <li class="current" aria-current="page">Settings</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="admin-topbar__right">
+        <label class="admin-search" aria-label="Search admin content">
+            <span>⌕</span>
+            <input type="search" placeholder="Search" />
+        </label>
+
+        <div class="notification-panel dropdown">
+            <button type="button" class="notification-panel__trigger dropdown-toggle" aria-label="Notifications">
+                <span>🔔</span>
+                <span class="badge badge--primary">2</span>
+            </button>
+        </div>
+
+        <div class="user-menu dropdown">
+            <button type="button" class="user-menu__trigger dropdown-toggle" aria-expanded="false" aria-label="Admin profile menu">
+                <span class="avatar avatar-sm avatar--default" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt=""></span>
+                <span class="user-menu__meta">
+                    <strong>Sarah Ahmed</strong>
+                    <small>Super Admin</small>
+                </span>
+                <span class="caret">▾</span>
+            </button>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Community | Anweshon{% endblock %}
+{% block content %}
+<div class="directory-page directory-page--community">
+    <section class="community-hero"><div class="container community-hero__grid"><div><p class="home-section-kicker"><span></span>Many places, one conversation</p><h1>A global community for people who care about law.</h1><p>Meet legal thinkers across borders. Exchange informed views, share knowledge, and find people working on the questions that matter.</p><div class="hero-actions"><a class="btn btn-primary" href="/accounts/register/">Join the Community</a><a class="btn btn-secondary" href="/articles/">Explore Articles</a></div></div><div class="community-map" aria-label="Community preview showing contributors from around the world"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Students sharing ideas in a library" loading="lazy" decoding="async"><span class="map-node map-node--one" role="img" aria-label="Maya Rahman"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=80" alt="" loading="lazy" decoding="async"></span><span class="map-node map-node--two" role="img" aria-label="Samir Khan"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=80" alt="" loading="lazy" decoding="async"></span><span class="map-node map-node--three" role="img" aria-label="Lena Nwosu"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=80" alt="" loading="lazy" decoding="async"></span><span class="map-node map-node--four" role="img" aria-label="Ada Okafor"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;crop=faces&amp;w=100&amp;h=100&amp;q=80" alt="" loading="lazy" decoding="async"></span><div class="map-center">{% include "components/icons/ui_icon.html" with icon_name="globe" %}</div><p>Different perspectives. Shared curiosity.</p></div></div></section>
+    <section class="community-features community-experiences">
+        <div class="container">
+            <div class="home-section-heading">
+                <div>
+                    <p class="home-section-kicker"><span></span>More than a publication</p>
+                    <h2>Where legal perspectives meet</h2>
+                </div>
+            </div>
+            <div class="slider slider--community" data-slider data-slider-loop="true" data-slider-autoplay="7200" role="region" aria-roledescription="carousel" aria-label="Community experiences" tabindex="0">
+                <div class="slider__viewport" data-slider-viewport>
+                    <div class="slider__track" id="community-experiences-track" data-slider-track>
+                        <article class="slider__slide community-slide community-slide--forest" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A group of people exchanging ideas around a table" loading="eager" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">Across borders</p>
+                                <h3>Global Legal Discussions</h3>
+                                <p>Compare legal ideas across jurisdictions and join thoughtful discussions grounded in context, evidence, and respect.</p>
+                                <a class="community-slide__cta" href="/articles/">Explore legal perspectives <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                        <article class="slider__slide community-slide community-slide--sand community-slide--image-right" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A welcoming shared workspace for professional conversation" loading="lazy" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">People &amp; practice</p>
+                                <h3>Professional Networking</h3>
+                                <p>Meet lawyers, students, writers, and researchers whose interests overlap with your own.</p>
+                                <a class="community-slide__cta" href="/authors/">Meet the contributors <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                        <article class="slider__slide community-slide community-slide--sage" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A bright workspace set up for collaborative research" loading="lazy" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">Shared inquiry</p>
+                                <h3>Research Collaboration</h3>
+                                <p>Find others exploring similar questions and open pathways to careful, cross-border research.</p>
+                                <a class="community-slide__cta" href="/authors/">Discover legal writers <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                        <article class="slider__slide community-slide community-slide--ink community-slide--image-right" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Rows of books representing a shared legal knowledge base" loading="lazy" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">Open knowledge</p>
+                                <h3>Legal Knowledge Sharing</h3>
+                                <p>Make complex legal ideas more approachable through clear writing, useful sources, and varied perspectives.</p>
+                                <a class="community-slide__cta" href="/topics/">Browse legal topics <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                        <article class="slider__slide community-slide community-slide--olive" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=1000&amp;h=900&amp;q=85" alt="Portrait representing an independent legal writer" loading="lazy" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">Voices &amp; stories</p>
+                                <h3>Writer Connections</h3>
+                                <p>Follow contributors, discover emerging voices, and find new perspectives on the subjects you care about.</p>
+                                <a class="community-slide__cta" href="/authors/">Find contributors <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                        <article class="slider__slide community-slide community-slide--charcoal community-slide--image-right" data-slider-slide>
+                            <div class="community-slide__visual">
+                                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Books and classical architecture in a legal library" loading="lazy" decoding="async">
+                            </div>
+                            <div class="community-slide__content">
+                                <p class="community-slide__category">Ideas in dialogue</p>
+                                <h3>Academic Discussions</h3>
+                                <p>Bring research into conversation with practice, teaching, and the legal questions shaping public life.</p>
+                                <a class="community-slide__cta" href="/articles/">Read legal analysis <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="community-join"><div class="container community-join__grid"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Open to curious minds</p><h2>There is a place for your perspective here.</h2><p>Lawyers, students, academics, researchers, writers, and readers are all welcome to participate.</p><a href="/accounts/register/" class="btn btn-accent">Join Anweshon</a><p class="form-note">Frontend preview only. Registration and community actions are not connected.</p></div><div class="community-stat-panel"><div><b>12</b><span>countries in this week’s discussions</span></div><div><b>240+</b><span>contributors and readers</span></div><div><b>18</b><span>legal fields represented</span></div></div></div></section>
+</div>
+{% endblock %}

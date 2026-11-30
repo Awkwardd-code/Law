@@ -1,0 +1,40 @@
+{% load static %}
+<aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+    <div class="admin-brand">
+        <a class="admin-brand__link" href="{{ admin_home_url|default:'/admin-dashboard/' }}" aria-label="Anweshon admin overview">
+            <img class="admin-brand__logo" src="{% static 'images/anweshon-logo.svg' %}" alt="">
+            <span class="admin-brand__name">Anweshon</span>
+        </a>
+        <button class="admin-sidebar__collapse" type="button" aria-label="Collapse navigation" aria-expanded="true" data-admin-collapse>
+            <span data-icon="chevron"></span>
+        </button>
+    </div>
+    <div class="admin-sidebar__intro">
+        <span class="admin-sidebar__eyebrow">Editorial workspace</span>
+        <span class="admin-sidebar__edition">Law, ideas & community</span>
+    </div>
+    <nav class="admin-nav">
+        {% for group in admin_nav_groups %}
+            <section class="admin-nav__group" aria-label="{{ group.label }}">
+                <h2 class="admin-nav__label">{{ group.label }}</h2>
+                <ul>
+                    {% for item in group.items %}
+                        <li>
+                            <a class="admin-nav__link{% if admin_page == item.slug %} is-active{% endif %}"
+                               href="{{ item.url }}"
+                               {% if admin_page == item.slug %}aria-current="page"{% endif %}
+                               title="{{ item.label }}">
+                                <span class="admin-nav__icon" data-icon="{{ item.icon }}" aria-hidden="true"></span>
+                                <span class="admin-nav__text">{{ item.label }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+    </nav>
+    <div class="admin-sidebar__footer">
+        <span class="admin-sidebar__status-dot" aria-hidden="true"></span>
+        <span><strong>Preview workspace</strong><small>Demo data only</small></span>
+    </div>
+</aside>

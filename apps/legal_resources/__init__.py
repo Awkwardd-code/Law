@@ -1,0 +1,1 @@
+"""Legal resources app."""

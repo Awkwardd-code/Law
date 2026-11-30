@@ -1,0 +1,72 @@
+{% load static %}
+<aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Dashboard navigation" data-dashboard-sidebar>
+    <div class="dashboard-sidebar__brand-row">
+        <a class="dashboard-brand" href="{% url 'dashboard_overview' %}" aria-label="Anweshon workspace home">
+            <img src="{% static 'images/anweshon-logo.svg' %}" alt="">
+            <span class="dashboard-brand__text"><strong>Anweshon</strong><small>MEMBER WORKSPACE</small></span>
+        </a>
+        <button class="dashboard-sidebar__collapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-pressed="false" data-sidebar-collapse>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="3.5" y="4" width="17" height="16" rx="2"></rect>
+                <path d="M9 4v16m7-11-3 3 3 3"></path>
+            </svg>
+        </button>
+        <button class="dashboard-sidebar__close" type="button" aria-label="Close navigation" data-sidebar-close>×</button>
+    </div>
+
+    <nav class="dashboard-nav" aria-label="Workspace">
+        <p class="dashboard-nav__label">Your workspace</p>
+        <a class="dashboard-nav__link{% if dashboard_page == 'overview' %} is-active{% endif %}" href="{% url 'dashboard_overview' %}"{% if dashboard_page == 'overview' %} aria-current="page"{% endif %} data-tooltip="Overview">
+            {% include "components/icons/ui_icon.html" with icon_name="landmark" %}<span>Overview</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'profile' %} is-active{% endif %}" href="{% url 'dashboard_profile' %}"{% if dashboard_page == 'profile' %} aria-current="page"{% endif %} data-tooltip="My Profile">
+            {% include "components/icons/ui_icon.html" with icon_name="users" %}<span>My Profile</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'articles' or dashboard_page == 'editor' %} is-active{% endif %}" href="{% url 'dashboard_articles' %}"{% if dashboard_page == 'articles' or dashboard_page == 'editor' %} aria-current="page"{% endif %} data-tooltip="My Articles">
+            {% include "components/icons/ui_icon.html" with icon_name="book" %}<span>My Articles</span><span class="dashboard-nav__count" data-article-count>4</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'bookmarks' %} is-active{% endif %}" href="{% url 'dashboard_bookmarks' %}"{% if dashboard_page == 'bookmarks' %} aria-current="page"{% endif %} data-tooltip="Bookmarks">
+            {% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span>Bookmarks</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'reading-history' %} is-active{% endif %}" href="{% url 'dashboard_reading_history' %}"{% if dashboard_page == 'reading-history' %} aria-current="page"{% endif %} data-tooltip="Reading History">
+            {% include "components/icons/ui_icon.html" with icon_name="clock" %}<span>Reading History</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'following' %} is-active{% endif %}" href="{% url 'dashboard_following' %}"{% if dashboard_page == 'following' %} aria-current="page"{% endif %} data-tooltip="Following">
+            {% include "components/icons/ui_icon.html" with icon_name="network" %}<span>Following</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'community' %} is-active{% endif %}" href="{% url 'dashboard_community' %}"{% if dashboard_page == 'community' %} aria-current="page"{% endif %} data-tooltip="Community Activity">
+            {% include "components/icons/ui_icon.html" with icon_name="globe" %}<span>Community Activity</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'notifications' %} is-active{% endif %}" href="{% url 'dashboard_notifications' %}"{% if dashboard_page == 'notifications' %} aria-current="page"{% endif %} data-tooltip="Notifications">
+            {% include "components/icons/ui_icon.html" with icon_name="message" %}<span>Notifications</span><span class="dashboard-nav__count dashboard-nav__count--unread" data-sidebar-unread>3</span>
+        </a>
+
+        <p class="dashboard-nav__label">Publishing</p>
+        <a class="dashboard-nav__link{% if dashboard_page == 'editor' %} is-active{% endif %}" href="{% url 'dashboard_article_create' %}"{% if dashboard_page == 'editor' %} aria-current="page"{% endif %} data-tooltip="Write an Article">
+            {% include "components/icons/ui_icon.html" with icon_name="sparkle" %}<span>Write an Article</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'drafts' %} is-active{% endif %}" href="{% url 'dashboard_drafts' %}"{% if dashboard_page == 'drafts' %} aria-current="page"{% endif %} data-tooltip="My Drafts">
+            {% include "components/icons/ui_icon.html" with icon_name="edit" %}<span>My Drafts</span><span class="dashboard-nav__count" data-draft-count>2</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'submissions' %} is-active{% endif %}" href="{% url 'dashboard_submissions' %}"{% if dashboard_page == 'submissions' %} aria-current="page"{% endif %} data-tooltip="Submission Status">
+            {% include "components/icons/ui_icon.html" with icon_name="file" %}<span>Submission Status</span>
+        </a>
+
+        <p class="dashboard-nav__label">Account</p>
+        <a class="dashboard-nav__link{% if dashboard_page == 'settings' %} is-active{% endif %}" href="{% url 'dashboard_settings' %}"{% if dashboard_page == 'settings' %} aria-current="page"{% endif %} data-tooltip="Account Settings">
+            {% include "components/icons/ui_icon.html" with icon_name="settings" %}<span>Account Settings</span>
+        </a>
+        <a class="dashboard-nav__link{% if dashboard_page == 'help' %} is-active{% endif %}" href="{% url 'dashboard_help' %}"{% if dashboard_page == 'help' %} aria-current="page"{% endif %} data-tooltip="Help & Support">
+            {% include "components/icons/ui_icon.html" with icon_name="help" %}<span>Help &amp; Support</span>
+        </a>
+        <a class="dashboard-nav__link dashboard-nav__link--logout" href="{% url 'auth_logout' %}" data-tooltip="Log out">
+            {% include "components/icons/ui_icon.html" with icon_name="arrow" %}<span>Log out</span>
+        </a>
+    </nav>
+
+    <div class="dashboard-sidebar__footer">
+        <div class="dashboard-sidebar__community-mark" aria-hidden="true">{% include "components/icons/ui_icon.html" with icon_name="globe" %}</div>
+        <div><strong>Knowledge travels farther together.</strong><span>Explore the community</span></div>
+        <a href="/community/" aria-label="Explore the public community">↗</a>
+    </div>
+</aside>

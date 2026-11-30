@@ -1,0 +1,71 @@
+# Deploy to Vercel
+
+## Vercel setup
+
+1. Import the project into Vercel from its Git repository, or use the Vercel
+   CLI from the project root. Vercel detects `manage.py` and the Django
+   application in `config/asgi.py`/`config/wsgi.py`.
+2. Keep the project root at the repository root. Vercel installs the runtime
+   packages from root `requirements.txt` and collects Django static files into
+   `STATIC_ROOT`, then serves them from its CDN.
+3. Configure these environment variables for Preview and Production:
+
+   | Variable | Required value |
+   |---|---|
+   | `DJANGO_SETTINGS_MODULE` | `config.settings.production` |
+   | `SECRET_KEY` | A unique random value of at least 50 characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. |
+   | `ALLOWED_HOSTS` | Comma-separated production domain(s), e.g. `example.com,www.example.com`. Vercel's `VERCEL_URL` is added automatically when present. |
+   | `CSRF_TRUSTED_ORIGINS` | Comma-separated HTTPS origins for custom domains, e.g. `https://example.com,https://www.example.com`. The current `VERCEL_URL` origin is added automatically. |
+   | `MONGODB_URI` | Add the private Atlas connection URI only when enabling workflows that actually use MongoDB. |
+   | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
+
+   Never commit deployment secrets or put them in a public Vercel variable.
+   Django production settings keep `DEBUG=False`, enforce secure cookies and
+   HTTPS, and reject a missing/weak secret.
+4. Deploy a Preview first. Verify the home page, article list/detail, static
+   assets, and expected responsive layouts. Then configure the production
+   domain and deploy Production.
+
+Vercel's Django guide: <https://vercel.com/docs/frameworks/full-stack/django>.
+
+## Local production-mode checks
+
+For an actual Vercel-compatible local preview, use the Vercel CLI (version
+50.38.0 or newer) after linking the project:
+
+```powershell
+vercel env pull .env.local
+vercel dev
+```
+
+For Django's production configuration check, populate the production values in
+the current PowerShell process (or use a non-production test secret and host),
+then run:
+
+```powershell
+$env:DJANGO_SETTINGS_MODULE = "config.settings.production"
+$env:SECRET_KEY = "a-unique-random-secret-with-at-least-50-characters"
+$env:ALLOWED_HOSTS = "localhost,127.0.0.1"
+python manage.py check --deploy
+```
+
+The security check may warn that HSTS is not enabled for all subdomains or
+preloaded. Enable those options only after confirming every affected
+subdomain is HTTPS-only; production settings intentionally avoid forcing HSTS
+policy on unverified subdomains.
+
+## Current functionality and persistence limits
+
+This deployment serves the existing Django-rendered public site. Article
+content, accounts, publishing workflows, community interactions, and both
+dashboards are currently sample/preview experiences; their browser state is
+not a durable shared database. The selected MongoDB Atlas direction is not
+connected end-to-end to those features yet. Do not enable user sign-up,
+publishing, or moderation as production workflows until persistence,
+authorization, migrations, backups, and integration tests are implemented.
+
+Vercel function storage is ephemeral. Do not use the project SQLite file or
+local `media/` directory for production records/uploads. Django's built-in
+`/admin/` also needs a deliberately configured persistent framework database
+and user model before operational use; the custom `/admin-dashboard/` is only
+a preview.

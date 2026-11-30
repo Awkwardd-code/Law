@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="22" x2="448" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#554529"/>
+      <stop offset="1" stop-color="#B18D4F"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="160" y1="68" x2="320" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7E5"/>
+      <stop offset="1" stop-color="#E7D5AC"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" rx="20" fill="url(#bg)"/>
+  <circle cx="389" cy="58" r="90" fill="#F3DDA9" fill-opacity=".12"/>
+  <circle cx="78" cy="263" r="96" fill="#F3DDA9" fill-opacity=".1"/>
+  <path d="M125 105 240 52l115 53H125Z" fill="#F0D9A5"/>
+  <path d="M145 116h190v15H145z" fill="#C5A667"/>
+  <path d="M160 137h25v73h-25zM207 137h25v73h-25zM254 137h25v73h-25zM301 137h25v73h-25z" fill="url(#stone)"/>
+  <path d="M137 211h206v18H137zM120 232h240v15H120z" fill="#E9D7B3"/>
+  <path d="M240 94v44M205 118h70" stroke="#816632" stroke-linecap="round" stroke-width="5"/>
+  <path d="m205 119-17 36h34l-17-36ZM275 119l-17 36h34l-17-36Z" fill="#D6B86F" stroke="#816632" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M177 157h56M247 157h56" stroke="#816632" stroke-linecap="round" stroke-width="3"/>
+</svg>

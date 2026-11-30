@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Access Restricted | Anweshon{% endblock %}
+
+{% block content %}
+<section class="error-page" aria-labelledby="error-title">
+    <div class="container error-page__inner">
+        <div class="error-page__code" aria-hidden="true">403</div>
+        <p class="error-page__eyebrow">Access restricted</p>
+        <h1 id="error-title">This page is reserved for another path.</h1>
+        <p class="error-page__message">You do not have permission to view this resource. Sign in with the appropriate account or return to a public page.</p>
+        <div class="error-page__actions">
+            <a href="{% url 'auth_login' %}" class="btn btn-primary">Log in</a>
+            <a href="{% url 'home' %}" class="btn btn-outline">Return home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

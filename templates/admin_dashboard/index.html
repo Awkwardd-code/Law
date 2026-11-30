@@ -1,0 +1,18 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block content %}
+<div class="admin-workspace" data-admin-root data-page="{{ admin_page }}" data-admin-home-url="{{ admin_home_url }}" data-today="{{ admin_date|date:'F j, Y' }}">
+    <header class="admin-page-heading">
+        <div>
+            <p class="admin-eyebrow"><span aria-hidden="true"></span>ANWESHON / ADMIN</p>
+            <h1>{{ admin_title }}</h1>
+            <p>{{ admin_description }}</p>
+        </div>
+        <div class="admin-page-heading__actions" data-admin-page-actions></div>
+    </header>
+    <div class="admin-app" data-admin-app aria-live="polite" aria-busy="true">
+        <div class="admin-loading" role="status"><span></span>Preparing your workspace…</div>
+    </div>
+</div>
+<noscript><p class="admin-noscript">Enable JavaScript to use this interactive preview. No changes are sent to a server.</p></noscript>
+{% endblock %}

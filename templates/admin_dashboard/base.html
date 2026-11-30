@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123b32">
+    <title>{% block title %}{{ admin_title|default:"Admin workspace" }} | Anweshon{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/anweshon-logo.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-shell" data-admin-shell>
+    {% include "admin_dashboard/includes/sidebar.html" %}
+    <button class="admin-sidebar-backdrop" type="button" aria-label="Close navigation" data-admin-sidebar-close></button>
+    <div class="admin-main">
+        {% include "admin_dashboard/includes/topbar.html" %}
+        <main class="admin-content">
+            {% block content %}{% endblock %}
+        </main>
+        {% include "admin_dashboard/includes/footer.html" %}
+    </div>
+    <div class="admin-toast" role="status" aria-live="polite" data-admin-toast></div>
+    <script src="{% static 'js/components.js' %}"></script>
+    <script src="{% static 'js/admin-data.js' %}"></script>
+    <script src="{% static 'js/admin.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

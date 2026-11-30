@@ -1,0 +1,71 @@
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    {% if icon_name == "scale" %}
+    <path d="M12 3v18M5 7h14M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7zM7 21h10" />
+    {% elif icon_name == "book" %}
+    <path d="M12 7v14M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23V5.5zm18 0A2.5 2.5 0 0 0 18.5 3H12v18h6.5a2.5 2.5 0 0 1 2.5 2V5.5z" />
+    {% elif icon_name == "globe" %}
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+    {% elif icon_name == "shield" %}
+    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+    <path d="m9 12 2 2 4-4" />
+    {% elif icon_name == "users" %}
+    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="10" cy="7" r="4" />
+    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+    {% elif icon_name == "message" %}
+    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" />
+    {% elif icon_name == "clock" %}
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+    {% elif icon_name == "edit" %}
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z" />
+    {% elif icon_name == "file" %}
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+    <path d="M14 2v6h6M8 13h8m-8 4h8" />
+    {% elif icon_name == "settings" %}
+    <circle cx="12" cy="12" r="3" />
+    <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z" transform="translate(-1 -1)" />
+    {% elif icon_name == "help" %}
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.4-1.8 2.7m0 3h.01" />
+    {% elif icon_name == "bell" %}
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+    <path d="M10 21h4" />
+    {% elif icon_name == "network" %}
+    <circle cx="12" cy="12" r="3" />
+    <circle cx="5" cy="5" r="2" />
+    <circle cx="19" cy="5" r="2" />
+    <circle cx="5" cy="19" r="2" />
+    <circle cx="19" cy="19" r="2" />
+    <path d="m7 7 3 3m4 0 3-3m-10 10 3-3m4 0 3 3" />
+    {% elif icon_name == "bookmark" %}
+    <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5z" />
+    {% elif icon_name == "leaf" %}
+    <path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 10-6 10-14V4h-2z" />
+    <path d="M4 21c3-5 7-8 12-10" />
+    {% elif icon_name == "cpu" %}
+    <rect x="5" y="5" width="14" height="14" rx="2" />
+    <path d="M9 9h6v6H9zM9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4" />
+    {% elif icon_name == "landmark" %}
+    <path d="M3 21h18M4 18h16M5 10v8m7-8v8m7-8v8M3 7l9-4 9 4v2H3V7z" />
+    {% elif icon_name == "briefcase" %}
+    <rect x="3" y="7" width="18" height="14" rx="2" />
+    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-13 5h18m-11 0v2h4v-2" />
+    {% elif icon_name == "mail" %}
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+    {% elif icon_name == "sparkle" %}
+    <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+    <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14z" />
+    {% elif icon_name == "search" %}
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4" />
+    {% elif icon_name == "arrow" %}
+    <path d="M5 12h14m-6-6 6 6-6 6" />
+    {% else %}
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 8v8m-4-4h8" />
+    {% endif %}
+</svg>

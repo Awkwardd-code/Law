@@ -1,0 +1,39 @@
+<header class="dashboard-topbar">
+    <div class="dashboard-topbar__leading">
+        <button class="dashboard-mobile-toggle" type="button" aria-label="Open dashboard navigation" aria-controls="dashboard-sidebar" aria-expanded="false" data-sidebar-open>
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="dashboard-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'dashboard_overview' %}">Workspace</a><span aria-hidden="true">/</span><strong>{{ dashboard_title }}</strong>
+        </nav>
+    </div>
+    <div class="dashboard-topbar__tools">
+        <button class="dashboard-global-search__toggle" type="button" aria-label="Open workspace search" aria-expanded="false" aria-controls="dashboard-global-search-input" data-global-search-toggle>
+            {% include "components/icons/ui_icon.html" with icon_name="search" %}
+        </button>
+        <form class="dashboard-global-search" action="{% url 'dashboard_articles' %}" method="get" role="search">
+            {% include "components/icons/ui_icon.html" with icon_name="search" %}
+            <input id="dashboard-global-search-input" type="search" name="q" placeholder="Search articles, authors, topics..." aria-label="Search articles, authors, and topics" data-dashboard-global-search>
+            <button class="dashboard-global-search__clear" type="button" aria-label="Clear search query" data-global-search-clear hidden>×</button>
+            <kbd>⌘ K</kbd>
+        </form>
+        <a class="dashboard-icon-button dashboard-notification-link" href="{% url 'dashboard_notifications' %}" aria-label="Notifications, 3 unread">
+            {% include "components/icons/ui_icon.html" with icon_name="bell" %}
+            <span class="dashboard-notification-dot" data-header-unread></span>
+        </a>
+        <div class="dashboard-profile-menu dropdown">
+            <button class="dashboard-profile-trigger dropdown-toggle" type="button" aria-expanded="false" aria-label="Open profile menu">
+                <span class="dashboard-avatar dashboard-avatar--small"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt=""></span>
+                <span class="dashboard-profile-trigger__meta"><strong data-dashboard-user-name>Alex Morgan</strong><small data-dashboard-user-role>Researcher / Academic</small></span>
+                <span class="dashboard-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="dropdown-menu dashboard-profile-dropdown" role="menu" aria-label="Profile menu">
+                <a class="dropdown-item" href="{% url 'dashboard_profile' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="users" %}View Profile</a>
+                <a class="dropdown-item" href="{% url 'dashboard_articles' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="book" %}My Articles</a>
+                <a class="dropdown-item" href="{% url 'dashboard_settings' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="settings" %}Account Settings</a>
+                <a class="dropdown-item" href="{% url 'dashboard_help' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="help" %}Help &amp; Support</a>
+                <a class="dropdown-item dashboard-profile-dropdown__logout" href="{% url 'auth_logout' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="arrow" %}Log out</a>
+            </div>
+        </div>
+    </div>
+</header>

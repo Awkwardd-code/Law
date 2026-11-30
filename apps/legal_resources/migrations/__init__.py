@@ -1,0 +1,1 @@
+"""Legal resource migrations package."""

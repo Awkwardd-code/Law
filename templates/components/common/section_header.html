@@ -1,0 +1,9 @@
+<div class="section-header">
+    <div>
+        <p class="eyebrow">Overview</p>
+        <h2>{{ title|default:'Section title' }}</h2>
+    </div>
+    {% if action_text %}
+        <a href="{{ action_url|default:'#' }}" class="btn btn-secondary btn-sm">{{ action_text }}</a>
+    {% endif %}
+</div>

@@ -1,0 +1,148 @@
+body.login {
+    background: #f4f7f4;
+    color: #263a31;
+}
+
+.login #container {
+    width: min(460px, calc(100% - 32px));
+    margin: min(10vh, 80px) auto;
+    overflow: hidden;
+    border: 1px solid #e1e9e2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(18, 59, 50, .12);
+}
+
+.login #header {
+    background: #123b32;
+    color: #fff;
+}
+
+.login #site-name a:link,
+.login #site-name a:visited {
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.login #site-name {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.login #site-name .admin-site-context {
+    color: #c1d8c6;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.login #content {
+    padding: 28px;
+    border-radius: 0 0 12px 12px;
+    background: #fff;
+}
+
+.login #content-main {
+    float: none;
+    width: 100%;
+}
+
+.login #login-form .form-row {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+}
+
+.login #login-form .form-row label {
+    display: block;
+    float: none;
+    margin: 0 0 6px;
+    padding: 0;
+    color: #526357;
+    font-weight: 600;
+}
+
+.login #login-form input[type="text"],
+.login #login-form input[type="password"] {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d8e2d9;
+    border-radius: 7px;
+    background: #fff;
+    color: #263a31;
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.login #login-form input[type="text"]:focus,
+.login #login-form input[type="password"]:focus {
+    border-color: #75a982;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(60, 138, 89, .14);
+}
+
+.login #login-form .submit-row {
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: right;
+}
+
+.login #login-form .submit-row input {
+    min-height: 42px;
+    padding: 9px 20px;
+    border: 1px solid #123b32;
+    border-radius: 7px;
+    background: #123b32;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.login #login-form .submit-row input:hover {
+    transform: translateY(-1px);
+    border-color: #205840;
+    background: #205840;
+    box-shadow: 0 5px 13px rgba(18, 59, 50, .18);
+}
+
+.login #login-form .submit-row input:active {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .login #container {
+        margin: 24px auto;
+    }
+
+    .login #content {
+        padding: 22px;
+    }
+
+    .login #site-name .admin-site-context {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login #login-form input[type="text"],
+    .login #login-form input[type="password"],
+    .login #login-form .submit-row input {
+        transition-duration: .01ms;
+    }
+
+    .login #login-form .submit-row input:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,16 @@
+<div class="user-menu dropdown">
+    <button type="button" class="user-menu__trigger dropdown-toggle" aria-expanded="false" aria-label="Profile menu">
+        <span class="avatar avatar-sm avatar--default" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt=""></span>
+        <span class="user-menu__meta">
+            <strong>{{ user.get_full_name|default:user.username }}</strong>
+            <small>Community member</small>
+        </span>
+        <span class="caret">▾</span>
+    </button>
+    <div class="dropdown-menu user-menu__dropdown" role="menu" aria-label="User menu">
+        <a href="{% url 'dashboard_profile' %}" class="dropdown-item">Profile</a>
+        <a href="{% url 'dashboard_settings' %}" class="dropdown-item">Settings</a>
+        <a href="{% url 'dashboard_overview' %}" class="dropdown-item">Dashboard</a>
+        <a href="{% url 'auth_logout' %}" class="dropdown-item text-danger">Logout</a>
+    </div>
+</div>

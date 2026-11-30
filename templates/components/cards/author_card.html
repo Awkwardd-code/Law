@@ -1,0 +1,9 @@
+<article class="author-card" data-author-card data-name="{{ name|lower }}" data-expertise="{{ expertise|lower }}" data-role="{{ designation|lower }}">
+    <div class="author-card__avatar" aria-hidden="true">{% if image_url %}<img src="{{ image_url }}" alt="" loading="lazy" decoding="async">{% else %}{{ initials }}{% endif %}</div>
+    <p class="author-card__designation">{{ designation }}</p>
+    <h3>{{ name }}</h3>
+    <p class="author-card__organization">{{ organization }}</p>
+    <p class="author-card__bio">{{ bio }}</p>
+    <div class="author-card__expertise">{{ expertise }}</div>
+    <div class="author-card__footer"><span>{{ articles }} publications</span><button type="button" class="btn btn-outline btn-sm" data-follow aria-pressed="false">Follow</button></div>
+</article>

@@ -1,0 +1,8 @@
+<div class="empty-state" data-empty-state hidden>
+    <div class="empty-state__icon" aria-hidden="true">{{ icon|default:"⌕" }}</div>
+    <h3>{{ title|default:"No results found" }}</h3>
+    <p>{{ message|default:"There are no items to show right now." }}</p>
+    {% if action_url and action_label %}
+        <a class="btn btn-primary btn-sm" href="{{ action_url }}">{{ action_label }}</a>
+    {% endif %}
+</div>

@@ -1,0 +1,50 @@
+<header class="admin-topbar">
+    <div class="admin-topbar__leading">
+        <button class="admin-sidebar-toggle" type="button" aria-label="Open navigation" aria-controls="admin-sidebar" aria-expanded="false" data-admin-open>
+            <span data-icon="menu" aria-hidden="true"></span>
+        </button>
+        <nav class="admin-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ admin_home_url }}">Workspace</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ admin_title }}</span>
+        </nav>
+    </div>
+    <div class="admin-topbar__tools">
+        <form class="admin-search" role="search" data-admin-search-form>
+            <span class="admin-search__icon" data-icon="search" aria-hidden="true"></span>
+            <label class="sr-only" for="admin-search-input">Search this page</label>
+            <input id="admin-search-input" type="search" placeholder="Search articles, authors, topics..." autocomplete="off" data-admin-search>
+            <button class="admin-search__clear" type="button" aria-label="Clear search" hidden data-admin-search-clear>&times;</button>
+            <kbd aria-hidden="true">/</kbd>
+        </form>
+        <p class="sr-only" role="status" aria-live="polite" data-admin-search-status></p>
+        <button class="admin-icon-button admin-search-toggle" type="button" aria-label="Open search" aria-expanded="false" data-admin-search-toggle>
+            <span data-icon="search" aria-hidden="true"></span>
+        </button>
+        <div class="admin-dropdown">
+            <button class="admin-icon-button" type="button" aria-label="Notifications, 3 unread" aria-expanded="false" data-admin-dropdown-toggle>
+                <span data-icon="bell" aria-hidden="true"></span>
+                <span class="admin-notification-dot" aria-hidden="true"></span>
+            </button>
+            <div class="admin-dropdown__menu admin-notifications" hidden>
+                <div class="admin-dropdown__heading"><strong>Notifications</strong><span>3 new</span></div>
+                <a href="{{ admin_home_url }}community/"><span class="admin-notifications__dot"></span><span><strong>4 stories need review</strong><small>Editorial queue · 12 min ago</small></span></a>
+                <a href="{{ admin_home_url }}messages/"><span class="admin-notifications__dot"></span><span><strong>2 new reader messages</strong><small>Inbox · 38 min ago</small></span></a>
+                <a href="{{ admin_home_url }}newsletter/"><span class="admin-notifications__dot"></span><span><strong>Weekly digest is ready</strong><small>Newsletter · 1 hour ago</small></span></a>
+                <a class="admin-notifications__all" href="{{ admin_home_url }}audit/">View activity</a>
+            </div>
+        </div>
+        <div class="admin-dropdown admin-profile">
+            <button class="admin-profile__trigger" type="button" aria-expanded="false" data-admin-dropdown-toggle>
+                <span class="admin-avatar" aria-hidden="true" data-admin-profile-avatar>SA</span>
+                <span class="admin-profile__meta"><strong data-admin-profile-name>Sadia Ahmed</strong><small>Workspace admin</small></span>
+                <span class="admin-profile__chevron" data-icon="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="admin-dropdown__menu admin-profile__menu" hidden>
+                <a href="{{ admin_home_url }}profile/"><span data-icon="author" aria-hidden="true"></span>My profile</a>
+                <a href="{{ admin_home_url }}settings/"><span data-icon="settings" aria-hidden="true"></span>Workspace settings</a>
+                <a href="{{ admin_home_url }}help/"><span data-icon="help" aria-hidden="true"></span>Help & support</a>
+            </div>
+        </div>
+    </div>
+</header>

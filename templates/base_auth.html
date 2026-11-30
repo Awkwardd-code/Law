@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Anweshon Account{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/anweshon-logo.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/public.css' %}">
+</head>
+<body class="auth-page {% block auth_page_class %}auth-page--login{% endblock %}">
+    <div class="auth-layout">
+        <aside class="auth-visual" aria-label="About Anweshon">
+            <div class="auth-visual__image" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="" fetchpriority="high">
+            </div>
+            <a class="auth-brand auth-brand--visual" href="{% url 'home' %}" aria-label="Anweshon home">
+                <img src="{% static 'images/anweshon-logo.svg' %}" alt="">
+                <span><strong>Anweshon</strong><small>Law · Ideas · Community</small></span>
+            </a>
+            <div class="auth-visual__copy">
+                <p class="auth-visual__eyebrow">{% block editorial_eyebrow %}A global home for legal ideas{% endblock %}</p>
+                <h2>{% block editorial_heading %}Knowledge travels farther when it is shared.{% endblock %}</h2>
+                <p>{% block editorial_description %}Discover thoughtful writing, fresh perspectives, and a community exploring law across borders.{% endblock %}</p>
+                <blockquote>“Clear knowledge makes room for better conversations.”</blockquote>
+            </div>
+            <p class="auth-visual__footer">Research <span aria-hidden="true">·</span> Perspectives <span aria-hidden="true">·</span> Community</p>
+        </aside>
+        <main class="auth-main">
+            <div class="auth-main__inner">
+                <a class="auth-brand auth-brand--mobile" href="{% url 'home' %}" aria-label="Anweshon home">
+                    <img src="{% static 'images/anweshon-logo.svg' %}" alt="">
+                    <span><strong>Anweshon</strong><small>Law · Ideas · Community</small></span>
+                </a>
+                {% block content %}{% endblock %}
+                <p class="auth-footnote">Anweshon is an independent legal publishing and community platform.</p>
+            </div>
+        </main>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
