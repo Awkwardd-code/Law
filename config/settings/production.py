@@ -67,9 +67,26 @@ if vercel_url:
     ):
         raise ImproperlyConfigured('VERCEL_URL must be a hostname, not a URL.')
     vercel_host = _validated_host(vercel_url)
-    if not re.fullmatch(r'law-nu-five(?:-[a-z0-9-]+)?\.vercel\.app', vercel_host):
+    project_name = os.environ.get(
+        'VERCEL_PROJECT_NAME', primary_host.split('.', 1)[0]
+    ).strip().lower()
+    project_slug = re.sub(r'[^a-z0-9]+', '-', project_name).strip('-')
+    vercel_suffix = '.vercel.app'
+    deployment_label = (
+        vercel_host[: -len(vercel_suffix)]
+        if vercel_host.endswith(vercel_suffix)
+        else ''
+    )
+    if (
+        not project_slug
+        or not deployment_label
+        or (
+            deployment_label != project_slug
+            and not deployment_label.startswith(f'{project_slug}-')
+        )
+    ):
         raise ImproperlyConfigured(
-            'VERCEL_URL must be a Vercel deployment hostname for the law project.'
+            'VERCEL_URL must be a Vercel deployment hostname for this project.'
         )
 
 ALLOWED_HOSTS = list(

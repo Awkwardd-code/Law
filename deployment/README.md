@@ -23,9 +23,11 @@
    Never commit deployment secrets or put them in a public Vercel variable.
    Django production settings keep `DEBUG=False`, enforce secure cookies and
    HTTPS, reject a missing/weak secret, and reject wildcard host entries.
-   Vercel's `VERCEL_URL` is accepted only as an exact
-   `law-nu-five-*.vercel.app` deployment hostname; it is not configured as a
-   broad wildcard.
+   Vercel's exact `VERCEL_URL` is accepted only when its `.vercel.app`
+   hostname equals or begins with Vercel's `VERCEL_PROJECT_NAME` slug
+   (automatically provided when Vercel system environment variables are
+   enabled). If `VERCEL_PROJECT_NAME` is unavailable, the configured primary
+   domain's first label is used. It is not configured as a broad wildcard.
 4. Deploy a Preview first. Verify the home page, article list/detail, static
    assets, and expected responsive layouts. Then configure the production
    domain and deploy Production.
