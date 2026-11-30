@@ -18,9 +18,11 @@ python manage.py test
 python manage.py runserver 127.0.0.1:8010
 ```
 
-The development settings load `.env.local` first, then `.env`, without
-overriding variables already in the process environment. Keep real credentials
-out of source control. Public pages, preview dashboards, Django admin, and the
+All Django entry points load `.env.local` first, then `.env`, without
+overriding variables already in the process environment. Put local settings
+and credentials in your ignored `.env`; keep the example file as a template.
+Vercel's configured environment variables take precedence, and Vercel does not
+deploy your local `.env`. Public pages, preview dashboards, Django admin, and the
 `/api/` URL tree share this Django server. API paths are scaffolding, not
 implemented endpoints.
 

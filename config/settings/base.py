@@ -1,7 +1,10 @@
 import os
 from pathlib import Path
 
+from config.env import load_environment
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+load_environment()
 
 SECRET_KEY = os.environ.get('SECRET_KEY', '')
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'

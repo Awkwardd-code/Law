@@ -1,16 +1,12 @@
 #!/usr/bin/env python
 import os
 import sys
-from pathlib import Path
+
+from config.env import load_environment
 
 
 def main():
-    if not os.environ.get('VERCEL'):
-        from dotenv import load_dotenv
-
-        project_root = Path(__file__).resolve().parent
-        load_dotenv(project_root / '.env.local', override=False)
-        load_dotenv(project_root / '.env', override=False)
+    load_environment()
 
     if os.environ.get('VERCEL'):
         os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings.production'

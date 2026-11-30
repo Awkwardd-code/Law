@@ -17,10 +17,23 @@
    | `VERCEL_PRIMARY_DOMAIN` | `law-nu-five.vercel.app` (this is the default if unset). |
    | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `law-nu-five.vercel.app,example.com`. The production domain and the exact Vercel deployment host are also added automatically. |
    | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://example.com`. The primary, configured, and exact Vercel deployment hosts are trusted automatically; custom origins must also appear in `ALLOWED_HOSTS`. |
-   | `MONGODB_URI` | Add the private Atlas connection URI only when enabling workflows that actually use MongoDB. |
+   | `MONGODB_URI` | Private MongoDB Atlas URI using a newly rotated database-user password. Required only for workflows using MongoDB. |
    | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
+   | `EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` |
+   | `EMAIL_HOST` | `smtp.gmail.com` |
+   | `EMAIL_PORT` | `587` |
+   | `EMAIL_USE_TLS` | `True` |
+   | `EMAIL_HOST_USER` | Gmail account used for SMTP, if email is enabled. |
+   | `EMAIL_HOST_PASSWORD` | Gmail app password, if email is enabled; store as a Vercel secret. |
+   | `DEFAULT_FROM_EMAIL` | The sender address configured for the mail account. |
+   | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name, if uploads are enabled. |
+   | `CLOUDINARY_API_KEY` | Cloudinary API key, if uploads are enabled. |
+   | `CLOUDINARY_API_SECRET` | Cloudinary API secret, if uploads are enabled; store as a Vercel secret. |
 
    Never commit deployment secrets or put them in a public Vercel variable.
+   The environment templates contain placeholders only. Do not copy their
+   development `DEBUG` or local `ALLOWED_HOSTS` values into Production;
+   production settings force `DEBUG=False` and validate production hosts.
    Django production settings keep `DEBUG=False`, enforce secure cookies and
    HTTPS, reject a missing/weak secret, and reject wildcard host entries.
    Vercel's exact `VERCEL_URL` is accepted only when its `.vercel.app`
@@ -32,8 +45,10 @@
    assets, and expected responsive layouts. Then configure the production
    domain and deploy Production.
 
-The root `.env.example` is a local-development template; Vercel does not read
-it. Add required values in the Vercel project's Environment Variables settings.
+The root `.env.example` is a local-development template. Django loads `.env`
+and `.env.local` for local commands and WSGI/ASGI starts, with existing process
+variables taking precedence. Vercel does not deploy your local `.env`; add
+required production values in the Vercel project's Environment Variables settings.
 Email, Cloudinary, and MongoDB credentials are optional until those
 integrations are enabled. See `deployment/.env.production.example` for the
 complete production variable names, but replace every sample value privately
