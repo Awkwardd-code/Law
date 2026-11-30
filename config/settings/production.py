@@ -24,6 +24,8 @@ def _validated_host(value):
         raise ImproperlyConfigured(
             'Production ALLOWED_HOSTS entries must be exact hostnames or IP addresses.'
         )
+    if host == 'localhost':
+        return host
     try:
         validate_domain_name(host)
     except ValidationError:

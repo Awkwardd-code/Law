@@ -1,4 +1,7 @@
 import os
+import secrets
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
@@ -44,3 +47,37 @@ class CommonTests(TestCase):
                 self.assertEqual(os.environ['ANWESHON_TEST_BASE'], 'base')
                 self.assertEqual(os.environ['ANWESHON_TEST_SHARED'], 'local')
                 self.assertEqual(os.environ['ANWESHON_TEST_PROCESS'], 'process')
+
+    def test_production_settings_accept_localhost_in_configured_hosts(self):
+        project_root = Path(__file__).resolve().parents[2]
+        environment = os.environ.copy()
+        environment.update(
+            {
+                'VERCEL': '1',
+                'DJANGO_SETTINGS_MODULE': 'config.settings.development',
+                'SECRET_KEY': secrets.token_urlsafe(64),
+                'VERCEL_PRIMARY_DOMAIN': 'law-nu-five.vercel.app',
+                'ALLOWED_HOSTS': 'localhost,127.0.0.1',
+                'CSRF_TRUSTED_ORIGINS': '',
+                'VERCEL_PROJECT_NAME': 'law',
+                'VERCEL_URL': 'law-git-main-preview.vercel.app',
+            }
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                (
+                    'import config.settings.production as settings; '
+                    "assert 'localhost' in settings.ALLOWED_HOSTS; "
+                    "assert '127.0.0.1' in settings.ALLOWED_HOSTS"
+                ),
+            ],
+            cwd=project_root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
