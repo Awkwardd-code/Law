@@ -26,6 +26,13 @@
    assets, and expected responsive layouts. Then configure the production
    domain and deploy Production.
 
+The root `.env.example` is a local-development template; Vercel does not read
+it. Add required values in the Vercel project's Environment Variables settings.
+Email, Cloudinary, and MongoDB credentials are optional until those
+integrations are enabled. See `deployment/.env.production.example` for the
+complete production variable names, but replace every sample value privately
+and never commit a filled-in copy.
+
 Vercel's Django guide: <https://vercel.com/docs/frameworks/full-stack/django>.
 
 ## Local production-mode checks
