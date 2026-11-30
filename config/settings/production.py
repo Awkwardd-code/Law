@@ -47,10 +47,8 @@ if (
         'Production requires a strong SECRET_KEY of at least 50 characters.'
     )
 
-primary_domain = (
-    os.environ.get('VERCEL_PRIMARY_DOMAIN', '').strip() or 'law-nu-five.vercel.app'
-)
-primary_host = _validated_host(primary_domain)
+primary_domain = os.environ.get('VERCEL_PRIMARY_DOMAIN', '').strip()
+primary_host = _validated_host(primary_domain) if primary_domain else ''
 configured_hosts = [
     _validated_host(host)
     for host in os.environ.get('ALLOWED_HOSTS', '').split(',')
@@ -70,7 +68,7 @@ if vercel_url:
         raise ImproperlyConfigured('VERCEL_URL must be a hostname, not a URL.')
     vercel_host = _validated_host(vercel_url)
     project_name = os.environ.get(
-        'VERCEL_PROJECT_NAME', primary_host.split('.', 1)[0]
+        'VERCEL_PROJECT_NAME', primary_host.split('.', 1)[0] if primary_host else ''
     ).strip().lower()
     project_slug = re.sub(r'[^a-z0-9]+', '-', project_name).strip('-')
     vercel_suffix = '.vercel.app'
@@ -92,8 +90,16 @@ if vercel_url:
         )
 
 ALLOWED_HOSTS = list(
-    dict.fromkeys([primary_host] + configured_hosts + ([vercel_host] if vercel_host else []))
+    dict.fromkeys(
+        ([primary_host] if primary_host else [])
+        + configured_hosts
+        + ([vercel_host] if vercel_host else [])
+    )
 )
+if not ALLOWED_HOSTS:
+    raise ImproperlyConfigured(
+        'Production requires at least one hostname in ALLOWED_HOSTS.'
+    )
 CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
 for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(','):
     origin = origin.strip().rstrip('/')

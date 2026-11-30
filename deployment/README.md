@@ -19,8 +19,8 @@
    |---|---|
    | `DJANGO_SETTINGS_MODULE` | `config.settings.production` |
    | `SECRET_KEY` | A unique random value of at least 50 characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. |
-   | `VERCEL_PRIMARY_DOMAIN` | `law-nu-five.vercel.app` (this is the default if unset). |
-   | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `law-nu-five.vercel.app,example.com`. The production domain and the exact Vercel deployment host are also added automatically. |
+   | `VERCEL_PRIMARY_DOMAIN` | Optional primary production hostname, if required. |
+   | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `example.com`. The exact Vercel deployment host is added automatically when available. |
    | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://example.com`. The primary, configured, and exact Vercel deployment hosts are trusted automatically; custom origins must also appear in `ALLOWED_HOSTS`. |
    | `MONGODB_URI` | Private MongoDB Atlas URI using a newly rotated database-user password. Required only for workflows using MongoDB. |
    | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
@@ -52,7 +52,9 @@
 
 The root `.env.example` is a local-development template. Django loads `.env`
 and `.env.local` for local commands and WSGI/ASGI starts, with existing process
-variables taking precedence. Vercel does not deploy your local `.env`; add
+variables taking precedence. Production settings must be selected explicitly
+with `DJANGO_SETTINGS_MODULE`; the `VERCEL` platform variable does not override
+the configured settings profile. Vercel does not deploy your local `.env`; add
 required production values in the Vercel project's Environment Variables settings.
 Email, Cloudinary, and MongoDB credentials are optional until those
 integrations are enabled. See `deployment/.env.production.example` for the

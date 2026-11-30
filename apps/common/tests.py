@@ -53,14 +53,13 @@ class CommonTests(TestCase):
         environment = os.environ.copy()
         environment.update(
             {
-                'VERCEL': '1',
-                'DJANGO_SETTINGS_MODULE': 'config.settings.development',
+                'DJANGO_SETTINGS_MODULE': 'config.settings.production',
                 'SECRET_KEY': secrets.token_urlsafe(64),
-                'VERCEL_PRIMARY_DOMAIN': 'law-nu-five.vercel.app',
+                'VERCEL_PRIMARY_DOMAIN': '',
                 'ALLOWED_HOSTS': 'localhost,127.0.0.1',
                 'CSRF_TRUSTED_ORIGINS': '',
-                'VERCEL_PROJECT_NAME': 'law',
-                'VERCEL_URL': 'law-git-main-preview.vercel.app',
+                'VERCEL_PROJECT_NAME': '',
+                'VERCEL_URL': '',
             }
         )
         result = subprocess.run(
@@ -85,3 +84,63 @@ class CommonTests(TestCase):
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_development_settings_read_debug_from_environment(self):
+        project_root = Path(__file__).resolve().parents[2]
+        environment = os.environ.copy()
+        environment.update(
+            {
+                'DJANGO_SETTINGS_MODULE': 'config.settings.development',
+                'SECRET_KEY': secrets.token_urlsafe(64),
+                'DEBUG': 'False',
+                'VERCEL': '1',
+            }
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                (
+                    'import config.wsgi; '
+                    'import config.asgi; '
+                    'from django.conf import settings; '
+                    'assert settings.DEBUG is False'
+                ),
+            ],
+            cwd=project_root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_production_settings_require_an_environment_host(self):
+        project_root = Path(__file__).resolve().parents[2]
+        environment = os.environ.copy()
+        environment.update(
+            {
+                'DJANGO_SETTINGS_MODULE': 'config.settings.production',
+                'SECRET_KEY': secrets.token_urlsafe(64),
+                'ALLOWED_HOSTS': '',
+                'VERCEL_PRIMARY_DOMAIN': '',
+                'VERCEL_PROJECT_NAME': '',
+                'VERCEL_URL': '',
+            }
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                'import config.settings.production',
+            ],
+            cwd=project_root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Production requires at least one hostname', result.stderr)

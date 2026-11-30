@@ -21,17 +21,18 @@ python manage.py runserver 127.0.0.1:8010
 All Django entry points load `.env.local` first, then `.env`, without
 overriding variables already in the process environment. Put local settings
 and credentials in your ignored `.env`; keep the example file as a template.
-Vercel's configured environment variables take precedence, and Vercel does not
-deploy your local `.env`. Public pages, preview dashboards, Django admin, and the
-`/api/` URL tree share this Django server. API paths are scaffolding, not
-implemented endpoints.
+The development settings are selected by default. To use another settings
+profile, set `DJANGO_SETTINGS_MODULE` in `.env` or the process environment.
+Public pages, preview dashboards, Django admin, and the `/api/` URL tree share
+this Django server. API paths are scaffolding, not implemented endpoints.
 
 ## Deploy to Vercel
 
 The project is configured for Vercel's Django/Python runtime and CDN static
 file collection. See [Vercel deployment instructions](deployment/README.md)
 for the required environment variables, local preview, and deployment checks.
-Production settings reject missing/weak secrets and require configured hosts.
+The optional production settings reject missing/weak secrets and require hosts
+from environment configuration; no production domain is embedded in the code.
 
 ## Current architecture
 

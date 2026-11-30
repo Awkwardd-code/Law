@@ -6,11 +6,6 @@ from config.env import load_environment
 
 load_environment()
 
-if os.environ.get('VERCEL'):
-    os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings.production'
-else:
-    os.environ.setdefault(
-        'DJANGO_SETTINGS_MODULE', 'config.settings.production'
-    )
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.development')
 
 application = get_asgi_application()
