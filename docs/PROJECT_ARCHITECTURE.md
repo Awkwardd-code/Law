@@ -94,7 +94,7 @@ that scope. Do not reintroduce those modules without a new product decision.
 - `config/wsgi.py` and `config/asgi.py` default to production settings.
 - Production settings require a strong environment-provided secret and
   configured allowed hosts, enable HTTPS/security headers and secure cookies,
-  and use WhiteNoise's manifest static storage for local production-mode
+  and use WhiteNoise's manifest static storage for production
   serving. Vercel collects and serves static assets from its CDN.
 - The default Django database is SQLite. MongoDB helpers connect directly via
   PyMongo. Neither SQLite nor Vercel's function filesystem is a production
