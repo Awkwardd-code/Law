@@ -2,9 +2,9 @@
 <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <div class="mobile-nav__header">
-        <a href="{% url 'home' %}" class="mobile-nav__brand" aria-label="Anweshon home">
-            <img class="brand-mark" src="{% static 'images/anweshon-logo.svg' %}" alt="">
-            <span class="brand-name">Anweshon</span>
+        <a href="{% url 'home' %}" class="mobile-nav__brand" aria-label="Law Anweshon home">
+            <img class="brand-mark" src="{% static 'images/law-anweshon-logo.svg' %}" alt="">
+            <span class="brand-name">Law Anweshon</span>
         </a>
         <button class="mobile-nav-close" aria-label="Close menu">×</button>
     </div>
@@ -12,13 +12,23 @@
         <a href="{% url 'home' %}" class="nav-link">Home</a>
         <a href="/articles/" class="nav-link">Articles</a>
         <a href="/authors/" class="nav-link">Authors</a>
-        <a href="/topics/" class="nav-link">Topics</a>
+        <div class="mobile-topics">
+            <button type="button" class="mobile-topics__toggle" id="mobile-topics-toggle" aria-expanded="false" aria-controls="mobile-topics-menu" data-topic-nav-toggle>
+                <span>Topics</span><span class="topics-nav__chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="mobile-topics__panel" id="mobile-topics-menu" aria-labelledby="mobile-topics-toggle">
+                <div class="mobile-topics__panel-inner">
+                    <a class="mobile-topics__all" href="{% url 'topics' %}">Explore all topics <span aria-hidden="true">→</span></a>
+                    {% include "components/navigation/topic_menu_groups.html" %}
+                </div>
+            </div>
+        </div>
         <a href="/community/" class="nav-link">Community</a>
         <a href="/about/" class="nav-link">About</a>
         <div class="mobile-nav__actions">
             {% if not user.is_authenticated %}
-            <a href="{% url 'auth_login' %}" class="btn btn-secondary btn-block">Log in</a>
-            <a href="{% url 'auth_register' %}" class="btn btn-primary btn-block">Sign Up</a>
+            <a href="{% url 'auth_login' %}" class="btn btn-secondary btn-block">Submit Your Manuscript</a>
+            <a href="#" class="btn btn-primary btn-block">Apply As Reviewer</a>
             {% endif %}
         </div>
         {% if user.is_authenticated %}

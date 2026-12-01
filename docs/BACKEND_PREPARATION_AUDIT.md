@@ -11,7 +11,7 @@ changed.
 
 ## Executive summary
 
-Anweshon has a substantial Django-template frontend for legal articles,
+Law Anweshon has a substantial Django-template frontend for legal articles,
 contributors, and a global community, plus member and admin dashboard previews.
 Those dashboards and most forms are explicitly demonstrations backed by static
 JavaScript data and browser storage. The project is not yet a functional

@@ -1,0 +1,6 @@
+html.pointer-interaction :focus,
+html.pointer-interaction :focus-visible,
+html.pointer-interaction :focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+}

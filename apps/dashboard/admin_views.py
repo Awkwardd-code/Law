@@ -10,7 +10,7 @@ ADMIN_PAGES = {
     'editorial': ('Editorial queue', 'Review submissions and move quality work forward.'),
     'topics': ('Topics & taxonomy', 'Keep the legal knowledge library organized.'),
     'authors': ('Authors', 'Support contributors and manage publishing access.'),
-    'members': ('Members', 'Understand and support the Anweshon community.'),
+    'members': ('Members', 'Understand and support the Law Anweshon community.'),
     'community': ('Community moderation', 'Review reports and keep conversations constructive.'),
     'messages': ('Messages', 'Respond to questions from readers and contributors.'),
     'newsletter': ('Newsletter', 'Manage subscriber growth and editorial campaigns.'),

@@ -4,21 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Anweshon Account{% endblock %}</title>
-    <link rel="icon" type="image/svg+xml" href="{% static 'images/anweshon-logo.svg' %}">
+    <title>{% block title %}Law Anweshon Account{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/law-anweshon-logo.svg' %}">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}">
-    <link rel="stylesheet" href="{% static 'css/public.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261201">
+    <link rel="stylesheet" href="{% static 'css/public.css' %}?v=20261201">
+    <link rel="stylesheet" href="{% static 'css/interaction.css' %}">
 </head>
 <body class="auth-page {% block auth_page_class %}auth-page--login{% endblock %}">
     <div class="auth-layout">
-        <aside class="auth-visual" aria-label="About Anweshon">
+        <aside class="auth-visual" aria-label="About Law Anweshon">
             <div class="auth-visual__image" aria-hidden="true">
                 <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="" fetchpriority="high">
             </div>
-            <a class="auth-brand auth-brand--visual" href="{% url 'home' %}" aria-label="Anweshon home">
-                <img src="{% static 'images/anweshon-logo.svg' %}" alt="">
-                <span><strong>Anweshon</strong><small>Law · Ideas · Community</small></span>
+            <a class="auth-brand auth-brand--visual" href="{% url 'home' %}" aria-label="Law Anweshon home">
+                <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="">
+                <span><strong>Law Anweshon</strong><small>Ideas · Justice · Community</small></span>
             </a>
             <div class="auth-visual__copy">
                 <p class="auth-visual__eyebrow">{% block editorial_eyebrow %}A global home for legal ideas{% endblock %}</p>
@@ -30,15 +31,16 @@
         </aside>
         <main class="auth-main">
             <div class="auth-main__inner">
-                <a class="auth-brand auth-brand--mobile" href="{% url 'home' %}" aria-label="Anweshon home">
-                    <img src="{% static 'images/anweshon-logo.svg' %}" alt="">
-                    <span><strong>Anweshon</strong><small>Law · Ideas · Community</small></span>
+                <a class="auth-brand auth-brand--mobile" href="{% url 'home' %}" aria-label="Law Anweshon home">
+                    <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="">
+                    <span><strong>Law Anweshon</strong><small>Ideas · Justice · Community</small></span>
                 </a>
                 {% block content %}{% endblock %}
-                <p class="auth-footnote">Anweshon is an independent legal publishing and community platform.</p>
+                <p class="auth-footnote">Law Anweshon is an independent legal publishing and community platform.</p>
             </div>
         </main>
     </div>
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/interaction.js' %}"></script>
 </body>
 </html>

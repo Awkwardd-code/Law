@@ -2,7 +2,7 @@
 
 ## Purpose and current status
 
-Anweshon is intended to be a legal publishing and global community platform.
+Law Anweshon is intended to be a legal publishing and global community platform.
 The current implementation is a Django-template frontend with static demo
 content, mock dashboards, and partial backend scaffolding. This document maps
 the existing project and records a modular direction without moving files or

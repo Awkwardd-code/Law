@@ -15,7 +15,7 @@ PAGE_DETAILS = {
     'community': ('Community Activity', 'Keep up with conversations and connections.'),
     'notifications': ('Notifications', 'Updates from your articles, community, and network.'),
     'settings': ('Account Settings', 'Manage your profile, privacy, and notification preferences.'),
-    'help': ('Help & Support', 'Find guidance for publishing and participating on Anweshon.'),
+    'help': ('Help & Support', 'Find guidance for publishing and participating on Law Anweshon.'),
 }
 
 

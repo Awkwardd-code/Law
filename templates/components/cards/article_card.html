@@ -10,7 +10,7 @@
         <p class="article-card__excerpt">{{ excerpt }}</p>
         <div class="article-card__byline">
             <span class="avatar avatar-sm" aria-hidden="true">{% if author_image_url %}<img src="{{ author_image_url }}" alt="" loading="lazy" decoding="async">{% else %}{{ initials|default:"AR" }}{% endif %}</span>
-            <span><b>{{ author|default:"Anweshon Contributor" }}</b><small>{{ role|default:"Legal Writer" }} · {{ date|default:"20 Nov 2026" }}</small></span>
+            <span><b>{{ author|default:"Law Anweshon Contributor" }}</b><small>{{ role|default:"Legal Writer" }} · {{ date|default:"20 Nov 2026" }}</small></span>
             <button type="button" class="icon-action" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}</button>
         </div>
     </div>

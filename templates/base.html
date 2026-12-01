@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Anweshon | Law, Ideas & Community{% endblock %}</title>
-    <link rel="icon" type="image/svg+xml" href="{% static 'images/anweshon-logo.svg' %}">
+    <title>{% block title %}Law Anweshon | Legal Ideas & Community{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/law-anweshon-logo.svg' %}">
     <link rel="stylesheet" href="{% static "css/base.css" %}">
-    <link rel="stylesheet" href="{% static "css/components.css" %}">
-    <link rel="stylesheet" href="{% static "css/public.css" %}">
+    <link rel="stylesheet" href="{% static "css/components.css" %}?v=20261201-3">
+    <link rel="stylesheet" href="{% static "css/public.css" %}?v=20261201">
+    <link rel="stylesheet" href="{% static "css/interaction.css" %}">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -18,8 +19,9 @@
         {% block content %}{% endblock %}
     </main>
     {% include "components/footer/footer.html" %}
-    <script src="{% static "js/components.js" %}"></script>
+    <script src="{% static "js/components.js" %}?v=20261201-3"></script>
     <script src="{% static "js/main.js" %}"></script>
+    <script src="{% static "js/interaction.js" %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

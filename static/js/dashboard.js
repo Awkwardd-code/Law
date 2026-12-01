@@ -289,7 +289,7 @@
 
     function draftsMarkup() {
         const drafts = state.drafts.slice().sort(function (a, b) { return b.updated.localeCompare(a.updated); });
-        return '<div class="dash-demo-notice">' + icon("sparkle") + "<span>Draft changes are stored in this browser only. They are not sent to Anweshon.</span></div>" + filterToolbar("drafts", Array.from(new Set(drafts.map(function (item) { return item.category; })))) + filteredList(drafts, draftCard, "drafts", 6);
+        return '<div class="dash-demo-notice">' + icon("sparkle") + "<span>Draft changes are stored in this browser only. They are not sent to Law Anweshon.</span></div>" + filterToolbar("drafts", Array.from(new Set(drafts.map(function (item) { return item.category; })))) + filteredList(drafts, draftCard, "drafts", 6);
     }
 
     function draftCard(draft) {
@@ -465,7 +465,7 @@
             '<div class="dash-toolbar"><label class="dash-search">' + icon("search") + '<input class="dash-field" type="search" placeholder="Search help articles" aria-label="Search help articles" data-help-search></label></div>' +
             '<div class="dash-help-grid">' + [["Account & Profile", "users"], ["Publishing & Articles", "book"], ["Community Guidelines", "globe"]].map(function (item, index) { return '<a class="dash-help-card" href="#help-faq-' + index + '"><span class="dash-help-card__icon">' + icon(item[1]) + "</span><h3>" + item[0] + "</h3><p>Browse practical guidance and common questions.</p></a>"; }).join("") + "</div>" +
             '<div class="dash-two-col"><section class="dash-card">' + cardHeader("Frequently asked questions", "Search the workspace help guide") + '<div class="dash-card__body dash-faq-list" data-help-list>' + questions.map(function (item, index) { return '<details id="help-faq-' + index + '" data-help-item data-search="' + escapeHTML(item[0] + " " + item[1]) + '"><summary>' + escapeHTML(item[0]) + '<span aria-hidden="true">+</span></summary><p>' + escapeHTML(item[1]) + (item[2] === "contact" ? ' <a href="/contact/">Contact Us →</a>' : ' <a href="/dashboard/' + item[2] + '/">Open ' + escapeHTML(destinations[item[2]]) + " →</a>") + "</p></details>"; }).join("") + "</div></section>" +
-            '<aside class="dash-card">' + cardHeader("Need a person?", "The support channel is a public page") + '<div class="dash-card__body"><p class="dash-help-aside-copy">For help with the site, editorial questions, or inappropriate content, get in touch with the Anweshon team.</p><a class="dash-btn dash-btn--primary" href="/contact/">' + icon("message") + "Contact Support</a><div class=\"dash-help-legal-links\"><a href=\"/privacy/\">Privacy Policy</a><a href=\"/terms/\">Terms &amp; Conditions</a></div></div></aside></div>";
+            '<aside class="dash-card">' + cardHeader("Need a person?", "The support channel is a public page") + '<div class="dash-card__body"><p class="dash-help-aside-copy">For help with the site, editorial questions, or inappropriate content, get in touch with the Law Anweshon team.</p><a class="dash-btn dash-btn--primary" href="/contact/">' + icon("message") + "Contact Support</a><div class=\"dash-help-legal-links\"><a href=\"/privacy/\">Privacy Policy</a><a href=\"/terms/\">Terms &amp; Conditions</a></div></div></aside></div>";
     }
 
     function render() {
@@ -490,6 +490,7 @@
             return;
         }
         app.innerHTML = renderPage();
+        addMissingPlaceholders(app);
         pageActions();
         updateHeader();
         if (page === "drafts" || page === "bookmarks" || page === "reading-history") updateFilteredList();
@@ -500,6 +501,37 @@
             applyArticleFilters();
         }
         if (page === "editor") updateEditorMetrics();
+    }
+
+    function addMissingPlaceholders(root) {
+        const fields = root.querySelectorAll(
+            'input:not([placeholder]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="date"]):not([type="submit"]):not([type="button"]), textarea:not([placeholder])'
+        );
+        fields.forEach(function (field) {
+            const wrapper = field.closest(".dash-form-field");
+            const label = wrapper ? wrapper.querySelector("label") : null;
+            const labelText = label ? label.textContent.replace(/\s+/g, " ").trim() : field.name;
+            const cleanLabel = labelText.replace(/\s*\(optional\)\s*/i, "").toLowerCase();
+            if (field.type === "email") {
+                field.placeholder = "you@example.com";
+            } else if (field.type === "password") {
+                field.placeholder = field.id === "confirm-password"
+                    ? "Re-enter your new password"
+                    : "Enter " + cleanLabel;
+            } else if (field.type === "url") {
+                field.placeholder = field.id === "profile-linkedin"
+                    ? "https://linkedin.com/in/your-profile"
+                    : "https://yourwebsite.com";
+            } else if (field.id === "profile-interests") {
+                field.placeholder = "e.g. Human rights, constitutional law";
+            } else if (field.tagName === "TEXTAREA") {
+                field.placeholder = field.id === "profile-bio"
+                    ? "Introduce your background, interests, and experience."
+                    : "Write " + cleanLabel;
+            } else {
+                field.placeholder = "Enter " + cleanLabel;
+            }
+        });
         if (page === "following") applyFollowFilter();
         if (page === "notifications") applyNotificationFilter();
         if (page === "help") applyHelpFilter();

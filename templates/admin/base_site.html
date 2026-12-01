@@ -1,16 +1,23 @@
 {% extends "admin/base.html" %}
 {% load static %}
 
-{% block title %}{{ title }} | Anweshon{% endblock %}
+{% block title %}{{ title }} | Law Anweshon{% endblock %}
 
 {% block extrastyle %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'css/admin-site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/interaction.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/law-anweshon-logo.svg' %}">
+    <script src="{% static 'js/interaction.js' %}" defer></script>
 {% endblock %}
 
 {% block branding %}
     <div id="site-name">
-        <a href="{% url 'admin:index' %}">Anweshon</a>
+        <a href="{% url 'admin:index' %}">Law Anweshon</a>
         <span class="admin-site-context">Administration</span>
     </div>
     {% if user.is_anonymous %}

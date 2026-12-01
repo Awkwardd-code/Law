@@ -2,7 +2,7 @@
 
 
 class AnweshonException(Exception):
-    """Base exception for Anweshon."""
+    """Base exception for Law Anweshon."""
 
 
 class ValidationError(AnweshonException):

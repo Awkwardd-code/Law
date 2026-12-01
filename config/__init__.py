@@ -1,1 +1,1 @@
-"""Configuration package for Anweshon."""
+"""Configuration package for Law Anweshon."""

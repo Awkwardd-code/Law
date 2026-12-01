@@ -1,6 +1,6 @@
 <div class="form-field">
     <label class="form-label" for="{{ id|default:'textarea' }}">{{ label|default:'Message' }}{% if required %}<span class="required">*</span>{% endif %}</label>
-    <textarea id="{{ id|default:'textarea' }}" class="textarea {% if error %}is-error{% endif %} {% if success %}is-success{% endif %}" name="{{ name|default:'message' }}" rows="{{ rows|default:5 }}" placeholder="{{ placeholder|default:'' }}" {% if disabled %}disabled{% endif %} {% if readonly %}readonly{% endif %}>{{ value|default:'' }}</textarea>
+    <textarea id="{{ id|default:'textarea' }}" class="textarea {% if error %}is-error{% endif %} {% if success %}is-success{% endif %}" name="{{ name|default:'message' }}" rows="{{ rows|default:5 }}" placeholder="{{ placeholder|default:label }}" {% if disabled %}disabled{% endif %} {% if readonly %}readonly{% endif %}>{{ value|default:'' }}</textarea>
     {% if help_text %}<small class="form-help">{{ help_text }}</small>{% endif %}
     {% if error %}<small class="form-error">{{ error }}</small>{% endif %}
 </div>

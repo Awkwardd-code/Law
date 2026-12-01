@@ -26,18 +26,18 @@ def send_email(subject, message, recipient_list, *, html_message=None, from_emai
 
 
 def send_verification_email(user_email, verification_url):
-    subject = 'Verify your Anweshon account'
+    subject = 'Verify your Law Anweshon account'
     message = f'Click here to verify your email: {verification_url}'
     return send_email(subject, message, [user_email])
 
 
 def send_password_reset_email(user_email, reset_url):
-    subject = 'Reset your Anweshon password'
+    subject = 'Reset your Law Anweshon password'
     message = f'Use this link to reset your password: {reset_url}'
     return send_email(subject, message, [user_email])
 
 
 def send_contact_notification(user_email, message_text):
     subject = 'We received your message'
-    message = f'Thank you for contacting Anweshon. We received: {message_text}'
+    message = f'Thank you for contacting Law Anweshon. We received: {message_text}'
     return send_email(subject, message, [user_email])

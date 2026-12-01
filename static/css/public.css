@@ -399,7 +399,7 @@
 .auth-card h1 { margin:0 0 .7rem; color:#14382f; font-family:Georgia,serif; font-size:clamp(2.35rem,3.5vw,3.2rem); font-weight:400; letter-spacing:-.035em; line-height:1.08; }
 .auth-card__intro { max-width:38rem; margin:0 0 1.8rem; color:#64716a; font-size:.96rem; line-height:1.65; }
 .auth-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.15rem; }
-.auth-field { display:grid; min-width:0; gap:.45rem; margin:0 0 1.15rem; }
+.auth-field { display:grid; min-width:0; align-self:start; align-content:start; gap:.45rem; margin:0 0 1.15rem; }
 .auth-field--full { grid-column:1 / -1; }
 .auth-label { color:#263b32; font-size:.84rem; font-weight:700; }
 .auth-label > span { color:#78857e; font-size:.75rem; font-weight:500; }

@@ -433,9 +433,9 @@
     function profilePage() {
         const profile = state.profile;
         const body = '<form data-dialog-form data-form-action="save-profile"><div class="admin-form-grid">' +
-            '<div class="admin-field"><label for="profile-name">Full name</label><input id="profile-name" name="name" required value="' + escapeHtml(profile.name) + '"></div>' +
-            '<div class="admin-field"><label for="profile-title">Role title</label><input id="profile-title" name="title" required value="' + escapeHtml(profile.title) + '"></div>' +
-            '<div class="admin-field admin-field--wide"><label for="profile-email">Email address</label><input id="profile-email" name="email" type="email" required value="' + escapeHtml(profile.email) + '"></div>' +
+            '<div class="admin-field"><label for="profile-name">Full name</label><input id="profile-name" name="name" placeholder="Enter your full name" required value="' + escapeHtml(profile.name) + '"></div>' +
+            '<div class="admin-field"><label for="profile-title">Role title</label><input id="profile-title" name="title" placeholder="Enter your role title" required value="' + escapeHtml(profile.title) + '"></div>' +
+            '<div class="admin-field admin-field--wide"><label for="profile-email">Email address</label><input id="profile-email" name="email" type="email" placeholder="you@example.com" required value="' + escapeHtml(profile.email) + '"></div>' +
             '<div class="admin-field admin-field--wide"><span class="admin-form-help">Profile changes are a local preview; they do not update a user account.</span></div></div></form>';
         const profileForm = body.replace('<form data-dialog-form data-form-action="save-profile">', '<form data-inline-form data-form-action="save-profile">').replace('</form>', '<div class="admin-form-actions"><button class="admin-button admin-button--primary" type="submit">Save profile</button></div></form>');
         const activity = '<div class="admin-timeline">' + state.audit.slice(0, 3).map(function (item) {
@@ -472,7 +472,7 @@
     }
 
     function settingsPage() {
-        const body = '<div class="admin-setting-row"><span class="admin-setting-row__text"><strong>Publication name</strong><small>Shown across your editorial workspace.</small></span><span class="admin-status admin-status--active">Anweshon</span></div>' +
+        const body = '<div class="admin-setting-row"><span class="admin-setting-row__text"><strong>Publication name</strong><small>Shown across your editorial workspace.</small></span><span class="admin-status admin-status--active">Law Anweshon</span></div>' +
             settingRow("Editorial digest", "A weekly summary of the editorial queue.", "editorialDigest") +
             settingRow("Moderation alerts", "Notify workspace admins about new reports.", "moderationAlerts") +
             settingRow("Weekly analytics report", "A concise readership summary for your team.", "weeklyReport") +
@@ -491,7 +491,7 @@
             '<details class="admin-faq"><summary>How should community reports be handled?</summary><p>Review the reported content and context, apply the community guidelines consistently, and record the reason for the decision.</p></details>' +
             '<details class="admin-faq"><summary>Are analytics connected to live traffic?</summary><p>No. All figures in this workspace are illustrative mock data and are not connected to production analytics.</p></details>';
         const contact = '<div class="admin-list"><div class="admin-list-item"><div class="admin-list-item__text"><strong>Editorial operations</strong><small>Guidance on submissions and publication.</small></div><span class="admin-status admin-status--active">Available</span></div><div class="admin-list-item"><div class="admin-list-item__text"><strong>Community support</strong><small>Help with moderation and member care.</small></div><span class="admin-status admin-status--active">Available</span></div></div>';
-        return '<div class="admin-two-column">' + panel("Frequently asked questions", faq, "Practical notes for the Anweshon admin team") + panel("Need a hand?", contact + '<div class="admin-form-actions">' + button("Compose a message", "go-messages", "", { primary: true }) + "</div>", "This is a demo contact panel; it does not send a support request.") + "</div>";
+        return '<div class="admin-two-column">' + panel("Frequently asked questions", faq, "Practical notes for the Law Anweshon admin team") + panel("Need a hand?", contact + '<div class="admin-form-actions">' + button("Compose a message", "go-messages", "", { primary: true }) + "</div>", "This is a demo contact panel; it does not send a support request.") + "</div>";
     }
 
     function pageActions(page) {
@@ -609,9 +609,13 @@
 
     function field(label, name, type, value, required, extra) {
         const idValue = "admin-field-" + name;
+        const inputType = type || "text";
         const requiredAttr = required ? " required" : "";
         const extraAttr = extra || "";
-        return '<div class="admin-field"><label for="' + escapeHtml(idValue) + '">' + escapeHtml(label) + '</label><input id="' + escapeHtml(idValue) + '" name="' + escapeHtml(name) + '" type="' + escapeHtml(type || "text") + '" value="' + escapeHtml(value || "") + '"' + requiredAttr + extraAttr + "></div>";
+        const placeholderAttr = inputType === "date" || extraAttr.indexOf("placeholder=") !== -1
+            ? ""
+            : ' placeholder="' + escapeHtml(inputType === "email" ? "you@example.com" : "Enter " + label.toLowerCase()) + '"';
+        return '<div class="admin-field"><label for="' + escapeHtml(idValue) + '">' + escapeHtml(label) + '</label><input id="' + escapeHtml(idValue) + '" name="' + escapeHtml(name) + '" type="' + escapeHtml(inputType) + '"' + placeholderAttr + ' value="' + escapeHtml(value || "") + '"' + requiredAttr + extraAttr + "></div>";
     }
 
     function selectField(label, name, options, selected) {

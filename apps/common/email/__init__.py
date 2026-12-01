@@ -1,4 +1,4 @@
-"""Email service utilities for Anweshon."""
+"""Email service utilities for Law Anweshon."""
 
 from .service import (
     send_contact_notification,

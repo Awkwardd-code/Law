@@ -1,6 +1,6 @@
 <div class="form-field">
     <label class="form-label" for="{{ id|default:'field' }}">{{ label|default:'Field label' }}{% if required %}<span class="required">*</span>{% endif %}</label>
-    <input id="{{ id|default:'field' }}" class="input {% if error %}is-error{% endif %} {% if success %}is-success{% endif %}" type="{{ type|default:'text' }}" name="{{ name|default:'field' }}" value="{{ value|default:'' }}" placeholder="{{ placeholder|default:'' }}" {% if disabled %}disabled{% endif %} {% if readonly %}readonly{% endif %} />
+    <input id="{{ id|default:'field' }}" class="input {% if error %}is-error{% endif %} {% if success %}is-success{% endif %}" type="{{ type|default:'text' }}" name="{{ name|default:'field' }}" value="{{ value|default:'' }}" placeholder="{{ placeholder|default:label }}" {% if disabled %}disabled{% endif %} {% if readonly %}readonly{% endif %} />
     {% if help_text %}<small class="form-help">{{ help_text }}</small>{% endif %}
     {% if error %}<small class="form-error">{{ error }}</small>{% endif %}
 </div>

@@ -1,7 +1,7 @@
 {% extends "base_auth.html" %}
-{% block title %}Sign In | Anweshon{% endblock %}
+{% block title %}Sign In | Law Anweshon{% endblock %}
 {% block auth_page_class %}auth-page--login{% endblock %}
-{% block editorial_eyebrow %}Welcome to Anweshon{% endblock %}
+{% block editorial_eyebrow %}Welcome to Law Anweshon{% endblock %}
 {% block editorial_heading %}Stay curious. Stay connected.{% endblock %}
 {% block editorial_description %}Sign in to continue exploring legal knowledge and connecting with the global legal community.{% endblock %}
 {% block content %}
@@ -13,13 +13,13 @@
         {% csrf_token %}
         <div class="auth-field">
             <label class="auth-label" for="login-email">Email address</label>
-            <input class="input" id="login-email" type="email" name="email" autocomplete="email" data-auth-field required aria-describedby="login-email-error">
+            <input class="input" id="login-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" data-auth-field required aria-describedby="login-email-error">
             <p class="auth-error" id="login-email-error" data-auth-error-for="email" hidden></p>
         </div>
         <div class="auth-field">
             <label class="auth-label" for="login-password">Password</label>
             <div class="auth-password-field">
-                <input class="input" id="login-password" type="password" name="password" autocomplete="current-password" data-auth-field required aria-describedby="login-password-error">
+                <input class="input" id="login-password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" data-auth-field required aria-describedby="login-password-error">
                 <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="login-password" aria-pressed="false">Show</button>
             </div>
             <p class="auth-error" id="login-password-error" data-auth-error-for="password" hidden></p>
@@ -33,6 +33,6 @@
         </button>
         <p class="auth-status" data-auth-status role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
-    <p class="auth-switch">New to Anweshon? <a href="{% url 'auth_register' %}">Create an account</a></p>
+    <p class="auth-switch">New to Law Anweshon? <a href="{% url 'auth_register' %}">Create an account</a></p>
 </section>
 {% endblock %}

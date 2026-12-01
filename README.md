@@ -1,6 +1,6 @@
-# Anweshon
+# Law Anweshon
 
-Anweshon is a legal publishing and community website for accessible articles,
+Law Anweshon is a legal publishing and community website for accessible articles,
 contributor perspectives, and global discussion. The repository currently
 contains a Django-rendered frontend, mock member/admin dashboards, and an
 incomplete backend scaffold. Account, publishing, community, and contact

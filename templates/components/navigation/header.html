@@ -1,11 +1,11 @@
 {% load static %}
 <header class="site-header">
     <div class="container site-header__inner">
-        <a href="{% url 'home' %}" class="brand" aria-label="Anweshon home">
-            <img class="brand-mark" src="{% static 'images/anweshon-logo.svg' %}" alt="">
+        <a href="{% url 'home' %}" class="brand" aria-label="Law Anweshon home">
+            <img class="brand-mark" src="{% static 'images/law-anweshon-logo.svg' %}" alt="">
             <span>
-                <span class="brand-name">Anweshon</span>
-                <span class="brand-tagline">Law · Ideas · Community</span>
+                <span class="brand-name">Law Anweshon</span>
+                <span class="brand-tagline">Ideas · Justice · Community</span>
             </span>
         </a>
 
@@ -13,15 +13,28 @@
             <a href="{% url 'home' %}" class="nav-link active">Home</a>
             <a href="/articles/" class="nav-link">Articles</a>
             <a href="/authors/" class="nav-link">Authors</a>
-            <a href="/topics/" class="nav-link">Topics</a>
+            <div class="topics-nav">
+                <button type="button" class="nav-link topics-nav__toggle" id="desktop-topics-toggle" aria-expanded="false" aria-controls="desktop-topics-menu" data-topic-nav-toggle>
+                    Topics <span class="topics-nav__chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="topics-nav__panel" id="desktop-topics-menu" aria-labelledby="desktop-topics-toggle">
+                    <div class="topics-nav__panel-head">
+                        <strong>Browse by area of law</strong>
+                        <a href="{% url 'topics' %}">Explore all topics <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="topics-nav__groups">
+                        {% include "components/navigation/topic_menu_groups.html" %}
+                    </div>
+                </div>
+            </div>
             <a href="/community/" class="nav-link">Community</a>
             <a href="/about/" class="nav-link">About</a>
         </nav>
 
         <div class="site-actions">
             {% if not user.is_authenticated %}
-            <a href="{% url 'auth_login' %}" class="btn btn-secondary btn-sm">Log in</a>
-            <a href="{% url 'auth_register' %}" class="btn btn-primary btn-sm">Sign Up</a>
+            <a href="{% url 'auth_login' %}" class="btn btn-secondary btn-sm">Submit Your Manuscript</a>
+            <a href="#" class="btn btn-primary btn-sm">Apply As Reviewer</a>
             {% endif %}
             {% if user.is_authenticated %}
             {% include "components/navigation/user_menu.html" %}

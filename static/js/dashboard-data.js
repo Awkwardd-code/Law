@@ -62,7 +62,7 @@ window.ANWESHON_DASHBOARD_DEMO = {
         { id: "note-703", category: "Community", icon: "globe", title: "You received a reply in Legal Futures Forum", detail: "Samir Khan replied to your discussion on access to justice.", time: "3 hours ago", read: false },
         { id: "note-704", category: "Articles", icon: "file", title: "Your submission is in editorial review", detail: "The Right to Be Heard: Access to Justice", time: "Yesterday", read: true },
         { id: "note-705", category: "Community", icon: "bookmark", title: "A new article in a topic you follow", detail: "Climate Justice and the Next Generation · Environmental Law", time: "2 days ago", read: true },
-        { id: "note-706", category: "System", icon: "sparkle", title: "Welcome to your Anweshon workspace", detail: "Explore your writing, reading, and community tools.", time: "3 days ago", read: true },
+        { id: "note-706", category: "System", icon: "sparkle", title: "Welcome to your Law Anweshon workspace", detail: "Explore your writing, reading, and community tools.", time: "3 days ago", read: true },
         { id: "note-707", category: "Followers", icon: "users", title: "Lena Nwosu liked your recent contribution", detail: "Your community perspective received a new reaction.", time: "4 days ago", read: true }
     ],
     activity: [
