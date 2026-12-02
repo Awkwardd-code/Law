@@ -13,7 +13,13 @@ _database_name = None
 
 
 def get_mongo_uri() -> str:
-    return os.environ.get('MONGODB_URI', 'mongodb://localhost:27017/')
+    uri = os.environ.get('MONGODB_URI', 'mongodb://localhost:27017/')
+    if '<' in uri or '>' in uri:
+        raise ValueError(
+            'MONGODB_URI contains unescaped angle brackets; replace placeholders '
+            'and URL-encode credentials.'
+        )
+    return uri
 
 
 def get_database_name() -> str:
@@ -41,8 +47,7 @@ def get_database() -> Database:
 
 def test_connection() -> bool:
     try:
-        client = get_client()
-        client.admin.command('ping')
+        get_database().command('ping')
         return True
     except Exception:
         logger.exception('MongoDB connection failed.')

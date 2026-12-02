@@ -17,6 +17,23 @@ class CommonTests(TestCase):
     def test_placeholder(self):
         self.assertTrue(True)
 
+    @patch.dict(
+        os.environ,
+        {'MONGODB_URI': 'mongodb+srv://<db_username>:<db_password>@cluster.example.net/'},
+    )
+    def test_mongodb_uri_rejects_unfilled_credentials(self):
+        from apps.common.database.connection import get_mongo_uri
+
+        with self.assertRaisesRegex(ValueError, 'unescaped angle brackets'):
+            get_mongo_uri()
+
+    @patch('apps.common.database.connection.get_database')
+    def test_mongodb_connection_check_pings_application_database(self, get_database):
+        from apps.common.database.connection import test_connection
+
+        self.assertTrue(test_connection())
+        get_database.return_value.command.assert_called_once_with('ping')
+
     def test_environment_files_load_in_order_without_overriding_process_values(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
