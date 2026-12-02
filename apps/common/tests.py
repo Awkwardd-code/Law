@@ -85,6 +85,48 @@ class CommonTests(TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_production_settings_isolate_multiple_configured_domains(self):
+        project_root = Path(__file__).resolve().parents[2]
+        environment = os.environ.copy()
+        environment.update(
+            {
+                'DJANGO_SETTINGS_MODULE': 'config.settings.production',
+                'SECRET_KEY': secrets.token_urlsafe(64),
+                'VERCEL_PRIMARY_DOMAIN': '',
+                'ALLOWED_HOSTS': 'law.example.com,other.example.net',
+                'CSRF_TRUSTED_ORIGINS': '',
+                'VERCEL_PROJECT_NAME': '',
+                'VERCEL_URL': '',
+            }
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                (
+                    'import config.settings.production as settings\n'
+                    'from django.http import HttpRequest\n'
+                    "assert settings.ALLOWED_HOSTS == "
+                    "['law.example.com', 'other.example.net']\n"
+                    "assert settings.CSRF_TRUSTED_ORIGINS == "
+                    "['https://law.example.com', 'https://other.example.net']\n"
+                    'assert settings.SESSION_COOKIE_DOMAIN is None\n'
+                    'assert settings.CSRF_COOKIE_DOMAIN is None\n'
+                    "for host in ('law.example.com', 'other.example.net'):\n"
+                    '    request = HttpRequest()\n'
+                    "    request.META['HTTP_HOST'] = host\n"
+                    '    assert request.get_host() == host'
+                ),
+            ],
+            cwd=project_root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_development_settings_read_debug_from_environment(self):
         project_root = Path(__file__).resolve().parents[2]
         environment = os.environ.copy()

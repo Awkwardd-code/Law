@@ -20,8 +20,8 @@
    | `DJANGO_SETTINGS_MODULE` | `config.settings.production` |
    | `SECRET_KEY` | A unique random value of at least 50 characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. |
    | `VERCEL_PRIMARY_DOMAIN` | Optional primary production hostname, if required. |
-   | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `example.com`. The exact Vercel deployment host is added automatically when available. |
-   | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://example.com`. The primary, configured, and exact Vercel deployment hosts are trusted automatically; custom origins must also appear in `ALLOWED_HOSTS`. |
+   | `ALLOWED_HOSTS` | Comma-separated exact production/custom hostnames, e.g. `law.example.com,other.example.net`. Include every attached domain and any `www` alias you intend to serve; do not include schemes. The exact Vercel deployment host is added automatically when available. |
+   | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://law.example.com,https://other.example.net`. HTTPS origins for all `ALLOWED_HOSTS` entries are added automatically; any extra origins must also appear in `ALLOWED_HOSTS`. |
    | `MONGODB_URI` | Private MongoDB Atlas URI using a newly rotated database-user password. Required only for workflows using MongoDB. |
    | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
    | `EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` |
@@ -46,9 +46,13 @@
    (automatically provided when Vercel system environment variables are
    enabled). If `VERCEL_PROJECT_NAME` is unavailable, the configured primary
    domain's first label is used. It is not configured as a broad wildcard.
+   All configured domains serve the same Django application without a
+   canonical-host redirect. Session and CSRF cookies are host-only, so the
+   browser keeps their cookie state scoped to the domain that issued them.
 4. Deploy a Preview first. Verify the home page, article list/detail, static
-   assets, and expected responsive layouts. Then configure the production
-   domain and deploy Production.
+   assets, and expected responsive layouts. Attach both
+   `law.anweshon.com` and `law-nine-bice.vercel.app` to this Vercel project,
+   then deploy Production.
 
 The root `.env.example` is a local-development template. Django loads `.env`
 and `.env.local` for local commands and WSGI/ASGI starts, with existing process
