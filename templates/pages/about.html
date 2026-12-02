@@ -2,7 +2,7 @@
 {% block title %}About Law Anweshon | Legal Ideas & Community{% endblock %}
 {% block content %}
 <div class="directory-page directory-page--about">
-    <section class="community-hero about-hero"><div class="container community-hero__grid"><div><p class="home-section-kicker"><span></span>About Law Anweshon</p><h1>Law shapes our lives. Understanding it should be a shared pursuit.</h1><p>Law Anweshon is an independent legal publishing and global community platform where people can explore legal ideas, publish perspectives, and connect across borders.</p><a class="btn btn-primary" href="/articles/">Explore Articles</a></div><div class="about-mark" aria-hidden="true"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async"><span>LAW</span><strong>{% include "components/icons/ui_icon.html" with icon_name="scale" %}</strong><span>WITHOUT BORDERS</span></div></div></section>
+    <section class="community-hero about-hero"><div class="container community-hero__grid"><div><p class="home-section-kicker"><span></span>About Law Anweshon</p><h1>Law shapes our lives. Understanding it should be a shared pursuit.</h1><p>Law Anweshon is an independent legal publishing and global community platform where people can explore legal ideas, publish perspectives, and connect across borders.</p><a class="btn btn-primary" href="{% url 'legal_resources_list' %}">Explore Articles</a></div><div class="about-mark" aria-hidden="true"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async"><span>LAW</span><strong>{% include "components/icons/ui_icon.html" with icon_name="scale" %}</strong><span>WITHOUT BORDERS</span></div></div></section>
     <section class="about-story">
         <div class="container">
             <div class="home-section-heading">
@@ -73,7 +73,7 @@
                                 <p class="story-slide__eyebrow">Who makes it possible</p>
                                 <h3>Our Global Community</h3>
                                 <p>Students, lawyers, researchers, academics, independent writers, and curious readers each bring a different lens to legal questions. Their perspectives make the conversation richer.</p>
-                                <a class="story-slide__link" href="/community/">Explore the community <span aria-hidden="true">→</span></a>
+                                <a class="story-slide__link" href="{% url 'community' %}">Explore the community <span aria-hidden="true">→</span></a>
                             </div>
                         </article>
                         <article class="slider__slide story-slide story-slide--image-right" data-slider-slide>
@@ -85,9 +85,17 @@
                                 <p class="story-slide__eyebrow">What comes next</p>
                                 <h3>Our Future</h3>
                                 <p>We want to keep developing useful legal resources, create more room for writers, and encourage international collaboration—always learning from the people who take part.</p>
-                                <a class="story-slide__link" href="/accounts/register/">Contribute a perspective <span aria-hidden="true">→</span></a>
+                                <a class="story-slide__link" href="{% url 'auth_register' %}">Contribute a perspective <span aria-hidden="true">→</span></a>
                             </div>
                         </article>
+                    </div>
+                </div>
+                <div class="slider__controls" data-slider-controls hidden>
+                    <span class="slider__counter" data-slider-status aria-live="polite"></span>
+                    <div class="slider__dots" data-slider-dots aria-label="Choose a story chapter"></div>
+                    <div class="slider__actions">
+                        <button class="slider__button slider__button--previous" type="button" data-slider-prev aria-label="Previous story chapter"><span aria-hidden="true">←</span></button>
+                        <button class="slider__button" type="button" data-slider-next aria-label="Next story chapter"><span aria-hidden="true">→</span></button>
                     </div>
                 </div>
                 <div class="story-progress" role="progressbar" aria-label="Our story progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" data-slider-progress>
@@ -97,6 +105,6 @@
         </div>
     </section>
     <section class="about-audience"><div class="container about-audience__grid"><div><p class="home-section-kicker"><span></span>Who we serve</p><h2>For everyone who wants to engage with law.</h2></div><ul><li>Legal researchers and academics</li><li>Lawyers and legal professionals</li><li>Law students and educators</li><li>Independent writers and contributors</li><li>Readers curious about legal developments</li></ul></div></section>
-    <section class="directory-cta"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Join the conversation</p><h2>Help us make legal knowledge more connected.</h2><p>Read, contribute, or get in touch to learn more about Law Anweshon.</p></div><div class="hero-actions"><a href="/accounts/register/" class="btn btn-accent">Become a Contributor</a><a href="/contact/" class="text-link-light">Contact Us →</a></div></div></section>
+    <section class="directory-cta"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Join the conversation</p><h2>Help us make legal knowledge more connected.</h2><p>Read, contribute, or get in touch to learn more about Law Anweshon.</p></div><div class="hero-actions"><a href="{% url 'auth_register' %}" class="btn btn-accent">Become a Contributor</a><a href="{% url 'contact' %}" class="text-link-light">Contact Us →</a></div></div></section>
 </div>
 {% endblock %}

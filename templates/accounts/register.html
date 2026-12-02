@@ -65,7 +65,7 @@
             <div class="auth-field auth-field--full auth-terms">
                 <label class="auth-checkbox" for="register-terms">
                     <input id="register-terms" type="checkbox" name="terms" data-auth-field required aria-describedby="register-terms-error">
-                    <span>I agree to the <a href="/terms/">Terms &amp; Conditions</a> and <a href="/privacy/">Privacy Policy</a>.</span>
+                    <span>I agree to the <a href="{% url 'terms' %}">Terms &amp; Conditions</a> and <a href="{% url 'privacy' %}">Privacy Policy</a>.</span>
                 </label>
                 <p class="auth-error" id="register-terms-error" data-auth-error-for="terms" hidden></p>
             </div>

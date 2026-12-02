@@ -1,12 +1,12 @@
 <article class="article-card" data-article-card data-category="{{ category|default:'Law' }}" data-title="{{ title|lower }}" data-date="{{ date_sort|default:'2026-11-20' }}" data-popularity="{{ popularity|default:'100' }}" data-jurisdiction="{{ jurisdiction|default:'Global' }}">
-    <a class="article-card__visual {{ visual_class|default:'' }}" href="/articles/{{ slug|default:'sample-legal-analysis' }}/" aria-label="Read {{ title }}">
+    <a class="article-card__visual {{ visual_class|default:'' }}" href="{% url 'legal_resource_detail' slug=slug|default:'sample-legal-analysis' %}" aria-label="Read {{ title }}">
         {% if image_url %}<img src="{{ image_url }}" alt="{{ image_alt|default:title }}" loading="lazy" decoding="async">{% endif %}
         <span>{{ category|default:"Legal Analysis" }}</span>
         {% if not image_url %}<strong aria-hidden="true">{{ icon|default:"§" }}</strong>{% endif %}
     </a>
     <div class="article-card__body">
         <p class="article-card__meta">{{ category|default:"Legal Analysis" }} <span>·</span> {{ read_time|default:"7 min read" }}</p>
-        <h3><a href="/articles/{{ slug|default:'sample-legal-analysis' }}/">{{ title }}</a></h3>
+        <h3><a href="{% url 'legal_resource_detail' slug=slug|default:'sample-legal-analysis' %}">{{ title }}</a></h3>
         <p class="article-card__excerpt">{{ excerpt }}</p>
         <div class="article-card__byline">
             <span class="avatar avatar-sm" aria-hidden="true">{% if author_image_url %}<img src="{{ author_image_url }}" alt="" loading="lazy" decoding="async">{% else %}{{ initials|default:"AR" }}{% endif %}</span>

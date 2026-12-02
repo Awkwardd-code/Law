@@ -1,0 +1,16 @@
+<nav class="article-share" aria-label="Share this article">
+    <span class="article-share__label">Share</span>
+    <a class="article-share__link article-share__link--facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+        <svg class="article-share__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4z"/></svg>
+    </a>
+    <a class="article-share__link article-share__link--x" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+        <svg class="article-share__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.3 9.5 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.3H4.3l13.3 17.4z"/></svg>
+    </a>
+    <a class="article-share__link article-share__link--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+        <svg class="article-share__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.37 4.28 5.46v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V8.99h3.56v11.46z"/></svg>
+    </a>
+    <a class="article-share__link article-share__link--reddit" href="https://www.reddit.com/submit?url={{ share_url|urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit"><span aria-hidden="true">r</span></a>
+    <a class="article-share__link article-share__link--email" href="mailto:?body={{ share_url|urlencode }}" aria-label="Share by email">
+        <svg class="article-share__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="m3 8 9 6 9-6"/></svg>
+    </a>
+</nav>

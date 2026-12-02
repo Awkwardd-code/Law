@@ -28,6 +28,6 @@
             {% include "components/cards/topic_card.html" with slug="technology" name="Technology & AI Law" description="Governance and rights in a changing digital world." icon="✳" article_count="41" %}
         </div></div>
     </div></div></section>
-    <section class="directory-cta"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Knowledge connects us</p><h2>Find your next question—and the people exploring it.</h2><p>Read perspectives from across the legal community.</p></div><a href="/articles/" class="btn btn-accent">Discover Articles</a></div></section>
+    <section class="directory-cta"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Knowledge connects us</p><h2>Find your next question—and the people exploring it.</h2><p>Read perspectives from across the legal community.</p></div><a href="{% url 'legal_resources_list' %}" class="btn btn-accent">Discover Articles</a></div></section>
 </div>
 {% endblock %}

@@ -8,9 +8,9 @@
             </div>
             <p>A global publishing community for law, public ideas, independent writing, and informed dialogue.</p>
             <div class="social-links" aria-label="Explore Law Anweshon">
-                <a href="/community/" aria-label="Community">{% include "components/icons/ui_icon.html" with icon_name="globe" %}</a>
-                <a href="/authors/" aria-label="Authors">{% include "components/icons/ui_icon.html" with icon_name="users" %}</a>
-                <a href="/articles/" aria-label="Articles">{% include "components/icons/ui_icon.html" with icon_name="book" %}</a>
+                <a href="{% url 'community' %}" aria-label="Community">{% include "components/icons/ui_icon.html" with icon_name="globe" %}</a>
+                <a href="{% url 'authors' %}" aria-label="Authors">{% include "components/icons/ui_icon.html" with icon_name="users" %}</a>
+                <a href="{% url 'legal_resources_list' %}" aria-label="Articles">{% include "components/icons/ui_icon.html" with icon_name="book" %}</a>
             </div>
         </div>
 
@@ -18,20 +18,20 @@
             <h4>Quick Links</h4>
             <ul class="footer-list">
                 <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="/articles/">Articles</a></li>
-                <li><a href="/authors/">Authors</a></li>
-                <li><a href="/topics/">Topics</a></li>
-                <li><a href="/community/">Community</a></li>
+                <li><a href="{% url 'legal_resources_list' %}">Articles</a></li>
+                <li><a href="{% url 'authors' %}">Authors</a></li>
+                <li><a href="{% url 'topics' %}">Topics</a></li>
+                <li><a href="{% url 'community' %}">Community</a></li>
             </ul>
         </div>
 
         <div>
             <h4>Resources</h4>
             <ul class="footer-list">
-                <li><a href="/about/">About</a></li>
-                <li><a href="/faq/">FAQ</a></li>
-                <li><a href="/privacy/">Privacy Policy</a></li>
-                <li><a href="/terms/">Terms &amp; Conditions</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'faq' %}">FAQ</a></li>
+                <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
+                <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
             </ul>
         </div>
 
@@ -57,11 +57,11 @@
         <div class="container site-footer__bottom-inner">
             <span>© 2026 Law Anweshon. All rights reserved.</span>
             <div>
-                <a href="/privacy/">Privacy Policy</a>
+                <a href="{% url 'privacy' %}">Privacy Policy</a>
                 <span>•</span>
-                <a href="/terms/">Terms &amp; Conditions</a>
+                <a href="{% url 'terms' %}">Terms &amp; Conditions</a>
                 <span>•</span>
-                <a href="/contact/">Contact</a>
+                <a href="{% url 'contact' %}">Contact</a>
             </div>
         </div>
     </div>

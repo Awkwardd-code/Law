@@ -11,8 +11,8 @@
 
         <nav class="site-nav" aria-label="Main navigation">
             <a href="{% url 'home' %}" class="nav-link active">Home</a>
-            <a href="/articles/" class="nav-link">Articles</a>
-            <a href="/authors/" class="nav-link">Authors</a>
+            <a href="{% url 'legal_resources_list' %}" class="nav-link">Articles</a>
+            <a href="{% url 'authors' %}" class="nav-link">Authors</a>
             <div class="topics-nav">
                 <button type="button" class="nav-link topics-nav__toggle" id="desktop-topics-toggle" aria-expanded="false" aria-controls="desktop-topics-menu" data-topic-nav-toggle>
                     Topics <span class="topics-nav__chevron" aria-hidden="true">⌄</span>
@@ -27,8 +27,8 @@
                     </div>
                 </div>
             </div>
-            <a href="/community/" class="nav-link">Community</a>
-            <a href="/about/" class="nav-link">About</a>
+            <a href="{% url 'community' %}" class="nav-link">Community</a>
+            <a href="{% url 'about' %}" class="nav-link">About</a>
         </nav>
 
         <div class="site-actions">

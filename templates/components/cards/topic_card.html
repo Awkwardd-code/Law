@@ -1,4 +1,4 @@
-<a class="topic-card {{ visual_class|default:'' }}" href="/articles/?topic={{ slug }}" data-topic-card data-name="{{ name|lower }}">
+<a class="topic-card {{ visual_class|default:'' }}" href="{% url 'legal_resources_list' %}?topic={{ slug }}" data-topic-card data-name="{{ name|lower }}">
     <span class="topic-card__image">
         {% if image_url %}<img src="{{ image_url }}" alt="" loading="lazy" decoding="async">
         {% elif slug == "constitutional" %}<img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="" loading="lazy" decoding="async">

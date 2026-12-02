@@ -104,7 +104,7 @@
                     </div>
                     <div class="contact-consent">
                         <input id="contact-privacy" name="privacy" type="checkbox" required aria-describedby="contact-privacy-error">
-                        <label for="contact-privacy">I have read the <a href="/privacy/">Privacy Policy</a> and understand this form is a frontend demonstration. <span aria-hidden="true">*</span></label>
+                        <label for="contact-privacy">I have read the <a href="{% url 'privacy' %}">Privacy Policy</a> and understand this form is a frontend demonstration. <span aria-hidden="true">*</span></label>
                     </div>
                     <p class="contact-field__error contact-consent__error" id="contact-privacy-error" data-contact-error-for="privacy" hidden></p>
                     <button class="btn btn-primary contact-submit" type="submit"><span data-contact-submit-label>Prepare Message</span><span aria-hidden="true">→</span></button>
@@ -134,16 +134,16 @@
                 <p class="home-section-kicker"><span></span>Quick answers</p>
                 <h2 id="contact-faq-heading">Before you write</h2>
                 <p>Find a quick starting point, or send us a note if you still need help.</p>
-                <a class="home-text-link" href="/faq/">Visit all FAQs <span aria-hidden="true">→</span></a>
+                <a class="home-text-link" href="{% url 'faq' %}">Visit all FAQs <span aria-hidden="true">→</span></a>
             </div>
             <div class="contact-faq__list">
                 <details>
                     <summary>How can I submit an article?<span aria-hidden="true">+</span></summary>
-                    <p>Explore the <a href="/accounts/register/">contributor registration</a> page and review the editorial guidance. Submission and review workflows may require further setup before launch.</p>
+                    <p>Explore the <a href="{% url 'auth_register' %}">contributor registration</a> page and review the editorial guidance. Submission and review workflows may require further setup before launch.</p>
                 </details>
                 <details>
                     <summary>How do I create an account?<span aria-hidden="true">+</span></summary>
-                    <p>Visit <a href="/register/">Create an account</a> to see the registration page. Account creation is currently a frontend demonstration.</p>
+                    <p>Visit <a href="{% url 'auth_register' %}">Create an account</a> to see the registration page. Account creation is currently a frontend demonstration.</p>
                 </details>
                 <details>
                     <summary>Can I collaborate with the platform?<span aria-hidden="true">+</span></summary>
@@ -164,7 +164,7 @@
     <section class="contact-cta">
         <div class="container contact-cta__inner">
             <div><p class="home-section-kicker home-section-kicker--light"><span></span>A wider conversation</p><h2>Be Part of the Global Legal Conversation</h2><p>Discover new perspectives, explore legal ideas, and connect with a community curious about law.</p></div>
-            <div class="hero-actions"><a class="btn btn-accent" href="/articles/">Explore Articles</a><a class="text-link-light" href="/accounts/register/">Join the Community <span aria-hidden="true">→</span></a></div>
+            <div class="hero-actions"><a class="btn btn-accent" href="{% url 'legal_resources_list' %}">Explore Articles</a><a class="text-link-light" href="{% url 'auth_register' %}">Join the Community <span aria-hidden="true">→</span></a></div>
         </div>
     </section>
 </div>

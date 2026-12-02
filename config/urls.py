@@ -3,6 +3,9 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.dashboard.admin_views import admin_dashboard_page
+from apps.dashboard.views import dashboard_page
+from apps.legal_resources.views import legal_resource_detail, legal_resource_list
 from apps.accounts.views import (
     ForgotPasswordView,
     LoginView,
@@ -13,15 +16,19 @@ from apps.accounts.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('login/', LoginView.as_view(), name='auth_login'),
-    path('register/', RegisterView.as_view(), name='auth_register'),
-    path('forgot-password/', ForgotPasswordView.as_view(), name='auth_forgot_password'),
-    path('reset-password/', ResetPasswordView.as_view(), name='auth_reset_password'),
-    path('logout/', LogoutView.as_view(), name='auth_logout'),
+    path('login', LoginView.as_view(), name='auth_login'),
+    path('register', RegisterView.as_view(), name='auth_register'),
+    path('forgot-password', ForgotPasswordView.as_view(), name='auth_forgot_password'),
+    path('reset-password', ResetPasswordView.as_view(), name='auth_reset_password'),
+    path('logout', LogoutView.as_view(), name='auth_logout'),
     path('', include('apps.pages.urls')),
+    path('', include('apps.legal_resources.urls')),
     path('accounts/', include('apps.accounts.urls')),
-    path('legal-resources/', include('apps.legal_resources.urls')),
+    path('legal-resources', legal_resource_list, name='legal_resources_alias_list'),
+    path('legal-resources/<slug:slug>', legal_resource_detail, name='legal_resources_alias_detail'),
+    path('dashboard', dashboard_page, {'page': 'overview'}, name='dashboard_overview'),
     path('dashboard/', include('apps.dashboard.urls')),
+    path('admin-dashboard', admin_dashboard_page, {'page': 'overview'}, name='admin_dashboard_home'),
     path('admin-dashboard/', include('apps.dashboard.admin_urls')),
     path('api/', include('api.urls')),
 ]

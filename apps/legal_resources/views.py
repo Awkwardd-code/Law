@@ -7,4 +7,7 @@ def legal_resource_list(request):
 
 
 def legal_resource_detail(request, slug):
-    return render(request, 'legal_resources/detail.html', {'slug': slug})
+    return render(request, 'legal_resources/detail.html', {
+        'slug': slug,
+        'share_url': request.build_absolute_uri(request.path),
+    })

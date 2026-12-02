@@ -4,99 +4,85 @@
 
 {% block content %}
 <div class="home-page">
-    <section class="home-hero" aria-labelledby="home-hero-title">
-        <div class="container home-hero__inner">
-            <div class="home-hero__content">
-                <p class="home-eyebrow"><span></span>Law <b>·</b> Ideas <b>·</b> Community</p>
-                <h1 id="home-hero-title">Understand Law.<br><em>Shape the Conversation.</em></h1>
-                <p class="home-hero__copy">Discover thoughtful legal analysis and new perspectives. Read, write, and connect with a global community shaping conversations about law and justice.</p>
-                <form class="editorial-search" action="/articles/" role="search">
-                    <label class="sr-only" for="home-search">Search legal articles</label>
-                    <input id="home-search" type="search" name="q" placeholder="Search laws, topics, or ideas">
-                    <button class="btn btn-primary" type="submit">{% include "components/icons/ui_icon.html" with icon_name="search" %}<span>Search</span></button>
-                </form>
-                <div class="home-hero__actions">
-                    <a href="/articles/" class="home-hero__text-link">Explore Articles <span aria-hidden="true">→</span></a>
-                    <a href="/community/" class="home-hero__text-link">Join the Community <span aria-hidden="true">→</span></a>
-                </div>
-            </div>
-            <div class="home-hero__community" aria-label="Global legal community editorial illustration">
-                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Historic legal library with shelves of books and classical busts" fetchpriority="high">
-                <span class="home-hero__community-label">Perspectives without borders</span>
-                <div class="community-orbit community-orbit--outer"></div>
-                <div class="community-orbit community-orbit--inner"></div>
-                <strong>{% include "components/icons/ui_icon.html" with icon_name="scale" %}</strong>
-                <div class="community-stat"><b>One world</b><span>many perspectives</span></div>
-            </div>
-        </div>
-    </section>
+    <section class="home-editorial" aria-label="Featured legal articles">
+        <div class="home-editorial__grid">
+            <article class="home-editorial-lead">
+                <a class="home-editorial-lead__image" href="{% url 'legal_resource_detail' slug='living-constitution' %}" aria-label="Read The Living Constitution: Rights Beyond the Written Text">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Shelves of books in a legal library" fetchpriority="high">
+                </a>
+                <p class="home-editorial__category">Constitutional Law</p>
+                <h1><a href="{% url 'legal_resource_detail' slug='living-constitution' %}">The Living Constitution: Rights Beyond the Written Text</a></h1>
+                <p class="home-editorial-lead__summary">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
+                <a class="home-editorial__read-link" href="{% url 'legal_resource_detail' slug='living-constitution' %}">Read the article <span aria-hidden="true">→</span></a>
+            </article>
 
-    <section class="home-articles" aria-labelledby="featured-articles-title">
-        <div class="container">
-            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Editor’s selection</p><h2 id="featured-articles-title">Featured Articles</h2></div><a href="/articles/" class="home-text-link">View all articles <span aria-hidden="true">→</span></a></div>
-            <div class="slider slider--featured" data-slider data-slider-loop="true" data-slider-autoplay="7000" role="region" aria-roledescription="carousel" aria-label="Featured articles" tabindex="0">
-                <div class="slider__viewport" data-slider-viewport>
-                    <div class="slider__track" id="featured-articles-track" data-slider-track>
-                        <article class="slider__slide featured-slide" data-slider-slide>
-                            <div class="featured-slide__image">
-                                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Shelves of historic books in a legal library" loading="eager" fetchpriority="high">
-                                <span class="featured-slide__image-label">Editor's selection · 01</span>
-                            </div>
-                            <div class="featured-slide__content">
-                                <p class="featured-slide__category">Constitutional Law</p>
-                                <h3>The Living Constitution: Rights Beyond the Written Text</h3>
-                                <p class="featured-slide__description">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
-                                <div class="featured-slide__byline">
-                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                    <span><b>Maya Rahman</b><small>28 Nov 2026</small></span>
-                                    <span class="featured-slide__reading">8 min read</span>
-                                </div>
-                                <a class="btn btn-primary featured-slide__cta" href="/articles/living-constitution/">Read Article <span aria-hidden="true">→</span></a>
-                            </div>
-                        </article>
-                        <article class="slider__slide featured-slide" data-slider-slide>
-                            <div class="featured-slide__image">
-                                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Light-filled workspace for research and discussion" loading="lazy" decoding="async">
-                                <span class="featured-slide__image-label">Editor's selection · 02</span>
-                            </div>
-                            <div class="featured-slide__content">
-                                <p class="featured-slide__category">Human Rights</p>
-                                <h3>Access to Justice in a Digital World</h3>
-                                <p class="featured-slide__description">Examining whether technology expands or narrows the promise of equal access to legal systems.</p>
-                                <div class="featured-slide__byline">
-                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                    <span><b>Samir Khan</b><small>26 Nov 2026</small></span>
-                                    <span class="featured-slide__reading">6 min read</span>
-                                </div>
-                                <a class="btn btn-primary featured-slide__cta" href="/articles/access-to-justice/">Read Article <span aria-hidden="true">→</span></a>
-                            </div>
-                        </article>
-                        <article class="slider__slide featured-slide" data-slider-slide>
-                            <div class="featured-slide__image">
-                                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Classical details and books in a historic legal library" loading="lazy" decoding="async">
-                                <span class="featured-slide__image-label">Editor's selection · 03</span>
-                            </div>
-                            <div class="featured-slide__content">
-                                <p class="featured-slide__category">International Law</p>
-                                <h3>Why Global Cooperation Needs Better Local Context</h3>
-                                <p class="featured-slide__description">Public international law through regional perspectives, lived experience, and shared responsibility.</p>
-                                <div class="featured-slide__byline">
-                                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                    <span><b>Lena Nwosu</b><small>24 Nov 2026</small></span>
-                                    <span class="featured-slide__reading">10 min read</span>
-                                </div>
-                                <a class="btn btn-primary featured-slide__cta" href="/articles/global-cooperation/">Read Article <span aria-hidden="true">→</span></a>
-                            </div>
-                        </article>
-                    </div>
+            <section class="home-editorial-list" aria-labelledby="home-latest-title">
+                <div class="home-editorial__heading">
+                    <h2 id="home-latest-title">Latest analysis</h2>
+                    <a href="{% url 'legal_resources_list' %}" aria-label="Browse all articles">All articles <span aria-hidden="true">→</span></a>
                 </div>
-            </div>
+                <div class="home-editorial-list__items">
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='digital-privacy-rights' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">Technology &amp; Law</p><h3><a href="{% url 'legal_resource_detail' slug='digital-privacy-rights' %}">Digital Privacy as a Fundamental Right</a></h3></div>
+                    </article>
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='climate-litigation' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">Environmental Law</p><h3><a href="{% url 'legal_resource_detail' slug='climate-litigation' %}">Climate Litigation and the Duties of the State</a></h3></div>
+                    </article>
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='intergenerational-justice' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">Environmental Law</p><h3><a href="{% url 'legal_resource_detail' slug='intergenerational-justice' %}">Environmental Rights and Intergenerational Justice</a></h3></div>
+                    </article>
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='ai-accountability' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">Technology &amp; Law</p><h3><a href="{% url 'legal_resource_detail' slug='ai-accountability' %}">Who Is Accountable When AI Makes a Decision?</a></h3></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="home-editorial-featured" aria-labelledby="home-editor-pick-title">
+                <div class="home-editorial__heading">
+                    <h2 id="home-editor-pick-title">Editor's selection</h2>
+                    <a href="{% url 'legal_resources_list' %}?sort=popular" aria-label="Discover more selected articles">Discover <span aria-hidden="true">→</span></a>
+                </div>
+                <article class="home-editorial-feature">
+                    <a class="home-editorial-feature__image" href="{% url 'legal_resource_detail' slug='access-to-justice' %}" aria-label="Read Access to Justice in a Digital World">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Light-filled workspace for research and discussion" loading="lazy" decoding="async">
+                    </a>
+                    <p class="home-editorial__category">Human Rights</p>
+                    <h3><a href="{% url 'legal_resource_detail' slug='access-to-justice' %}">Access to Justice in a Digital World</a></h3>
+                    <p class="home-editorial-feature__summary">Examining whether technology expands or narrows the promise of equal access to legal systems.</p>
+                </article>
+                <div class="home-editorial-featured__secondary">
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='global-cooperation' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">International Law</p><h3><a href="{% url 'legal_resource_detail' slug='global-cooperation' %}">Why Global Cooperation Needs Better Local Context</a></h3></div>
+                    </article>
+                    <article class="home-editorial-teaser">
+                        <a class="home-editorial-teaser__image" href="{% url 'legal_resource_detail' slug='corporate-public-interest' %}" tabindex="-1" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=240&amp;h=180&amp;q=80" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <div><p class="home-editorial__category">Corporate &amp; Commercial</p><h3><a href="{% url 'legal_resource_detail' slug='corporate-public-interest' %}">Can Corporate Duties Include the Public Interest?</a></h3></div>
+                    </article>
+                </div>
+            </section>
         </div>
     </section>
 
     <section class="home-topic-section" aria-labelledby="explore-topics-title">
         <div class="container">
-            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Explore the law</p><h2 id="explore-topics-title">Ideas across legal fields</h2></div><a href="/topics/" class="home-text-link">Explore all topics <span aria-hidden="true">→</span></a></div>
+            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Explore the law</p><h2 id="explore-topics-title">Ideas across legal fields</h2></div><a href="{% url 'topics' %}" class="home-text-link">Explore all topics <span aria-hidden="true">→</span></a></div>
             <div class="topic-grid topic-grid--compact">
                 {% include "components/cards/topic_card.html" with slug="constitutional" name="Constitutional Law" description="Rights, institutions, and constitutional change." article_count="86" image_url="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1000&q=80" %}
                 {% include "components/cards/topic_card.html" with slug="criminal" name="Criminal Justice" description="Justice systems, procedure, and reform." article_count="74" image_url="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=80" %}
@@ -108,17 +94,17 @@
 
     <section class="home-trending" aria-labelledby="trending-articles-title">
         <div class="container">
-            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Readers are discussing</p><h2 id="trending-articles-title">Trending Articles</h2></div><a href="/articles/?sort=popular" class="home-text-link">See what’s trending <span aria-hidden="true">→</span></a></div>
+            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Readers are discussing</p><h2 id="trending-articles-title">Trending Articles</h2></div><a href="{% url 'legal_resources_list' %}?sort=popular" class="home-text-link">See what’s trending <span aria-hidden="true">→</span></a></div>
             <ol class="trending-grid">
                 <li class="trending-card">
-                    <a class="trending-card__image" href="/articles/digital-privacy-rights/" aria-label="Read Digital Privacy as a Fundamental Right">
+                    <a class="trending-card__image" href="{% url 'legal_resource_detail' slug='digital-privacy-rights' %}" aria-label="Read Digital Privacy as a Fundamental Right">
                         <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Close-up of a circuit board representing digital technology" loading="lazy" decoding="async">
                         <span class="trending-card__rank" aria-hidden="true">01</span>
                         <span class="trending-card__category">Technology &amp; Law</span>
                     </a>
                     <div class="trending-card__body">
                         <p class="trending-card__meta"><span>5 min read</span><span>2.4k reads</span></p>
-                        <h3><a href="/articles/digital-privacy-rights/">Digital Privacy as a Fundamental Right</a></h3>
+                        <h3><a href="{% url 'legal_resource_detail' slug='digital-privacy-rights' %}">Digital Privacy as a Fundamental Right</a></h3>
                         <p class="trending-card__summary">Where should the law draw the line between public safety and personal privacy?</p>
                         <div class="trending-card__footer">
                             <div class="trending-card__author">
@@ -130,14 +116,14 @@
                     </div>
                 </li>
                 <li class="trending-card">
-                    <a class="trending-card__image" href="/articles/climate-litigation/" aria-label="Read Climate Litigation and the Duties of the State">
+                    <a class="trending-card__image" href="{% url 'legal_resource_detail' slug='climate-litigation' %}" aria-label="Read Climate Litigation and the Duties of the State">
                         <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Mountain landscape under a misty sky" loading="lazy" decoding="async">
                         <span class="trending-card__rank" aria-hidden="true">02</span>
                         <span class="trending-card__category">Environmental Law</span>
                     </a>
                     <div class="trending-card__body">
                         <p class="trending-card__meta"><span>9 min read</span><span>1.8k reads</span></p>
-                        <h3><a href="/articles/climate-litigation/">Climate Litigation and the Duties of the State</a></h3>
+                        <h3><a href="{% url 'legal_resource_detail' slug='climate-litigation' %}">Climate Litigation and the Duties of the State</a></h3>
                         <p class="trending-card__summary">How courts are weighing governments’ legal duties in a changing climate.</p>
                         <div class="trending-card__footer">
                             <div class="trending-card__author">
@@ -149,14 +135,14 @@
                     </div>
                 </li>
                 <li class="trending-card">
-                    <a class="trending-card__image" href="/articles/ai-accountability/" aria-label="Read Who Is Accountable When AI Makes a Decision?">
+                    <a class="trending-card__image" href="{% url 'legal_resource_detail' slug='ai-accountability' %}" aria-label="Read Who Is Accountable When AI Makes a Decision?">
                         <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Digital globe representing connected technologies" loading="lazy" decoding="async">
                         <span class="trending-card__rank" aria-hidden="true">03</span>
                         <span class="trending-card__category">Technology &amp; Law</span>
                     </a>
                     <div class="trending-card__body">
                         <p class="trending-card__meta"><span>7 min read</span><span>1.2k reads</span></p>
-                        <h3><a href="/articles/ai-accountability/">Who Is Accountable When AI Makes a Decision?</a></h3>
+                        <h3><a href="{% url 'legal_resource_detail' slug='ai-accountability' %}">Who Is Accountable When AI Makes a Decision?</a></h3>
                         <p class="trending-card__summary">A closer look at responsibility when automated systems shape people’s lives.</p>
                         <div class="trending-card__footer">
                             <div class="trending-card__author">
@@ -173,7 +159,7 @@
 
     <section class="home-authors" aria-labelledby="featured-authors-title">
         <div class="container">
-            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Voices worth following</p><h2 id="featured-authors-title">Featured Authors</h2></div><a href="/authors/" class="home-text-link">Meet our authors <span aria-hidden="true">→</span></a></div>
+            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Voices worth following</p><h2 id="featured-authors-title">Featured Authors</h2></div><a href="{% url 'authors' %}" class="home-text-link">Meet our authors <span aria-hidden="true">→</span></a></div>
             <div class="author-grid">
                 {% include "components/cards/author_card.html" with name="Maya Rahman" initials="MR" image_url="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=240&h=240&q=80" designation="Legal Researcher" organization="Centre for Constitutional Studies" expertise="Constitutional Law" bio="Writes about constitutional rights, comparative courts, and civic participation." articles="18" %}
                 {% include "components/cards/author_card.html" with name="Samir Khan" initials="SK" image_url="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=240&h=240&q=80" designation="Human Rights Writer" organization="Independent Researcher" expertise="Human Rights" bio="Explores access to justice, equality, and the human impact of legal systems." articles="12" %}
@@ -241,7 +227,7 @@
 
     <section class="home-community" aria-labelledby="global-community-title">
         <div class="container home-community__grid">
-            <div><p class="home-section-kicker"><span></span>Beyond publishing</p><h2 id="global-community-title">A global community for open legal dialogue</h2><p>Meet people who care about law, share informed views, and collaborate across borders.</p><a class="btn btn-primary" href="/community/">Join the Community <span aria-hidden="true">→</span></a></div>
+            <div><p class="home-section-kicker"><span></span>Beyond publishing</p><h2 id="global-community-title">A global community for open legal dialogue</h2><p>Meet people who care about law, share informed views, and collaborate across borders.</p><a class="btn btn-primary" href="{% url 'community' %}">Join the Community <span aria-hidden="true">→</span></a></div>
             <div class="community-preview"><p class="community-preview__label">Community conversation</p><blockquote>“How can legal systems build public trust while protecting the rights of people who are often unheard?”</blockquote><div class="community-preview__members" aria-label="Readers and writers from the community"><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span>Readers and writers from 12 countries are discussing</span></div></div>
         </div>
     </section>
@@ -268,7 +254,7 @@
                 <p class="form-status" aria-live="polite"></p>
             </form>
         </div>
-        <div class="container home-final-cta"><p>Have an idea to share?</p><a href="/accounts/register/">Become a contributor <span aria-hidden="true">→</span></a><a href="/community/">Explore the community <span aria-hidden="true">→</span></a></div>
+        <div class="container home-final-cta"><p>Have an idea to share?</p><a href="{% url 'auth_register' %}">Become a contributor <span aria-hidden="true">→</span></a><a href="{% url 'community' %}">Explore the community <span aria-hidden="true">→</span></a></div>
     </section>
 </div>
 {% endblock %}

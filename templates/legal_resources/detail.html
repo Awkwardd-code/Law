@@ -4,29 +4,119 @@
 
 {% block content %}
 <article class="article-detail">
-    <header class="article-detail__hero">
-        <div class="container">
-            <a class="article-back-link" href="/articles/">← Back to Articles</a>
-            <p class="home-section-kicker"><span></span>Legal Perspective · Global</p>
-            <h1>The Living Constitution: Rights Beyond the Written Text</h1>
-            <p class="article-detail__dek">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
-            <div class="author-line"><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span><b>Maya Rahman</b><small>Legal Researcher · 28 Nov 2026 · 8 min read</small></span><button type="button" class="icon-action" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}</button></div>
+    <div class="container article-detail__layout" data-coupled-article-scroll>
+        <div class="article-detail__main" tabindex="0" aria-label="Article content">
+            <div class="article-detail__topbar">
+                <a class="article-back-link" href="{% url 'legal_resources_list' %}">← Back to Articles</a>
+            </div>
+            <div class="article-detail__cover">
+                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Historic legal library lined with books and classical busts" fetchpriority="high">
+                <span>Constitutional Law</span>
+                <strong aria-hidden="true">§</strong>
+                <small>Historic legal library</small>
+            </div>
+            <header class="article-detail__header">
+                <p class="home-section-kicker"><span></span>Legal Perspective · Global</p>
+                <h1>The Living Constitution: Rights Beyond the Written Text</h1>
+                <p class="article-detail__dek">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
+                <div class="author-line">
+                    <span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span>
+                    <span><b>Maya Rahman</b><small>Legal Researcher · 28 Nov 2026 · 8 min read</small></span>
+                    <button type="button" class="icon-action" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}</button>
+                </div>
+            </header>
+            {% include "components/article/share_links.html" with share_url=share_url %}
+            <div class="article-detail__content">
+                <p class="article-detail__notice">Editorial demonstration content. This page is a frontend preview and is not legal advice.</p>
+                <p>Constitutions are often presented as stable texts: written at a particular moment, adopted through a particular process, and entrusted to institutions for interpretation. Yet constitutional life is rarely static. Its principles are tested and renewed as societies change and as people ask what rights and public responsibilities mean in practice.</p>
+                <h2 id="interpretation">Constitutional interpretation</h2>
+                <p>Courts, legislatures, public institutions, and communities all contribute to how constitutional principles are understood. The methods used to interpret a text can shape the balance between continuity and change. Comparative perspectives can help illuminate these debates, while local histories remain essential to understanding their context.</p>
+                <h2 id="public-life">Rights in public life</h2>
+                <p>Rights are not only legal guarantees on paper. Their practical meaning depends on access to institutions, public awareness, and the ability to seek remedies. Discussions about equality, privacy, expression, and participation show how constitutional commitments meet everyday experience.</p>
+                <h2 id="dialogue">A continuing dialogue</h2>
+                <p>A living constitutional culture depends on thoughtful disagreement and careful attention to who is included in the conversation. Sharing perspectives across jurisdictions can help readers see both common challenges and important differences without treating one legal system as a universal template.</p>
+                <section class="article-detail__tags" aria-label="Article topics">
+                    <span>Topics</span>
+                    <a href="{% url 'topics' %}">Constitutional Law</a>
+                </section>
+                <section class="article-detail__feedback" data-article-feedback aria-labelledby="article-feedback-title">
+                    <div>
+                        <h2 id="article-feedback-title">Was this article helpful?</h2>
+                        <p data-feedback-status aria-live="polite">Your response is only shown in this preview.</p>
+                    </div>
+                    <div class="article-detail__feedback-actions">
+                        <button type="button" data-feedback-value="helpful" aria-pressed="false">Helpful</button>
+                        <button type="button" data-feedback-value="not-helpful" aria-pressed="false">Not helpful</button>
+                    </div>
+                </section>
+                <div class="article-detail__footer">
+                    <button type="button" class="btn btn-outline btn-sm" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span data-bookmark-label>Save article</span></button>
+                    {% include "components/article/share_links.html" with share_url=share_url %}
+                </div>
+            </div>
         </div>
-    </header>
-    <div class="container article-detail__layout">
-        <aside class="article-detail__aside"><p>IN THIS ARTICLE</p><a href="#interpretation">Constitutional interpretation</a><a href="#public-life">Rights in public life</a><a href="#dialogue">A continuing dialogue</a></aside>
-        <div class="article-detail__content">
-            <div class="article-detail__cover"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Historic legal library lined with books and classical busts" fetchpriority="high"><span>Constitutional Law</span><strong aria-hidden="true">§</strong></div>
-            <p class="article-detail__notice">Editorial demonstration content. This page is a frontend preview and is not legal advice.</p>
-            <p>Constitutions are often presented as stable texts: written at a particular moment, adopted through a particular process, and entrusted to institutions for interpretation. Yet constitutional life is rarely static. Its principles are tested and renewed as societies change and as people ask what rights and public responsibilities mean in practice.</p>
-            <h2 id="interpretation">Constitutional interpretation</h2>
-            <p>Courts, legislatures, public institutions, and communities all contribute to how constitutional principles are understood. The methods used to interpret a text can shape the balance between continuity and change. Comparative perspectives can help illuminate these debates, while local histories remain essential to understanding their context.</p>
-            <h2 id="public-life">Rights in public life</h2>
-            <p>Rights are not only legal guarantees on paper. Their practical meaning depends on access to institutions, public awareness, and the ability to seek remedies. Discussions about equality, privacy, expression, and participation show how constitutional commitments meet everyday experience.</p>
-            <h2 id="dialogue">A continuing dialogue</h2>
-            <p>A living constitutional culture depends on thoughtful disagreement and careful attention to who is included in the conversation. Sharing perspectives across jurisdictions can help readers see both common challenges and important differences without treating one legal system as a universal template.</p>
-            <div class="article-detail__footer"><span>Topics: <a href="/topics/">Constitutional Law</a></span><button type="button" class="btn btn-outline btn-sm" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span data-bookmark-label>Save article</span></button></div>
-        </div>
+        <aside class="article-detail__sidebar" tabindex="0" aria-label="Related resources">
+            <a class="article-detail__promo" href="{% url 'topics' %}">
+                <div class="article-detail__promo-visual">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span>LAW ANWESHON</span>
+                    <strong>Ideas that cross borders</strong>
+                </div>
+                <div class="article-detail__promo-copy">
+                    <span>Explore more areas of law</span>
+                    <b>Browse all topics <span aria-hidden="true">→</span></b>
+                </div>
+            </a>
+            <nav class="article-detail__aside" aria-label="In this article">
+                <p>IN THIS ARTICLE</p>
+                <a href="#interpretation">Constitutional interpretation</a>
+                <a href="#public-life">Rights in public life</a>
+                <a href="#dialogue">A continuing dialogue</a>
+            </nav>
+            <section class="article-detail__related">
+                <p class="article-detail__sidebar-kicker">KEEP EXPLORING</p>
+                <h2>Related articles</h2>
+                <a class="article-detail__story" href="{% url 'legal_resource_detail' slug='access-to-justice' %}">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=320&amp;h=240&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span><small>Human Rights</small><strong>Access to Justice in a Digital World</strong></span>
+                </a>
+                <a class="article-detail__story" href="{% url 'legal_resource_detail' slug='global-cooperation' %}">
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=320&amp;h=240&amp;q=80" alt="" loading="lazy" decoding="async">
+                    <span><small>International Law</small><strong>Why Global Cooperation Needs Better Local Context</strong></span>
+                </a>
+                <a class="article-detail__related-link" href="{% url 'legal_resources_list' %}">Browse the article collection <span aria-hidden="true">→</span></a>
+                <a class="article-detail__related-link" href="{% url 'topics' %}">Explore legal topics <span aria-hidden="true">→</span></a>
+                <a class="article-detail__related-link" href="{% url 'community' %}">Meet the community <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="article-detail__archive" data-article-calendar aria-labelledby="article-archive-title">
+                <div class="article-detail__archive-heading">
+                    <p class="article-detail__sidebar-kicker">THE ARTICLE ARCHIVE</p>
+                    <h2 id="article-archive-title">Archive search</h2>
+                </div>
+                <div class="article-detail__calendar-controls">
+                    <label>
+                        <span class="sr-only">Month</span>
+                        <select data-calendar-month aria-label="Archive month"></select>
+                    </label>
+                    <label>
+                        <span class="sr-only">Year</span>
+                        <select data-calendar-year aria-label="Archive year"></select>
+                    </label>
+                </div>
+                <table class="article-detail__calendar">
+                    <caption class="sr-only" data-calendar-caption></caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th>
+                            <th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th>
+                            <th scope="col">Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody data-calendar-days></tbody>
+                </table>
+                <a class="article-detail__archive-link" href="{% url 'legal_resources_list' %}">View all articles <span aria-hidden="true">→</span></a>
+            </section>
+        </aside>
     </div>
-</section>
+</article>
 {% endblock %}

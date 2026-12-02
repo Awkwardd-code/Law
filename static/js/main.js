@@ -278,6 +278,180 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    document.querySelectorAll("[data-article-feedback]").forEach(function (feedback) {
+        const buttons = Array.from(feedback.querySelectorAll("[data-feedback-value]"));
+        const status = feedback.querySelector("[data-feedback-status]");
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                buttons.forEach(function (item) {
+                    item.setAttribute("aria-pressed", String(item === button));
+                });
+                if (status) status.textContent = "Thanks for your feedback. It is not saved in this preview.";
+            });
+        });
+    });
+
+    document.querySelectorAll("[data-article-calendar]").forEach(function (calendar) {
+        const monthSelect = calendar.querySelector("[data-calendar-month]");
+        const yearSelect = calendar.querySelector("[data-calendar-year]");
+        const caption = calendar.querySelector("[data-calendar-caption]");
+        const daysBody = calendar.querySelector("[data-calendar-days]");
+        if (!monthSelect || !yearSelect || !caption || !daysBody) return;
+
+        const today = new Date();
+        const monthLabel = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { month: "long" });
+        for (let month = 0; month < 12; month += 1) {
+            const option = document.createElement("option");
+            option.value = String(month);
+            option.textContent = monthLabel.format(new Date(today.getFullYear(), month, 1));
+            monthSelect.appendChild(option);
+        }
+        for (let year = today.getFullYear() - 20; year <= today.getFullYear() + 1; year += 1) {
+            const option = document.createElement("option");
+            option.value = String(year);
+            option.textContent = String(year);
+            yearSelect.appendChild(option);
+        }
+        monthSelect.value = String(today.getMonth());
+        yearSelect.value = String(today.getFullYear());
+
+        const renderCalendar = function () {
+            const month = Number(monthSelect.value);
+            const year = Number(yearSelect.value);
+            const firstWeekday = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const weekCount = Math.ceil((firstWeekday + daysInMonth) / 7);
+            const rows = [];
+
+            caption.textContent = monthLabel.format(new Date(year, month, 1)) + " " + year;
+            for (let week = 0; week < weekCount; week += 1) {
+                const row = document.createElement("tr");
+                for (let weekday = 0; weekday < 7; weekday += 1) {
+                    const day = week * 7 + weekday - firstWeekday + 1;
+                    const cell = document.createElement("td");
+                    if (day > 0 && day <= daysInMonth) {
+                        const date = document.createElement("time");
+                        const monthValue = String(month + 1).padStart(2, "0");
+                        const dayValue = String(day).padStart(2, "0");
+                        date.dateTime = year + "-" + monthValue + "-" + dayValue;
+                        date.textContent = String(day);
+                        if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+                            date.setAttribute("aria-current", "date");
+                        }
+                        cell.appendChild(date);
+                    } else {
+                        cell.className = "is-empty";
+                    }
+                    row.appendChild(cell);
+                }
+                rows.push(row);
+            }
+            daysBody.replaceChildren.apply(daysBody, rows);
+        };
+
+        monthSelect.addEventListener("change", renderCalendar);
+        yearSelect.addEventListener("change", renderCalendar);
+        renderCalendar();
+    });
+
+    const coupledArticleLayout = document.querySelector("[data-coupled-article-scroll]");
+    if (coupledArticleLayout) {
+        const articleMain = coupledArticleLayout.querySelector(".article-detail__main");
+        const articleSidebar = coupledArticleLayout.querySelector(".article-detail__sidebar");
+        const pageScroller = document.scrollingElement || document.documentElement;
+        const desktopScroll = window.matchMedia("(min-width: 761px)");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let targetScroll = 0;
+        let animationFrame = null;
+        let previousFrameTime = 0;
+
+        const updateScrollbarVisibility = function () {
+            document.documentElement.classList.toggle("article-scrollbars-hidden", desktopScroll.matches);
+        };
+        updateScrollbarVisibility();
+        desktopScroll.addEventListener("change", updateScrollbarVisibility);
+
+        const getMaximumScroll = function (element) {
+            return Math.max(0, element.scrollHeight - element.clientHeight);
+        };
+
+        if (articleMain && articleSidebar) {
+            const getCurrentScroll = function () {
+                if (pageScroller.scrollTop > 0) {
+                    return Math.max(getMaximumScroll(articleSidebar), getMaximumScroll(articleMain))
+                        + pageScroller.scrollTop;
+                }
+                return Math.max(articleSidebar.scrollTop, articleMain.scrollTop) + pageScroller.scrollTop;
+            };
+            const getTotalMaximumScroll = function () {
+                return Math.max(getMaximumScroll(articleSidebar), getMaximumScroll(articleMain))
+                    + getMaximumScroll(pageScroller);
+            };
+            const applyScrollPosition = function (position) {
+                const boundedPosition = Math.max(0, Math.min(getTotalMaximumScroll(), position));
+                const sidebarMaximum = getMaximumScroll(articleSidebar);
+                const mainMaximum = getMaximumScroll(articleMain);
+                const sharedMaximum = Math.max(sidebarMaximum, mainMaximum);
+                const sharedPosition = Math.min(boundedPosition, sharedMaximum);
+                articleSidebar.scrollTop = Math.min(sharedPosition, sidebarMaximum);
+                articleMain.scrollTop = Math.min(sharedPosition, mainMaximum);
+                pageScroller.scrollTop = Math.max(0, boundedPosition - sharedMaximum);
+            };
+
+            targetScroll = getCurrentScroll();
+            const animateScroll = function (timestamp) {
+                if (!desktopScroll.matches) {
+                    animationFrame = null;
+                    previousFrameTime = 0;
+                    targetScroll = getCurrentScroll();
+                    return;
+                }
+
+                targetScroll = Math.min(targetScroll, getTotalMaximumScroll());
+                const elapsed = previousFrameTime ? Math.min(timestamp - previousFrameTime, 50) : 16;
+                previousFrameTime = timestamp;
+                const currentScroll = getCurrentScroll();
+                const difference = targetScroll - currentScroll;
+                const nextScroll = Math.abs(difference) < 2
+                    ? targetScroll
+                    : currentScroll + difference * (1 - Math.exp(-elapsed / 85));
+                applyScrollPosition(nextScroll);
+
+                if (Math.abs(targetScroll - getCurrentScroll()) < 2) {
+                    applyScrollPosition(targetScroll);
+                    animationFrame = null;
+                    previousFrameTime = 0;
+                    return;
+                }
+                animationFrame = window.requestAnimationFrame(animateScroll);
+            };
+
+            document.addEventListener("wheel", function (event) {
+                if (!desktopScroll.matches || event.ctrlKey || !event.deltaY) return;
+                const target = event.target instanceof Element ? event.target : event.target.parentElement;
+                if (target && target.closest("input, select, textarea, [data-no-coupled-scroll]")) return;
+
+                const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+                    ? 16
+                    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+                        ? window.innerHeight
+                        : 1;
+                const startingScroll = animationFrame === null ? getCurrentScroll() : targetScroll;
+                targetScroll = Math.max(0, Math.min(getTotalMaximumScroll(), startingScroll + event.deltaY * scale));
+                event.preventDefault();
+
+                if (reducedMotion.matches) {
+                    if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+                    animationFrame = null;
+                    previousFrameTime = 0;
+                    applyScrollPosition(targetScroll);
+                } else if (animationFrame === null) {
+                    animationFrame = window.requestAnimationFrame(animateScroll);
+                }
+            }, { capture: true, passive: false });
+        }
+    }
+
     document.querySelectorAll("[data-follow]").forEach(function (button) {
         button.addEventListener("click", function () {
             const following = button.getAttribute("aria-pressed") !== "true";
