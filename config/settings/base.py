@@ -87,6 +87,10 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+LOGIN_URL = '/login'
+LOGIN_REDIRECT_URL = '/dashboard'
 
 MIGRATION_MODULES = {
     'accounts': None,
@@ -128,13 +132,24 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = []
 
-EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() == 'true'
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'no-reply@law-anweshon.local')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', '')
+NODEMAILER_SHARED_SECRET = os.environ.get('NODEMAILER_SHARED_SECRET', '')
+_vercel_url = os.environ.get('VERCEL_URL', '').strip()
+NODEMAILER_URL = os.environ.get('NODEMAILER_URL') or (
+    f'https://{_vercel_url}/api/nodemailer'
+    if _vercel_url
+    else 'http://127.0.0.1:8011/api/nodemailer'
+)
+NODEMAILER_TIMEOUT = int(os.environ.get('NODEMAILER_TIMEOUT', '15'))
+
+GOOGLE_OAUTH_CLIENT_ID = os.environ.get('GOOGLE_OAUTH_CLIENT_ID', '')
+GOOGLE_OAUTH_CLIENT_SECRET = os.environ.get('GOOGLE_OAUTH_CLIENT_SECRET', '')
+GOOGLE_OAUTH_REDIRECT_URI = os.environ.get('GOOGLE_OAUTH_REDIRECT_URI', '')
 
 CLOUDINARY_CLOUD_NAME = os.environ.get('CLOUDINARY_CLOUD_NAME', '')
 CLOUDINARY_API_KEY = os.environ.get('CLOUDINARY_API_KEY', '')

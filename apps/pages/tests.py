@@ -14,6 +14,13 @@ class PagesTests(TestCase):
         self.assertContains(response, 'The Living Constitution: Rights Beyond the Written Text')
         self.assertContains(response, 'Digital Privacy as a Fundamental Right')
         self.assertContains(response, 'Access to Justice in a Digital World')
+        trending_html = response.content.decode().split('<ol class="trending-grid">', 1)[1].split('</ol>', 1)[0]
+        self.assertEqual(trending_html.count('class="trending-card__publisher"'), 3)
+        self.assertEqual(trending_html.count('/static/images/law-anweshon-logo.svg'), 3)
+        self.assertIn('Technology &amp; Law · 22 Nov 2026', trending_html)
+        self.assertNotIn('Ada Okafor', trending_html)
+        self.assertNotIn('Rafael Silva', trending_html)
+        self.assertNotIn('Jia Chen', trending_html)
 
     def test_primary_navigation_destinations_resolve(self):
         for path in ('/articles', '/community', '/about'):

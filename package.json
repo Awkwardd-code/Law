@@ -1,0 +1,17 @@
+{
+  "name": "law-anweshon-mailer",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "mailer:dev": "node mailer/server.js",
+    "mailer:verify": "node mailer/verify-smtp.js",
+    "test:mailer": "node --test mailer/handler.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.3"
+  }
+}

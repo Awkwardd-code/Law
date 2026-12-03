@@ -1,10 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
     <title>{% block title %}Law Anweshon{% endblock %}</title>
 </head>
-<body>
-    {% block content %}{% endblock %}
+<body style="margin:0;padding:0;background-color:#f2f5f2;color:#253b32;font-family:Arial,Helvetica,sans-serif;">
+    <div style="display:none;font-size:1px;color:#f2f5f2;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">{% block preheader %}{% endblock %}</div>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f2f5f2;">
+        <tr>
+            <td align="center" style="padding:36px 16px;">
+                <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;">
+                    <tr>
+                        <td style="padding:0 0 18px 4px;">
+                            <span style="font-family:Georgia,'Times New Roman',serif;font-size:25px;font-weight:bold;letter-spacing:-.7px;color:#123b32;">LAW ANWESHON</span>
+                            <span style="display:block;padding-top:5px;color:#718078;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Ideas · Justice · Community</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="overflow:hidden;border:1px solid #e1e9e2;border-radius:14px;background-color:#ffffff;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td style="height:6px;background-color:#caa96b;font-size:0;line-height:0;">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:34px 36px 38px;">
+                                        {% block content %}{% endblock %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:22px 10px 0;color:#7a8780;font-size:12px;line-height:1.6;text-align:center;">
+                            This is an automated account message from Law Anweshon.<br>
+                            Please do not reply to this email.
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>

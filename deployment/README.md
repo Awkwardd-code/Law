@@ -24,18 +24,24 @@
    | `CSRF_TRUSTED_ORIGINS` | Optional comma-separated HTTPS origins for custom domains, e.g. `https://law.example.com,https://other.example.net`. HTTPS origins for all `ALLOWED_HOSTS` entries are added automatically; any extra origins must also appear in `ALLOWED_HOSTS`. |
    | `MONGODB_URI` | Private MongoDB Atlas URI using a newly rotated database-user password. Required only for workflows using MongoDB. |
    | `MONGODB_DATABASE` | `anweshon` unless using a different database name. |
-   | `EMAIL_BACKEND` | `django.core.mail.backends.smtp.EmailBackend` |
    | `EMAIL_HOST` | `smtp.gmail.com` |
    | `EMAIL_PORT` | `587` |
    | `EMAIL_USE_TLS` | `True` |
    | `EMAIL_HOST_USER` | Gmail account used for SMTP, if email is enabled. |
    | `EMAIL_HOST_PASSWORD` | Gmail app password, if email is enabled; store as a Vercel secret. |
    | `DEFAULT_FROM_EMAIL` | The sender address configured for the mail account. |
+   | `NODEMAILER_SHARED_SECRET` | Random secret shared by Django and `/api/nodemailer`; required to authorize internal mail requests. Store as a Vercel secret. |
+   | `NODEMAILER_URL` | Optional HTTPS endpoint override. Otherwise Django uses `https://$VERCEL_URL/api/nodemailer`. |
    | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name, if uploads are enabled. |
    | `CLOUDINARY_API_KEY` | Cloudinary API key, if uploads are enabled. |
    | `CLOUDINARY_API_SECRET` | Cloudinary API secret, if uploads are enabled; store as a Vercel secret. |
 
    Never commit deployment secrets or put them in a public Vercel variable.
+   The Nodemailer function is a Node.js Vercel Function at
+   `/api/nodemailer`; it sends mail through the SMTP values above and rejects
+   unauthenticated requests. Generate `NODEMAILER_SHARED_SECRET` with
+   `python -c "import secrets; print(secrets.token_urlsafe(48))"` and set the
+   same value in the Vercel project environment.
    The environment templates contain placeholders only. Do not copy their
    development `DEBUG` or local `ALLOWED_HOSTS` values into Production;
    production settings force `DEBUG=False` and validate production hosts.
@@ -61,7 +67,9 @@ with `DJANGO_SETTINGS_MODULE`; the `VERCEL` platform variable does not override
 the configured settings profile. Vercel does not deploy your local `.env`; add
 required production values in the Vercel project's Environment Variables settings.
 Email, Cloudinary, and MongoDB credentials are optional until those
-integrations are enabled. See `deployment/.env.production.example` for the
+integrations are enabled. Nodemailer SMTP credentials and
+`NODEMAILER_SHARED_SECRET` are required for email verification and password
+recovery. See `deployment/.env.production.example` for the
 complete production variable names, but replace every sample value privately
 and never commit a filled-in copy.
 
@@ -95,16 +103,14 @@ policy on unverified subdomains.
 
 ## Current functionality and persistence limits
 
-This deployment serves the existing Django-rendered public site. Article
-content, accounts, publishing workflows, community interactions, and both
-dashboards are currently sample/preview experiences; their browser state is
-not a durable shared database. The selected MongoDB Atlas direction is not
-connected end-to-end to those features yet. Do not enable user sign-up,
-publishing, or moderation as production workflows until persistence,
-authorization, migrations, backups, and integration tests are implemented.
+Credential sign-up/login, email verification, password recovery, Google OAuth,
+and seven-day login sessions use MongoDB in production. Configure MongoDB,
+Gmail SMTP, and Google OAuth secrets before enabling these routes. The
+publishing, community, contact, and member-dashboard workflows remain previews
+and are not durable shared records.
 
-Vercel function storage is ephemeral. Do not use the project SQLite file or
-local `media/` directory for production records/uploads. Django's built-in
-`/admin/` also needs a deliberately configured persistent framework database
-and user model before operational use; the custom `/admin-dashboard/` is only
-a preview.
+Vercel function storage is ephemeral. Production auth sessions use MongoDB;
+do not use the project SQLite file or local `media/` directory for production
+records/uploads. Django's built-in `/admin/` still needs a deliberately
+configured persistent framework database and user model before operational
+use; the custom `/admin-dashboard/` is only a preview.

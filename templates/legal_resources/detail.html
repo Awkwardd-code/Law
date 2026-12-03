@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Legal Article | Law Anweshon{% endblock %}
 
@@ -16,14 +17,9 @@
                 <small>Historic legal library</small>
             </div>
             <header class="article-detail__header">
-                <p class="home-section-kicker"><span></span>Legal Perspective · Global</p>
+                <p class="home-section-kicker"><span></span>Constitutional Law · 28 Nov 2026</p>
                 <h1>The Living Constitution: Rights Beyond the Written Text</h1>
                 <p class="article-detail__dek">How constitutional principles continue to evolve through interpretation, society, and civic participation.</p>
-                <div class="author-line">
-                    <span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span>
-                    <span><b>Maya Rahman</b><small>Legal Researcher · 28 Nov 2026 · 8 min read</small></span>
-                    <button type="button" class="icon-action" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}</button>
-                </div>
             </header>
             {% include "components/article/share_links.html" with share_url=share_url %}
             <div class="article-detail__content">
@@ -50,8 +46,14 @@
                     </div>
                 </section>
                 <div class="article-detail__footer">
-                    <button type="button" class="btn btn-outline btn-sm" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span data-bookmark-label>Save article</span></button>
-                    {% include "components/article/share_links.html" with share_url=share_url %}
+                    <div class="article-detail__author">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
+                        <span><small>Written by</small><b>Maya Rahman</b></span>
+                    </div>
+                    <div class="article-detail__footer-actions">
+                        <button type="button" class="btn btn-outline btn-sm" data-bookmark aria-label="Save article" aria-pressed="false">{% include "components/icons/ui_icon.html" with icon_name="bookmark" %}<span data-bookmark-label>Save article</span></button>
+                        {% include "components/article/share_links.html" with share_url=share_url %}
+                    </div>
                 </div>
             </div>
         </div>
@@ -78,11 +80,11 @@
                 <h2>Related articles</h2>
                 <a class="article-detail__story" href="{% url 'legal_resource_detail' slug='access-to-justice' %}">
                     <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=320&amp;h=240&amp;q=80" alt="" loading="lazy" decoding="async">
-                    <span><small>Human Rights</small><strong>Access to Justice in a Digital World</strong></span>
+                    <span><small class="article-detail__story-brand"><img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">Law Anweshon</small><small>Human Rights · 26 Nov 2026</small><strong>Access to Justice in a Digital World</strong></span>
                 </a>
                 <a class="article-detail__story" href="{% url 'legal_resource_detail' slug='global-cooperation' %}">
                     <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=320&amp;h=240&amp;q=80" alt="" loading="lazy" decoding="async">
-                    <span><small>International Law</small><strong>Why Global Cooperation Needs Better Local Context</strong></span>
+                    <span><small class="article-detail__story-brand"><img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">Law Anweshon</small><small>International Law · 24 Nov 2026</small><strong>Why Global Cooperation Needs Better Local Context</strong></span>
                 </a>
                 <a class="article-detail__related-link" href="{% url 'legal_resources_list' %}">Browse the article collection <span aria-hidden="true">→</span></a>
                 <a class="article-detail__related-link" href="{% url 'topics' %}">Explore legal topics <span aria-hidden="true">→</span></a>

@@ -8,12 +8,11 @@
 <section class="auth-card auth-card--logout" aria-labelledby="auth-title">
     <span class="auth-logout-icon" aria-hidden="true">✓</span>
     <p class="auth-kicker">Until next time</p>
-    <h1 id="auth-title">You're Signing Out</h1>
-    <p class="auth-card__intro">Thank you for being part of our global legal community.</p>
-    <p class="auth-demo-note">This is a frontend demonstration. No account session has been changed.</p>
+    <h1 id="auth-title">You're Signed Out</h1>
+    <p class="auth-card__intro">You have been securely signed out. Thank you for being part of our global legal community.</p>
     <div class="auth-actions">
-        <a href="{% url 'home' %}" class="btn btn-primary">Continue to Homepage</a>
-        <a href="{% url 'auth_login' %}" class="auth-secondary-link">Return to Login</a>
+        <a href="{% url 'auth_login' %}" class="btn btn-primary">Sign In</a>
+        <a href="{% url 'home' %}" class="auth-secondary-link">Return to Home</a>
     </div>
 </section>
 {% endblock %}

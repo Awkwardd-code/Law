@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Law Anweshon | Legal Ideas & Global Perspectives{% endblock %}
 
@@ -107,9 +108,9 @@
                         <h3><a href="{% url 'legal_resource_detail' slug='digital-privacy-rights' %}">Digital Privacy as a Fundamental Right</a></h3>
                         <p class="trending-card__summary">Where should the law draw the line between public safety and personal privacy?</p>
                         <div class="trending-card__footer">
-                            <div class="trending-card__author">
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                <span><b>Ada Okafor</b><small>Technology lawyer</small></span>
+                            <div class="trending-card__publisher">
+                                <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">
+                                <span><b>Law Anweshon</b><small>Technology &amp; Law · 22 Nov 2026</small></span>
                             </div>
                             <span class="trending-card__position">01 <span aria-hidden="true">/</span> 03</span>
                         </div>
@@ -126,9 +127,9 @@
                         <h3><a href="{% url 'legal_resource_detail' slug='climate-litigation' %}">Climate Litigation and the Duties of the State</a></h3>
                         <p class="trending-card__summary">How courts are weighing governments’ legal duties in a changing climate.</p>
                         <div class="trending-card__footer">
-                            <div class="trending-card__author">
-                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                <span><b>Rafael Silva</b><small>Environmental researcher</small></span>
+                            <div class="trending-card__publisher">
+                                <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">
+                                <span><b>Law Anweshon</b><small>Environmental Law · 19 Nov 2026</small></span>
                             </div>
                             <span class="trending-card__position">02 <span aria-hidden="true">/</span> 03</span>
                         </div>
@@ -145,9 +146,9 @@
                         <h3><a href="{% url 'legal_resource_detail' slug='ai-accountability' %}">Who Is Accountable When AI Makes a Decision?</a></h3>
                         <p class="trending-card__summary">A closer look at responsibility when automated systems shape people’s lives.</p>
                         <div class="trending-card__footer">
-                            <div class="trending-card__author">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async">
-                                <span><b>Jia Chen</b><small>Academic researcher</small></span>
+                            <div class="trending-card__publisher">
+                                <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">
+                                <span><b>Law Anweshon</b><small>Technology &amp; Law · 17 Nov 2026</small></span>
                             </div>
                             <span class="trending-card__position">03 <span aria-hidden="true">/</span> 03</span>
                         </div>

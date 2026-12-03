@@ -10,6 +10,7 @@ class User(AbstractUser):
     admin/session integration without relying on the MySQL ORM.
     """
 
+    id = models.CharField(primary_key=True, max_length=24)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=20, blank=True, null=True)
     profile_image = models.ImageField(upload_to='users/', blank=True, null=True)

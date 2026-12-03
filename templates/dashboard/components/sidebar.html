@@ -59,9 +59,12 @@
         <a class="dashboard-nav__link{% if dashboard_page == 'help' %} is-active{% endif %}" href="{% url 'dashboard_help' %}"{% if dashboard_page == 'help' %} aria-current="page"{% endif %} data-tooltip="Help & Support">
             {% include "components/icons/ui_icon.html" with icon_name="help" %}<span>Help &amp; Support</span>
         </a>
-        <a class="dashboard-nav__link dashboard-nav__link--logout" href="{% url 'auth_logout' %}" data-tooltip="Log out">
-            {% include "components/icons/ui_icon.html" with icon_name="arrow" %}<span>Log out</span>
-        </a>
+        <form method="post" action="{% url 'auth_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="dashboard-nav__link dashboard-nav__link--logout" data-tooltip="Log out">
+                {% include "components/icons/ui_icon.html" with icon_name="arrow" %}<span>Log out</span>
+            </button>
+        </form>
     </nav>
 
     <div class="dashboard-sidebar__footer">

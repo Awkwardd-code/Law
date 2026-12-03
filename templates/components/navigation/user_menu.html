@@ -11,6 +11,9 @@
         <a href="{% url 'dashboard_profile' %}" class="dropdown-item">Profile</a>
         <a href="{% url 'dashboard_settings' %}" class="dropdown-item">Settings</a>
         <a href="{% url 'dashboard_overview' %}" class="dropdown-item">Dashboard</a>
-        <a href="{% url 'auth_logout' %}" class="dropdown-item text-danger">Logout</a>
+        <form method="post" action="{% url 'auth_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="dropdown-item text-danger">Logout</button>
+        </form>
     </div>
 </div>

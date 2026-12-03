@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -19,6 +20,7 @@ PAGE_DETAILS = {
 }
 
 
+@login_required
 def dashboard_page(request, page='overview', article_id=None):
     title, description = PAGE_DETAILS[page]
     return render(request, 'dashboard/workspace.html', {

@@ -1,12 +1,13 @@
+import json
 import os
 import secrets
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from config import env
 
@@ -64,6 +65,55 @@ class CommonTests(TestCase):
                 self.assertEqual(os.environ['ANWESHON_TEST_BASE'], 'base')
                 self.assertEqual(os.environ['ANWESHON_TEST_SHARED'], 'local')
                 self.assertEqual(os.environ['ANWESHON_TEST_PROCESS'], 'process')
+
+    def test_email_service_calls_internal_nodemailer_function(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b'{"sent":true}'
+        with (
+            override_settings(
+                NODEMAILER_URL='http://127.0.0.1:8011/api/nodemailer',
+                NODEMAILER_SHARED_SECRET='local-test-secret',
+                NODEMAILER_TIMEOUT=5,
+            ),
+            patch('apps.common.email.service.urlopen', return_value=response) as urlopen,
+        ):
+            from apps.common.email.service import send_email
+
+            sent = send_email(
+                'Verification code',
+                'Your code is A1B2C3D4.',
+                ['member@example.test'],
+                html_message='<p>Your code is A1B2C3D4.</p>',
+            )
+
+        self.assertTrue(sent)
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.get_header('Authorization'), 'Bearer local-test-secret')
+        self.assertEqual(json.loads(request.data), {
+            'subject': 'Verification code',
+            'to': ['member@example.test'],
+            'text': 'Your code is A1B2C3D4.',
+            'html': '<p>Your code is A1B2C3D4.</p>',
+        })
+
+    def test_email_service_reports_delivery_failure(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b'{"sent":false}'
+        with (
+            override_settings(
+                NODEMAILER_URL='http://127.0.0.1:8011/api/nodemailer',
+                NODEMAILER_SHARED_SECRET='',
+                NODEMAILER_TIMEOUT=5,
+            ),
+            patch('apps.common.email.service.urlopen', return_value=response),
+        ):
+            from apps.common.email.service import send_email
+
+            sent = send_email('Subject', 'Message', ['member@example.test'])
+
+        self.assertFalse(sent)
 
     def test_production_settings_accept_localhost_in_configured_hosts(self):
         project_root = Path(__file__).resolve().parents[2]

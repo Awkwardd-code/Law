@@ -17,23 +17,24 @@ class MongoArchitectureTests(SimpleTestCase):
         self.assertEqual(serialized['_id'], '507f1f77bcf86cd799439011')
         self.assertEqual(serialized['name'], 'Demo')
 
-    @patch('apps.accounts.backends.UserRepository.get_by_email')
-    def test_authentication_backend_rejects_missing_user(self, mock_repo):
-        mock_repo.return_value = None
+    @patch('apps.accounts.backends.get_database')
+    def test_authentication_backend_rejects_missing_user(self, mock_database):
+        mock_database.return_value.__getitem__.return_value.find_one.return_value = None
         backend = MongoDBAuthenticationBackend()
         self.assertIsNone(backend.authenticate(username='user@example.com', password='secret'))
 
-    @patch('apps.accounts.backends.UserRepository.get_by_email')
-    def test_authentication_backend_uses_hashed_password(self, mock_repo):
+    @patch('apps.accounts.backends.get_database')
+    def test_authentication_backend_uses_hashed_password(self, mock_database):
         from django.contrib.auth.hashers import make_password
 
-        mock_repo.return_value = {
+        password_hash = make_password('secret')
+        mock_database.return_value.__getitem__.return_value.find_one.return_value = {
             '_id': '507f1f77bcf86cd799439011',
             'email': 'user@example.com',
             'username': 'user@example.com',
             'first_name': 'Jane',
             'last_name': 'Doe',
-            'password': make_password('secret'),
+            'password': password_hash,
             'is_active': True,
             'role': 'student',
         }
@@ -41,3 +42,4 @@ class MongoArchitectureTests(SimpleTestCase):
         user = backend.authenticate(username='user@example.com', password='secret')
         self.assertIsNotNone(user)
         self.assertEqual(user.email, 'user@example.com')
+        self.assertEqual(user.password, password_hash)

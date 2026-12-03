@@ -9,12 +9,14 @@
     <p class="auth-kicker">Member sign in</p>
     <h1 id="auth-title">Welcome Back</h1>
     <p class="auth-card__intro">Sign in to continue exploring legal knowledge and connecting with the global legal community.</p>
-    <form data-auth-form="login" method="post" novalidate>
+    <form data-auth-form="login" method="post">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+        {% if form.non_field_errors %}<p class="auth-error auth-error--summary" role="alert">{{ form.non_field_errors|join:" " }}</p>{% endif %}
         <div class="auth-field">
             <label class="auth-label" for="login-email">Email address</label>
-            <input class="input" id="login-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" data-auth-field required aria-describedby="login-email-error">
-            <p class="auth-error" id="login-email-error" data-auth-error-for="email" hidden></p>
+            <input class="input" id="login-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{ form.email.value|default:'' }}" data-auth-field required aria-describedby="login-email-error">
+            <p class="auth-error" id="login-email-error" data-auth-error-for="email"{% if not form.email.errors %} hidden{% endif %}>{% if form.email.errors %}{{ form.email.errors|join:" " }}{% endif %}</p>
         </div>
         <div class="auth-field">
             <label class="auth-label" for="login-password">Password</label>
@@ -22,7 +24,7 @@
                 <input class="input" id="login-password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" data-auth-field required aria-describedby="login-password-error">
                 <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="login-password" aria-pressed="false">Show</button>
             </div>
-            <p class="auth-error" id="login-password-error" data-auth-error-for="password" hidden></p>
+            <p class="auth-error" id="login-password-error" data-auth-error-for="password"{% if not form.password.errors %} hidden{% endif %}>{% if form.password.errors %}{{ form.password.errors|join:" " }}{% endif %}</p>
         </div>
         <div class="auth-form-row">
             <label class="auth-checkbox" for="login-remember"><input id="login-remember" type="checkbox" name="remember"> <span>Remember me</span></label>
@@ -33,6 +35,7 @@
         </button>
         <p class="auth-status" data-auth-status role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
+    {% include "components/auth/google_button.html" %}
     <p class="auth-switch">New to Law Anweshon? <a href="{% url 'auth_register' %}">Create an account</a></p>
 </section>
 {% endblock %}

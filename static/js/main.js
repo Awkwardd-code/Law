@@ -96,7 +96,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const fields = Array.from(form.querySelectorAll("[data-auth-field]"));
         const submitButton = form.querySelector('button[type="submit"]');
         const submitLabel = submitButton && submitButton.querySelector("[data-submit-label]");
-        const originalLabel = submitLabel ? submitLabel.textContent : "";
         const status = form.querySelector("[data-auth-status]");
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const usernamePattern = /^[A-Za-z0-9_]{3,24}$/;
@@ -129,9 +128,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 field.name === "password"
                 && value
                 && (formType === "register" || formType === "reset")
-                && field.value.length < 8
+                && field.value.length < 12
             ) {
-                message = "Use at least 8 characters.";
+                message = "Use at least 12 characters.";
             } else if (field.name === "confirm_password" && value) {
                 const password = form.querySelector('[name="password"]');
                 if (password && field.value !== password.value) {
@@ -222,7 +221,6 @@ document.addEventListener("DOMContentLoaded", function () {
         updatePasswordStrength();
 
         form.addEventListener("submit", function (event) {
-            event.preventDefault();
             if (!submitButton || submitButton.disabled) return;
 
             let firstInvalidField = null;
@@ -231,6 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!validateField(field) && !firstInvalidField) firstInvalidField = field;
             });
             if (firstInvalidField) {
+                event.preventDefault();
                 firstInvalidField.focus();
                 return;
             }
@@ -239,34 +238,38 @@ document.addEventListener("DOMContentLoaded", function () {
             submitButton.disabled = true;
             submitButton.classList.add("is-loading");
             if (submitLabel) submitLabel.textContent = submitButton.dataset.loadingLabel || "Please wait...";
-
-            window.setTimeout(function () {
-                form.removeAttribute("aria-busy");
-                submitButton.disabled = false;
-                submitButton.classList.remove("is-loading");
-                if (submitLabel) submitLabel.textContent = originalLabel;
-
-                if (formType === "forgot" || formType === "reset") {
-                    const card = form.closest(".auth-card");
-                    const successPanel = card && card.querySelector("[data-auth-success]");
-                    if (successPanel) {
-                        form.hidden = true;
-                        successPanel.hidden = false;
-                        const heading = successPanel.querySelector("h2");
-                        if (heading) heading.focus();
-                        return;
-                    }
-                }
-
-                if (status) {
-                    status.textContent = formType === "login"
-                        ? "Demo validation complete. No sign-in took place or account session was created."
-                        : "Demo validation complete. No account was created; your information was not sent or saved.";
-                    status.classList.add("is-visible");
-                }
-            }, 650);
         });
     });
+
+    const otpModal = document.querySelector("[data-otp-modal]");
+    if (otpModal) {
+        const codeInput = otpModal.querySelector("[name='code']");
+        const verifyButton = otpModal.querySelector("[data-otp-form] button[type='submit']");
+        const countdown = otpModal.querySelector("[data-otp-countdown]");
+        const resendButton = otpModal.querySelector("[data-otp-resend]");
+        const expiry = Number(countdown && countdown.dataset.expiry);
+        const resendAt = Number(resendButton && resendButton.dataset.resendAt);
+        document.body.classList.add("auth-modal-open");
+        if (codeInput) codeInput.focus();
+
+        const updateOtpTimers = function () {
+            const now = Math.floor(Date.now() / 1000);
+            const secondsLeft = Math.max(0, expiry - now);
+            if (countdown) {
+                countdown.textContent = secondsLeft
+                    ? String(Math.floor(secondsLeft / 60)).padStart(2, "0") + ":" + String(secondsLeft % 60).padStart(2, "0")
+                    : "Expired";
+            }
+            if (verifyButton) verifyButton.disabled = secondsLeft === 0;
+            if (resendButton) {
+                const resendDelay = Math.max(0, resendAt - now);
+                resendButton.disabled = resendDelay > 0;
+                resendButton.textContent = resendDelay > 0 ? "Resend code in " + resendDelay + "s" : "Resend code";
+            }
+        };
+        updateOtpTimers();
+        window.setInterval(updateOtpTimers, 1000);
+    }
 
     document.querySelectorAll("[data-bookmark]").forEach(function (button) {
         button.addEventListener("click", function () {
@@ -377,25 +380,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (articleMain && articleSidebar) {
             const getCurrentScroll = function () {
-                if (pageScroller.scrollTop > 0) {
-                    return Math.max(getMaximumScroll(articleSidebar), getMaximumScroll(articleMain))
-                        + pageScroller.scrollTop;
-                }
-                return Math.max(articleSidebar.scrollTop, articleMain.scrollTop) + pageScroller.scrollTop;
+                return articleSidebar.scrollTop + articleMain.scrollTop + pageScroller.scrollTop;
             };
             const getTotalMaximumScroll = function () {
-                return Math.max(getMaximumScroll(articleSidebar), getMaximumScroll(articleMain))
+                return getMaximumScroll(articleSidebar)
+                    + getMaximumScroll(articleMain)
                     + getMaximumScroll(pageScroller);
             };
             const applyScrollPosition = function (position) {
                 const boundedPosition = Math.max(0, Math.min(getTotalMaximumScroll(), position));
                 const sidebarMaximum = getMaximumScroll(articleSidebar);
                 const mainMaximum = getMaximumScroll(articleMain);
-                const sharedMaximum = Math.max(sidebarMaximum, mainMaximum);
-                const sharedPosition = Math.min(boundedPosition, sharedMaximum);
-                articleSidebar.scrollTop = Math.min(sharedPosition, sidebarMaximum);
-                articleMain.scrollTop = Math.min(sharedPosition, mainMaximum);
-                pageScroller.scrollTop = Math.max(0, boundedPosition - sharedMaximum);
+                articleSidebar.scrollTop = Math.min(boundedPosition, sidebarMaximum);
+                articleMain.scrollTop = Math.min(Math.max(0, boundedPosition - sidebarMaximum), mainMaximum);
+                pageScroller.scrollTop = Math.max(0, boundedPosition - sidebarMaximum - mainMaximum);
             };
 
             targetScroll = getCurrentScroll();

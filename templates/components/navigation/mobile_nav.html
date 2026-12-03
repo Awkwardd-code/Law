@@ -29,14 +29,20 @@
             {% if not user.is_authenticated %}
             <a href="{% url 'auth_login' %}" class="btn btn-secondary btn-block">Submit Your Manuscript</a>
             <a href="#" class="btn btn-primary btn-block">Apply As Reviewer</a>
+            {% else %}
+            <a href="{% url 'dashboard_overview' %}" class="btn btn-secondary btn-block">Dashboard</a>
+            <form method="post" action="{% url 'auth_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-block">Sign Out</button>
+            </form>
             {% endif %}
         </div>
         {% if user.is_authenticated %}
         <div class="mobile-nav__profile">
             <div class="avatar avatar-sm avatar--default" aria-hidden="true"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt=""></div>
             <div>
-                <strong>Sarah Ahmed</strong>
-                <small>Student</small>
+                <strong>{{ user.get_full_name|default:user.username }}</strong>
+                <small>{{ user.role|default:"Member"|title }}</small>
             </div>
         </div>
         {% endif %}

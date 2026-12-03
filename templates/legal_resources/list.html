@@ -1,51 +1,48 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Articles | Law Anweshon{% endblock %}
 
 {% block content %}
 <div class="directory-page directory-page--articles">
-    <section class="directory-hero">
-        <div class="container directory-hero__inner">
-            <div><p class="home-section-kicker"><span></span>Ideas, analysis, perspectives</p><h1>Legal Articles</h1><p>Explore thoughtful writing on law and justice, from contributors across jurisdictions and disciplines.</p></div>
-            <form class="editorial-search editorial-search--light" data-search-form role="search">
-                <label class="sr-only" for="articles-search">Search articles</label>
-                <input id="articles-search" type="search" data-search-input placeholder="Search articles, topics, authors">
-                <button class="btn btn-primary" type="submit">{% include "components/icons/ui_icon.html" with icon_name="search" %}<span>Search</span></button>
-            </form>
-        </div>
-    </section>
-
-    <section class="directory-featured" aria-labelledby="featured-article-title">
-        <div class="container"><p class="home-section-kicker"><span></span>Featured perspective</p>
-            <article class="featured-article">
-                <div class="featured-article__art" aria-hidden="true"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" loading="lazy" decoding="async"><span>Constitutional Law</span><strong>§</strong></div>
-                <div class="featured-article__content"><p class="article-card__meta">Constitutional Law · 8 min read · 28 Nov 2026</p><h2 id="featured-article-title">The Living Constitution: Rights Beyond the Written Text</h2><p>How constitutional principles continue to evolve through interpretation, society, and civic participation.</p><div class="author-line"><span class="avatar avatar-sm" aria-hidden="true"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;crop=faces&amp;w=120&amp;h=120&amp;q=80" alt="" loading="lazy" decoding="async"></span><span><b>Maya Rahman</b><small>Legal Researcher</small></span></div><a class="btn btn-primary" href="{% url 'legal_resource_detail' slug='living-constitution' %}">Read featured article <span aria-hidden="true">→</span></a></div>
-            </article>
-        </div>
-    </section>
-
-    <section class="article-discovery" aria-label="Filter articles">
-        <div class="container article-filters">
-            <label>Topic
+    <section class="article-index-header" aria-labelledby="article-index-title">
+        <div class="container">
+            <div class="article-index-header__title">
+                <h1 id="article-index-title">Articles</h1>
+                <span class="article-index-header__rule" aria-hidden="true"></span>
+                <label class="article-sort">Sort
+                    <select data-sort-articles aria-label="Sort articles">
+                        <option value="latest">Latest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="popular">Most read</option>
+                    </select>
+                </label>
+            </div>
+            <div class="article-index-header__filters">
+                <form class="article-search" data-search-form role="search">
+                    <label class="sr-only" for="articles-search">Search articles</label>
+                    <input id="articles-search" type="search" data-search-input placeholder="Search articles, topics, authors">
+                    <button type="submit" aria-label="Search articles">{% include "components/icons/ui_icon.html" with icon_name="search" %}</button>
+                </form>
+                <label class="article-filter">Topic
                 <select data-filter-category>
                     <option value="">All topics</option><option>Constitutional Law</option><option>Criminal Law</option><option>Civil Law</option><option>Human Rights</option><option>International Law</option><option>Technology &amp; Law</option><option>Environmental Law</option><option>Corporate &amp; Commercial</option><option>Intellectual Property</option>
                 </select>
-            </label>
-            <label>Sort by
-                <select data-sort-articles><option value="latest">Latest</option><option value="oldest">Oldest</option><option value="popular">Most popular</option></select>
-            </label>
-            <label>Jurisdiction
+                </label>
+                <label class="article-filter">Jurisdiction
                 <select data-filter-jurisdiction><option value="">All jurisdictions</option><option>Global</option><option>South Asia</option><option>Africa</option><option>Europe</option><option>Americas</option></select>
-            </label>
-            <button type="button" class="text-button" data-clear-filters>Clear filters</button>
-            <p class="form-status article-results-count" aria-live="polite"></p>
+                </label>
+                <button type="button" class="text-button article-filter-clear" data-clear-filters>Clear filters</button>
+                <p class="form-status article-results-count" aria-live="polite"></p>
+            </div>
         </div>
     </section>
 
     <section class="directory-articles" aria-labelledby="all-articles-title">
-        <div class="container">
-            <div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Explore the conversation</p><h2 id="all-articles-title">All Articles</h2></div></div>
-            <div class="article-grid" data-article-list>
+        <div class="container article-page-layout">
+            <div class="article-results">
+                <h2 id="all-articles-title" class="sr-only">All articles</h2>
+                <div class="article-grid" data-article-list>
                 {% include "components/cards/article_card.html" with title="The Living Constitution: Rights Beyond the Written Text" category="Constitutional Law" excerpt="How constitutional principles continue to evolve through interpretation, society, and civic participation." author="Maya Rahman" initials="MR" author_image_url="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Legal Researcher" read_time="8 min read" date="28 Nov 2026" date_sort="2026-11-28" slug="living-constitution" icon="§" popularity="940" image_url="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80" image_alt="Shelves of historic books in a legal library" %}
                 {% include "components/cards/article_card.html" with title="Access to Justice in a Digital World" category="Human Rights" excerpt="Examining whether technology expands or narrows the promise of equal access to legal systems." author="Samir Khan" initials="SK" author_image_url="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Human Rights Writer" read_time="6 min read" date="26 Nov 2026" date_sort="2026-11-26" slug="access-to-justice" icon="∞" visual_class="article-card__visual--rights" popularity="780" image_url="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" image_alt="Light-filled contemporary workspace" %}
                 {% include "components/cards/article_card.html" with title="Why Global Cooperation Needs Better Local Context" category="International Law" excerpt="Public international law through regional perspectives, lived experience, and shared responsibility." author="Lena Nwosu" initials="LN" author_image_url="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Policy Analyst" read_time="10 min read" date="24 Nov 2026" date_sort="2026-11-24" slug="global-cooperation" icon="◎" visual_class="article-card__visual--global" popularity="650" image_url="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=80" image_alt="Busts and book collections in a historic library" %}
@@ -55,20 +52,69 @@
                 {% include "components/cards/article_card.html" with title="Can Corporate Duties Include the Public Interest?" category="Corporate & Commercial" excerpt="A closer look at competing accounts of corporate purpose and accountability." author="Nadia Flores" initials="NF" author_image_url="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Corporate Lawyer" read_time="6 min read" date="14 Nov 2026" date_sort="2026-11-14" slug="corporate-public-interest" icon="◇" popularity="510" image_url="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" image_alt="Modern office workspace representing corporate governance" %}
                 {% include "components/cards/article_card.html" with title="Environmental Rights and Intergenerational Justice" category="Environmental Law" excerpt="What legal recognition of future generations might mean for public decision-making." author="Rafael Silva" initials="RS" author_image_url="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Environmental Researcher" read_time="8 min read" date="11 Nov 2026" date_sort="2026-11-11" slug="intergenerational-justice" icon="◌" popularity="490" image_url="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80" image_alt="Mountain landscape representing environmental stewardship" %}
                 {% include "components/cards/article_card.html" with title="Intellectual Property in a World of Shared Creativity" category="Intellectual Property" excerpt="Balancing protection, access, and cultural exchange in contemporary creative work." author="Jia Chen" initials="JC" author_image_url="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Academic Researcher" read_time="7 min read" date="08 Nov 2026" date_sort="2026-11-08" slug="shared-creativity" icon="©" popularity="430" image_url="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" image_alt="Creative workspace representing shared innovation" %}
+                </div>
+                {% include "components/status/empty_state.html" with title="No matching articles" message="Try a different search or clear the selected filters." %}
+                <nav class="pagination-ui" aria-label="Article pagination"><button type="button" class="btn btn-secondary" data-page-prev disabled>Previous</button><span>Page <b data-page-number>1</b> of <span data-page-total>1</span></span><button type="button" class="btn btn-secondary" data-page-next>Next</button></nav>
             </div>
-            {% include "components/status/empty_state.html" with title="No matching articles" message="Try a different search or clear the selected filters." %}
-            <nav class="pagination-ui" aria-label="Article pagination"><button type="button" class="btn btn-secondary" data-page-prev disabled>Previous</button><span>Page <b data-page-number>1</b> of <span data-page-total>1</span></span><button type="button" class="btn btn-secondary" data-page-next>Next</button></nav>
+            <aside class="article-sidebar" aria-label="Featured and recent articles">
+                <article class="article-sidebar__lead">
+                    <a class="article-sidebar__lead-visual" href="{% url 'legal_resource_detail' slug='global-cooperation' %}" aria-label="Read Why Global Cooperation Needs Better Local Context">
+                        <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Classical sculpture and legal books in a historic library" loading="eager" decoding="async">
+                        <span>International Law</span>
+                    </a>
+                    <div class="article-sidebar__lead-content">
+                        <p class="article-sidebar__publisher">
+                            <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">
+                            <span><b>Law Anweshon</b><small>International Law · 24 Nov 2026</small></span>
+                        </p>
+                        <h2><a href="{% url 'legal_resource_detail' slug='global-cooperation' %}">Why Global Cooperation Needs Better Local Context</a></h2>
+                        <p>Public international law through regional perspectives, lived experience, and shared responsibility.</p>
+                        <a class="article-card__read" href="{% url 'legal_resource_detail' slug='global-cooperation' %}">Read article <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+                <section class="article-sidebar__latest" aria-labelledby="article-sidebar-latest-title">
+                    <div class="article-sidebar__latest-heading">
+                        <p class="home-section-kicker"><span></span>More perspectives</p>
+                        <h3 id="article-sidebar-latest-title">Latest Articles</h3>
+                    </div>
+                    <div class="article-sidebar__list">
+                        <a class="article-sidebar__item" href="{% url 'legal_resource_detail' slug='access-to-justice' %}">
+                            <span class="article-sidebar__thumb"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="" loading="lazy" decoding="async"></span>
+                            <span class="article-sidebar__item-copy"><span class="article-sidebar__brand"><img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">Law Anweshon</span><strong>Access to Justice in a Digital World</strong><small>Human Rights · 26 Nov 2026</small></span>
+                        </a>
+                        <a class="article-sidebar__item" href="{% url 'legal_resource_detail' slug='ai-accountability' %}">
+                            <span class="article-sidebar__thumb"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="" loading="lazy" decoding="async"></span>
+                            <span class="article-sidebar__item-copy"><span class="article-sidebar__brand"><img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">Law Anweshon</span><strong>Who Is Accountable When AI Makes a Decision?</strong><small>Technology &amp; Law · 17 Nov 2026</small></span>
+                        </a>
+                        <a class="article-sidebar__item" href="{% url 'legal_resource_detail' slug='corporate-public-interest' %}">
+                            <span class="article-sidebar__thumb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="" loading="lazy" decoding="async"></span>
+                            <span class="article-sidebar__item-copy"><span class="article-sidebar__brand"><img src="{% static 'images/law-anweshon-logo.svg' %}" alt="" loading="lazy" decoding="async">Law Anweshon</span><strong>Can Corporate Duties Include the Public Interest?</strong><small>Corporate &amp; Commercial · 14 Nov 2026</small></span>
+                        </a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </section>
+
+    <section class="article-bottom-section" aria-labelledby="most-read-title">
+        <div class="container">
+            <div class="home-section-heading">
+                <div><p class="home-section-kicker"><span></span>Reader favourites</p><h2 id="most-read-title">Most Read</h2></div>
+            </div>
+            <div class="article-grid article-grid--most-read">
+                {% include "components/cards/article_card.html" with title="Digital Privacy as a Fundamental Right" category="Technology & Law" excerpt="A comparative look at how legal systems define privacy in connected public life." author="Ada Okafor" initials="AO" author_image_url="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Technology Lawyer" read_time="5 min read" date="22 Nov 2026" date_sort="2026-11-22" slug="digital-privacy-rights" icon="⌘" visual_class="article-card__visual--rights" popularity="1100" image_url="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" image_alt="Collaborative modern workspace" %}
+                {% include "components/cards/article_card.html" with title="The Living Constitution: Rights Beyond the Written Text" category="Constitutional Law" excerpt="How constitutional principles continue to evolve through interpretation, society, and civic participation." author="Maya Rahman" initials="MR" author_image_url="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Legal Researcher" read_time="8 min read" date="28 Nov 2026" date_sort="2026-11-28" slug="living-constitution" icon="§" popularity="940" image_url="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80" image_alt="Shelves of historic books in a legal library" %}
+                {% include "components/cards/article_card.html" with title="Climate Litigation and the Duties of the State" category="Environmental Law" excerpt="Recent arguments about public duties, climate risk, and remedies for affected communities." author="Rafael Silva" initials="RS" author_image_url="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=120&h=120&q=80" role="Environmental Researcher" read_time="9 min read" date="19 Nov 2026" date_sort="2026-11-19" slug="climate-litigation" icon="◌" visual_class="article-card__visual--global" popularity="870" image_url="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1200&q=80" image_alt="Historic library and classical sculpture" %}
+            </div>
         </div>
     </section>
 
     <section class="popular-topics" aria-labelledby="popular-topics-title">
-        <div class="container"><div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Follow an area of law</p><h2 id="popular-topics-title">Popular Topics</h2></div><a href="{% url 'topics' %}" class="home-text-link">Explore all topics <span aria-hidden="true">→</span></a></div><div class="topic-grid">
+        <div class="container"><div class="home-section-heading"><div><p class="home-section-kicker"><span></span>Explore a field of law</p><h2 id="popular-topics-title">Explore by Topic</h2></div><a href="{% url 'topics' %}" class="home-text-link">All topics <span aria-hidden="true">→</span></a></div><div class="topic-grid">
             {% include "components/cards/topic_card.html" with slug="human-rights" name="Human Rights" description="Dignity, equality, and fundamental freedoms." article_count="58" image_url="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80" %}
             {% include "components/cards/topic_card.html" with slug="international" name="International Law" description="Rules and relationships across borders." article_count="63" image_url="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=80" %}
             {% include "components/cards/topic_card.html" with slug="technology" name="Technology & AI" description="Law in a fast-changing digital society." article_count="41" image_url="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80" %}
         </div></div>
     </section>
-
-    <section class="directory-cta" aria-labelledby="articles-cta-title"><div class="container directory-cta__inner"><div><p class="home-section-kicker home-section-kicker--light"><span></span>Read, write, connect</p><h2 id="articles-cta-title">Bring your perspective to the conversation.</h2><p>Create a free account to follow contributors and take part in the global legal community.</p></div><div><a href="{% url 'auth_register' %}" class="btn btn-accent">Join Law Anweshon</a><p class="form-note">Frontend preview only. Account creation is not connected.</p></div></div></section>
 </div>
 {% endblock %}

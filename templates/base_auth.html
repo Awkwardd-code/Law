@@ -7,8 +7,8 @@
     <title>{% block title %}Law Anweshon Account{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="{% static 'images/law-anweshon-logo.svg' %}">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261201">
-    <link rel="stylesheet" href="{% static 'css/public.css' %}?v=20261201">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261202-5">
+    <link rel="stylesheet" href="{% static 'css/public.css' %}?v=20261203-1">
     <link rel="stylesheet" href="{% static 'css/interaction.css' %}">
 </head>
 <body class="auth-page {% block auth_page_class %}auth-page--login{% endblock %}">
@@ -31,6 +31,7 @@
         </aside>
         <main class="auth-main">
             <div class="auth-main__inner">
+                {% include "components/feedback/messages.html" %}
                 <a class="auth-brand auth-brand--mobile" href="{% url 'home' %}" aria-label="Law Anweshon home">
                     <img src="{% static 'images/law-anweshon-logo.svg' %}" alt="">
                     <span><strong>Law Anweshon</strong><small>Ideas · Justice · Community</small></span>
@@ -40,7 +41,7 @@
             </div>
         </main>
     </div>
-    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/main.js' %}?v=20261203-1"></script>
     <script src="{% static 'js/interaction.js' %}"></script>
 </body>
 </html>

@@ -8,10 +8,13 @@ from apps.dashboard.views import dashboard_page
 from apps.legal_resources.views import legal_resource_detail, legal_resource_list
 from apps.accounts.views import (
     ForgotPasswordView,
+    google_login,
+    google_oauth_callback,
     LoginView,
     LogoutView,
     RegisterView,
     ResetPasswordView,
+    VerifyEmailView,
 )
 
 urlpatterns = [
@@ -20,7 +23,11 @@ urlpatterns = [
     path('register', RegisterView.as_view(), name='auth_register'),
     path('forgot-password', ForgotPasswordView.as_view(), name='auth_forgot_password'),
     path('reset-password', ResetPasswordView.as_view(), name='auth_reset_password'),
+    path('reset-password/<str:token>', ResetPasswordView.as_view(), name='auth_reset_password_with_token'),
     path('logout', LogoutView.as_view(), name='auth_logout'),
+    path('verify-email', VerifyEmailView.as_view(), name='auth_verify_email'),
+    path('auth/google', google_login, name='google_login'),
+    path('auth/google/callback', google_oauth_callback, name='google_oauth_callback'),
     path('', include('apps.pages.urls')),
     path('', include('apps.legal_resources.urls')),
     path('accounts/', include('apps.accounts.urls')),

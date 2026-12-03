@@ -32,7 +32,10 @@
                 <a class="dropdown-item" href="{% url 'dashboard_articles' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="book" %}My Articles</a>
                 <a class="dropdown-item" href="{% url 'dashboard_settings' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="settings" %}Account Settings</a>
                 <a class="dropdown-item" href="{% url 'dashboard_help' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="help" %}Help &amp; Support</a>
-                <a class="dropdown-item dashboard-profile-dropdown__logout" href="{% url 'auth_logout' %}" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="arrow" %}Log out</a>
+                <form method="post" action="{% url 'auth_logout' %}">
+                    {% csrf_token %}
+                    <button class="dropdown-item dashboard-profile-dropdown__logout" type="submit" role="menuitem">{% include "components/icons/ui_icon.html" with icon_name="arrow" %}Log out</button>
+                </form>
             </div>
         </div>
     </div>

@@ -1,28 +1,45 @@
 import logging
-from email.utils import formataddr
+import json
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from django.conf import settings
-from django.core.mail import EmailMessage
 
 logger = logging.getLogger(__name__)
 
 
 def send_email(subject, message, recipient_list, *, html_message=None, from_email=None):
+    payload = {
+        'subject': subject,
+        'to': list(recipient_list),
+        'text': message,
+    }
+    if html_message:
+        payload['html'] = html_message
+    if from_email:
+        payload['from'] = from_email
+
+    headers = {'Content-Type': 'application/json'}
+    if settings.NODEMAILER_SHARED_SECRET:
+        headers['Authorization'] = f'Bearer {settings.NODEMAILER_SHARED_SECRET}'
+    request = Request(
+        settings.NODEMAILER_URL,
+        data=json.dumps(payload).encode('utf-8'),
+        headers=headers,
+        method='POST',
+    )
     try:
-        email = EmailMessage(
-            subject=subject,
-            body=message,
-            from_email=from_email or settings.DEFAULT_FROM_EMAIL,
-            to=recipient_list,
-        )
-        if html_message:
-            email.content_subtype = 'html'
-            email.body = html_message
-        email.send(fail_silently=False)
-        return True
-    except Exception:
-        logger.exception('SMTP email sending failed for recipients=%s', recipient_list)
+        with urlopen(request, timeout=settings.NODEMAILER_TIMEOUT) as response:
+            result = json.loads(response.read().decode('utf-8'))
+        if isinstance(result, dict) and result.get('sent') is True:
+            return True
+        logger.error('Nodemailer did not confirm email delivery.')
+    except HTTPError as error:
+        logger.error('Nodemailer returned HTTP status %s.', error.code)
+    except (URLError, TimeoutError, OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+        logger.exception('Nodemailer service request failed.')
         return False
+    return False
 
 
 def send_verification_email(user_email, verification_url):

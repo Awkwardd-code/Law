@@ -17,6 +17,9 @@
         <a href="#" class="admin-nav-item">Reviews</a>
         <a href="#" class="admin-nav-item">Notifications</a>
         <a href="#" class="admin-nav-item">Settings</a>
-        <a href="#" class="admin-nav-item admin-nav-item--logout">Log Out</a>
+        <form method="post" action="{% url 'auth_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="admin-nav-item admin-nav-item--logout">Log Out</button>
+        </form>
     </nav>
 </aside>

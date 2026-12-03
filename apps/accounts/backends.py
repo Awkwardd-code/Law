@@ -2,8 +2,9 @@ import logging
 
 from django.contrib.auth.backends import BaseBackend
 from django.contrib.auth.hashers import check_password
+from pymongo.errors import PyMongoError
 
-from apps.common.database.repositories import UserRepository
+from apps.common.database.connection import get_database
 
 logger = logging.getLogger(__name__)
 
@@ -16,12 +17,14 @@ class MongoDBAuthenticationBackend(BaseBackend):
             return None
 
         try:
-            user_data = UserRepository.get_by_email(username)
+            users = get_database()['users']
+            normalized_username = username.strip().lower()
+            user_data = users.find_one({'email': normalized_username})
             if user_data is None:
-                user_data = UserRepository.get_by_username(username)
-        except Exception:
-            logger.exception('Authentication repository lookup failed for username=%s', username)
-            return None
+                user_data = users.find_one({'username': normalized_username})
+        except (PyMongoError, ValueError):
+            logger.exception('Authentication repository lookup failed.')
+            raise
 
         if user_data is None:
             return None
@@ -39,7 +42,17 @@ class MongoDBAuthenticationBackend(BaseBackend):
         return user
 
     def get_user(self, user_id):
-        user_data = UserRepository.get_by_id(user_id)
+        try:
+            from apps.common.database.objectid import to_object_id
+
+            object_id = to_object_id(user_id)
+        except ValueError:
+            return None
+        try:
+            user_data = get_database()['users'].find_one({'_id': object_id})
+        except (PyMongoError, ValueError):
+            logger.exception('Authentication session user lookup failed.')
+            raise
         if user_data is None:
             return None
         return self.user_from_document(user_data)
@@ -49,8 +62,8 @@ class MongoDBAuthenticationBackend(BaseBackend):
         from apps.accounts.models import User
 
         user = User.__new__(User)
-        user.id = user_data.get('_id')
-        user.pk = user_data.get('_id')
+        user.id = str(user_data.get('_id'))
+        user.pk = user.id
         user.email = user_data.get('email')
         user.username = user_data.get('username') or user_data.get('email')
         user.first_name = user_data.get('first_name', '')
@@ -61,5 +74,5 @@ class MongoDBAuthenticationBackend(BaseBackend):
         user.is_active = user_data.get('is_active', True)
         user.is_staff = user_data.get('is_staff', False)
         user.is_superuser = user_data.get('is_superuser', False)
-        user.set_password(user_data.get('password', ''))
+        user.password = user_data.get('password', '')
         return user

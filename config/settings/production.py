@@ -8,6 +8,7 @@ from django.core.validators import validate_domain_name, validate_ipv46_address
 from .base import *
 
 DEBUG = False
+SESSION_ENGINE = 'apps.common.sessions'
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
@@ -103,6 +104,25 @@ if not ALLOWED_HOSTS:
     raise ImproperlyConfigured(
         'Production requires at least one hostname in ALLOWED_HOSTS.'
     )
+
+if os.environ.get('VERCEL') == '1':
+    if not NODEMAILER_SHARED_SECRET:
+        raise ImproperlyConfigured(
+            'Vercel requires NODEMAILER_SHARED_SECRET to protect the Nodemailer function.'
+        )
+    mailer_url = urlsplit(NODEMAILER_URL)
+    if (
+        mailer_url.scheme != 'https'
+        or not mailer_url.hostname
+        or mailer_url.username
+        or mailer_url.password
+        or mailer_url.query
+        or mailer_url.fragment
+    ):
+        raise ImproperlyConfigured(
+            'Vercel requires NODEMAILER_URL to be an HTTPS URL.'
+        )
+
 CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
 for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(','):
     origin = origin.strip().rstrip('/')
