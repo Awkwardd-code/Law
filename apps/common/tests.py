@@ -152,6 +152,45 @@ class CommonTests(TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_vercel_settings_do_not_require_a_separate_mailer_secret_at_build(self):
+        project_root = Path(__file__).resolve().parents[2]
+        environment = os.environ.copy()
+        environment.update(
+            {
+                'DJANGO_SETTINGS_MODULE': 'config.settings.production',
+                'SECRET_KEY': secrets.token_urlsafe(64),
+                'VERCEL': '1',
+                'VERCEL_PRIMARY_DOMAIN': 'law.example.com',
+                'ALLOWED_HOSTS': 'law.example.com',
+                'CSRF_TRUSTED_ORIGINS': '',
+                'VERCEL_PROJECT_NAME': '',
+                'VERCEL_URL': '',
+            }
+        )
+        environment.pop('NODEMAILER_SHARED_SECRET', None)
+        environment.pop('NODEMAILER_URL', None)
+        result = subprocess.run(
+            [
+                sys.executable,
+                '-c',
+                (
+                    'import config.settings.production as settings; '
+                    'import os; '
+                    'assert settings.NODEMAILER_SHARED_SECRET == settings.SECRET_KEY; '
+                    "assert settings.NODEMAILER_URL == "
+                    "'https://law.example.com/api/nodemailer'; "
+                    "assert os.environ.get('NODEMAILER_SHARED_SECRET') is None"
+                ),
+            ],
+            cwd=project_root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_production_settings_isolate_multiple_configured_domains(self):
         project_root = Path(__file__).resolve().parents[2]
         environment = os.environ.copy()

@@ -43,9 +43,10 @@ Gmail, use a Gmail app password (not the normal account password) and configure
 be the authenticated Gmail address or an alias authorized by that account.
 Run `npm run mailer:verify` to test SMTP authentication without sending an
 email. The local Nodemailer listener accepts requests only from loopback.
-`NODEMAILER_SHARED_SECRET` is required for the protected Vercel function;
-`NODEMAILER_URL` is inferred from `VERCEL_URL` there and defaults to the local
-listener during development.
+The protected Vercel function uses Django's strong `SECRET_KEY` to authorize
+internal mail requests unless `NODEMAILER_SHARED_SECRET` is explicitly set.
+`NODEMAILER_URL` is inferred from `VERCEL_URL` or the configured Vercel domain
+there and defaults to the local listener during development.
 Registration codes expire after five minutes; password-reset links are single-use
 and expire after thirty minutes.
 

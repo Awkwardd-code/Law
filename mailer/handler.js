@@ -21,7 +21,7 @@ function isLoopback(address = '') {
 }
 
 function hasValidAuthorization(request, env) {
-    const secret = env.NODEMAILER_SHARED_SECRET;
+    const secret = env.NODEMAILER_SHARED_SECRET || env.SECRET_KEY;
     if (!secret) {
         return !isVercel(env) && isLoopback(request.socket && request.socket.remoteAddress);
     }

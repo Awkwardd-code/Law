@@ -82,3 +82,33 @@ test('sends validated email through the configured Nodemailer transport', async 
         html: undefined,
     });
 });
+
+test('uses the existing Django secret key when no dedicated mailer secret is set', async () => {
+    const handler = createHandler({
+        env: { VERCEL: '1', SECRET_KEY: 'strong-django-secret' },
+        createTransport() {
+            return {
+                from: 'sender@example.test',
+                transport: {
+                    async sendMail() {
+                        return { accepted: ['member@example.test'], rejected: [] };
+                    },
+                },
+            };
+        },
+        logger: { error() {} },
+    });
+    const response = createResponse();
+
+    await handler(createRequest({
+        authorization: 'Bearer strong-django-secret',
+        body: {
+            to: ['member@example.test'],
+            subject: 'Verification code',
+            text: 'Code: A1B2C3D4',
+        },
+    }), response);
+
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(JSON.parse(response.body), { sent: true });
+});

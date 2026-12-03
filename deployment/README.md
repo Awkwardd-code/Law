@@ -30,8 +30,8 @@
    | `EMAIL_HOST_USER` | Gmail account used for SMTP, if email is enabled. |
    | `EMAIL_HOST_PASSWORD` | Gmail app password, if email is enabled; store as a Vercel secret. |
    | `DEFAULT_FROM_EMAIL` | The sender address configured for the mail account. |
-   | `NODEMAILER_SHARED_SECRET` | Random secret shared by Django and `/api/nodemailer`; required to authorize internal mail requests. Store as a Vercel secret. |
-   | `NODEMAILER_URL` | Optional HTTPS endpoint override. Otherwise Django uses `https://$VERCEL_URL/api/nodemailer`. |
+   | `NODEMAILER_SHARED_SECRET` | Optional dedicated random secret shared by Django and `/api/nodemailer`. Defaults to the required strong `SECRET_KEY`. |
+   | `NODEMAILER_URL` | Optional HTTPS endpoint override. Otherwise Django uses `https://$VERCEL_URL/api/nodemailer`, falling back to the configured primary domain. |
    | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name, if uploads are enabled. |
    | `CLOUDINARY_API_KEY` | Cloudinary API key, if uploads are enabled. |
    | `CLOUDINARY_API_SECRET` | Cloudinary API secret, if uploads are enabled; store as a Vercel secret. |
@@ -39,9 +39,9 @@
    Never commit deployment secrets or put them in a public Vercel variable.
    The Nodemailer function is a Node.js Vercel Function at
    `/api/nodemailer`; it sends mail through the SMTP values above and rejects
-   unauthenticated requests. Generate `NODEMAILER_SHARED_SECRET` with
-   `python -c "import secrets; print(secrets.token_urlsafe(48))"` and set the
-   same value in the Vercel project environment.
+   unauthenticated requests. It uses the same strong `SECRET_KEY` as Django
+   unless an optional `NODEMAILER_SHARED_SECRET` is configured in both Vercel
+   functions.
    The environment templates contain placeholders only. Do not copy their
    development `DEBUG` or local `ALLOWED_HOSTS` values into Production;
    production settings force `DEBUG=False` and validate production hosts.
@@ -67,9 +67,8 @@ with `DJANGO_SETTINGS_MODULE`; the `VERCEL` platform variable does not override
 the configured settings profile. Vercel does not deploy your local `.env`; add
 required production values in the Vercel project's Environment Variables settings.
 Email, Cloudinary, and MongoDB credentials are optional until those
-integrations are enabled. Nodemailer SMTP credentials and
-`NODEMAILER_SHARED_SECRET` are required for email verification and password
-recovery. See `deployment/.env.production.example` for the
+integrations are enabled. Nodemailer SMTP credentials are required for email
+verification and password recovery. See `deployment/.env.production.example` for the
 complete production variable names, but replace every sample value privately
 and never commit a filled-in copy.
 

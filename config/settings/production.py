@@ -106,10 +106,10 @@ if not ALLOWED_HOSTS:
     )
 
 if os.environ.get('VERCEL') == '1':
-    if not NODEMAILER_SHARED_SECRET:
-        raise ImproperlyConfigured(
-            'Vercel requires NODEMAILER_SHARED_SECRET to protect the Nodemailer function.'
-        )
+    if not os.environ.get('NODEMAILER_URL'):
+        mailer_host = vercel_host or primary_host or next(iter(configured_hosts), '')
+        if mailer_host:
+            NODEMAILER_URL = f'https://{mailer_host}/api/nodemailer'
     mailer_url = urlsplit(NODEMAILER_URL)
     if (
         mailer_url.scheme != 'https'
